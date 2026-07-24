@@ -37,6 +37,7 @@ return new class extends Migration
             $table->id();
             $table->string('intitule_bourse');
             $table->string('provenance');
+            $table->text('breve_description')->nullable();
             $table->longText('description');
             $table->dateTime('date_heure_cloture')->nullable();
             $table->timestamps();
