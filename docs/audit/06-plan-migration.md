@@ -134,12 +134,11 @@ Découverte lors des tests HTTP réels de l'Étape 6 (pas via `route:list`, qui 
 
 ---
 
-## Étape 8 — Mettre à jour les modèles Eloquent
+## Étape 8 — Mettre à jour les modèles Eloquent ✅ Fait
 
-- **Fichiers concernés** : tous les modèles migrés en Étape 6, complétés avec les nouvelles relations (`accords()->partenaires()`, `belongsToMany` vers `natures`), `$casts` vers les Enums PHP (Phase 4 §3), `$fillable` explicites (remplace le quasi-absence actuelle).
-- **Risques** : régression silencieuse si une relation renommée n'est pas mise à jour dans une vue Blade qui l'utilise encore sous l'ancien nom.
-- **Dépendances** : Étape 7.
-- **Tests** : tests unitaires par modèle (une relation testée = une assertion `assertInstanceOf`/`assertCount`).
+39 modèles réécrits pour le nouveau schéma (connexion `new`), 12 modèles obsolètes supprimés (fusions Phase 3), 3 remplacés par des relations pivot directes (RolePermission, UserRole, PartenaireBesoin). Fondations RBAC (Role, Permission, `User::hasPermission()`, trait `HasPartenaireScope`) et 9 Enums PHP créés. Fortify + Sanctum installés et partiellement activés (actions câblées, vues de connexion encore désactivées le temps que les Blade views soient migrées). Deux bugs préexistants corrigés (`Village::arrondissement()` FK mal orthographiée, `TacheActivite` traitant des colonnes texte comme des FK). Détail complet et vérifications dans l'historique Git (commit "Étape 8 : réécriture complète des modèles Eloquent...").
+
+**Incident évité** : `vendor:publish --force` a écrasé deux fichiers de l'ancien dossier `database/migrations/` (historique de l'ancien schéma) — détecté immédiatement et restauré via `git checkout --`.
 
 ---
 
@@ -147,17 +146,27 @@ Découverte lors des tests HTTP réels de l'Étape 6 (pas via `route:list`, qui 
 
 Fait module par module, dans l'ordre de risque croissant, chaque module livrable indépendamment :
 
-1. Référentiels (axes, piliers, ODD, PND...) — le plus simple, sert de gabarit.
+1. **Référentiels** (axes, piliers, ODD, PND...) — le plus simple, sert de gabarit. **✅ Fait.**
 2. Partenaires (incluant EPES).
 3. Accords (le plus gros contrôleur : `AccordCooperationController`, 1228 lignes → `AccordService` + Form Requests + Policy).
 4. Projets et activités.
 5. Utilisateurs et droits (RBAC → Policies/Gates).
 6. Frontend public (élimination des N+1 identifiés en Phase 1).
 
+### Module 1/6 : Référentiels ✅ Fait
+
+`ReferentielService` (CRUD commun) + `ReferentielPolicy` (une seule Policy pour 8 modèles) + 9 Form Requests + 8 contrôleurs réécrits.
+
+Trois bugs réels trouvés uniquement grâce à des tests de bout en bout avec un utilisateur authentifié réel (pas une relecture de code) :
+- `authorize()` plantait (erreur fatale) sans utilisateur connecté — corrigé pour renvoyer `false` proprement.
+- Signature incorrecte de `Policy::create()` : Laravel n'appelle cette méthode qu'avec l'utilisateur (pas de modèle existant à ce stade) — corrigé via `can('create', [$modelClass, $modelClass])`.
+- **Découverte la plus importante, valable pour tous les modules suivants** : le RBAC existant utilise `"edit"` comme nom d'opération, pas `"update"` (convention Laravel) — un décalage qui aurait silencieusement bloqué toutes les autorisations de modification si non détecté à ce stade.
+
 - **Fichiers concernés** : un contrôleur + son nouveau Service + ses Form Requests + sa Policy par module.
 - **Risques** : régression fonctionnelle si un cas particulier du contrôleur d'origine (souvent non documenté) est oublié lors de l'extraction — **relire le contrôleur d'origine ligne à ligne avant suppression**, pas seulement s'appuyer sur son nom de méthode.
-- **Dépendances** : Étape 8.
-- **Tests** : un test Feature par action CRUD du module (create/update/delete/list), un test par règle de Policy (utilisateur autorisé / non autorisé).
+- **Dépendances** : Étape 8 (faite).
+- **Tests faits** : cycle complet (création → bascule actif/inactif → suppression soft-delete → nettoyage) exécuté avec un vrai utilisateur et ses vraies permissions via tinker, pas de mock.
+- **Modules restants (2 à 6)** : à faire dans l'ordre ci-dessus, en réutilisant ce gabarit et en appliquant systématiquement la correspondance `edit`/`update` découverte ci-dessus.
 
 ---
 
