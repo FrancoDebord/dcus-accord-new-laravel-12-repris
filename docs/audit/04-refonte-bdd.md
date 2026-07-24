@@ -92,11 +92,14 @@ La colonne texte `nature_accord` et l'ancien pivot `pivot_accord_nature_accords`
 | Colonne | Type | Contrainte |
 |---|---|---|
 | accord_id | bigint | FK → accords.id, cascade |
-| partenaire_id | bigint | FK → partenaires.id, cascade |
+| partenaire_id | bigint, **nullable** | FK → partenaires.id, cascade |
 | role | enum('partie_beninoise','partie_etrangere','etablissement_cible','autre_signataire') | not null |
+| appellation | string, nullable | précision libre quand `partenaire_id` est vide |
 | date_signature | date | nullable |
 
 Remplace `accord_cooperation_partenaire_relationships` et `etabl_cibles_accords`. Le rôle explicite remplace le `type_partenaire_accord` en texte libre.
+
+**Précision métier (structure bénéficiaire de l'accord)** : un partenaire (ex: une université) peut signer un accord pour le compte d'une structure qui lui est affiliée — cette structure est elle-même un `partenaire` (via `partenaire_parent_id`, cf. §2), qui peut d'ailleurs signer ses propres accords de façon autonome. C'est exactement le rôle `etablissement_cible` de cette table : `partenaire_id` pointe vers la structure précise visée quand il y en a une ; quand l'accord ne vise aucune structure en particulier ("Tous les établissements"), `partenaire_id` reste `NULL` et `appellation` porte la précision libre. Ce nullable est délibéré : dans l'existant, 346 des 438 lignes de `etabl_cibles_accords` sont dans ce cas (aucune structure précise, juste la mention "Tous les établissements") — les rendre obligatoires aurait fait perdre ces 346 lignes à la bascule.
 
 ### Table `accord_etapes` (suivi de processus, désormais séparé des partenaires)
 
