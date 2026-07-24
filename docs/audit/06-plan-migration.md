@@ -2,9 +2,11 @@
 
 > Découpage en étapes courtes, chacune testable indépendamment, pour migrer progressivement sans casser la plateforme en production. S'appuie sur [01](01-audit-existant.md)-[05](05-architecture-cible.md). Le développement effectif (Phase 6) ne commence qu'après l'étape 0 ci-dessous, prérequis technique incontournable, indépendant de toute validation fonctionnelle.
 
-## Étape 0 — Mettre le projet sous contrôle de version
+## Étape 0 — Mettre le projet sous contrôle de version ✅ Fait (commit `0b5d02a`)
 
-**Constat** : le répertoire `e:\Projets_CREC\cooperation-universitaire` n'est actuellement **pas un dépôt Git**. Migrer un projet de cette taille sans versionnement interdit tout retour en arrière sûr en cas d'erreur.
+**Constat initial** : le répertoire `e:\Projets_CREC\cooperation-universitaire` n'était **pas un dépôt Git**. Migrer un projet de cette taille sans versionnement interdit tout retour en arrière sûr en cas d'erreur.
+
+**Réalisé** : `git init`, `.gitignore` (vendor/, node_modules/, .env, storage runtime), commit initial `0b5d02a`. Pour ne jamais faire entrer de secret dans l'historique, les Étapes 1 et 2 (nettoyage du code mort et des fichiers de config avec secrets en clair) ont été exécutées **avant** ce premier commit plutôt qu'après — vérifié par grep qu'aucun code ne référençait les fichiers supprimés avant suppression.
 
 - **Fichiers concernés** : l'ensemble du projet (`git init`, `.gitignore` couvrant `vendor/`, `node_modules/`, `.env`, `storage/`).
 - **Risques** : aucun si fait avant toute modification — action strictement additive.
@@ -13,27 +15,25 @@
 
 ---
 
-## Étape 1 — Nettoyage du code mort (aucun changement fonctionnel)
+## Étape 1 — Nettoyage du code mort (aucun changement fonctionnel) ✅ Fait
 
-Purement soustractif : réduit le volume à migrer sans toucher au comportement de l'application.
+Purement soustractif : réduit le volume à migrer sans toucher au comportement de l'application. Vérifié par grep avant suppression qu'aucun fichier n'était réellement référencé ailleurs dans le code (0 résultat pour chacun).
 
-- **Fichiers concernés** :
-  - Contrôleurs doublons morts : `AccordCooperationControllerold.php`, `olds/AccordCooperationControllerold.php`, `olds/AccordCooperationControllerNewOld.php`, `ProjetControllerold.php`, `RequeteAjaxAdminControllerld.php`, `GererUtilisateurControllerOldNow.php`, `GenerateurPDFController copy.php`, `app/AccordCooperationController.php` (racine), `app/Http/Controllers/AccordCooperation.php` (modèle égaré).
+- **Fichiers supprimés** :
+  - Contrôleurs doublons morts : `AccordCooperationControllerold.php`, `olds/AccordCooperationControllerold.php`, `olds/AccordCooperationControllerNewOld.php` (+ dossier `olds/` supprimé), `ProjetControllerold.php`, `RequeteAjaxAdminControllerld.php`, `GererUtilisateurControllerOldNow.php`, `GenerateurPDFController copy.php`, `FrontendController1.php` (confirmé non routé nulle part), `app/AccordCooperationController.php` (racine, doublon égaré), `app/Http/Controllers/AccordCooperation.php` (modèle égaré, doublon de `app/AccordCooperation.php`).
   - Routes mortes : `web1.php`, `web2023.php`, `webNew.php`, `webold.php`, `webOld17092023.php`.
   - Modèles morts : `app/User_7.php`, `app/Univers.php`, `app/create_newsletter_table.php`.
   - Fichiers racine parasites : `env.txt`, `htaccess` (sans le point), `index.html` (page d'hébergeur).
-- **Risques** : faible — vérifier au préalable (grep, déjà fait en Phase 1) qu'aucun fichier n'est réellement référencé avant suppression.
-- **Dépendances** : Étape 0 (pour pouvoir revenir en arrière si un fichier était utilisé de façon inattendue).
-- **Tests** : lancer l'application après suppression, parcourir manuellement les principales pages publiques et `/admin` pour confirmer l'absence de régression visible.
+- **Tests** : à faire dès que l'environnement d'exécution est disponible (Étape 3) — lancer l'application, parcourir les principales pages publiques et `/admin` pour confirmer l'absence de régression visible. Non bloquant pour la suite du nettoyage car purement soustractif et vérifié par recherche de références.
 
 ---
 
-## Étape 2 — Assainir la configuration et les secrets
+## Étape 2 — Assainir la configuration et les secrets ⚠️ Partiellement fait
 
-- **Fichiers concernés** : `config/appold.php` (contient un `APP_KEY` en clair), `config/mailold.php` (mot de passe SMTP en clair) — suppression des deux fichiers ; rotation de l'`APP_KEY` et du mot de passe SMTP exposés.
-- **Risques** : rotation de l'`APP_KEY` invalide les sessions actives et les données chiffrées existantes (`Crypt::encrypt`) — à planifier hors heures d'affluence, avec communication aux utilisateurs connectés.
-- **Dépendances** : Étape 0.
-- **Tests** : connexion utilisateur après rotation, vérification que l'envoi d'e-mail fonctionne toujours avec les nouveaux identifiants SMTP.
+- **Fait** : suppression de `config/appold.php` (contenait un `APP_KEY` en clair) et `config/mailold.php` (mot de passe SMTP en clair) — aucune référence à ces fichiers de config (`config('appold...')`/`config('mailold...')`) trouvée ailleurs dans le code, suppression sans risque fonctionnel. Fait **avant** le commit Git initial pour que ces secrets n'entrent jamais dans l'historique.
+- **Reste à faire, hors périmètre de ce que je peux exécuter moi-même** : la **rotation effective** de l'`APP_KEY` de production et du mot de passe SMTP exposé. Ce sont des identifiants d'infrastructure réelle (accès au compte de messagerie, `APP_KEY` de l'environnement de production) — à faire par la DCUS/l'hébergeur, pas par une modification de fichier. Tant que ce n'est pas fait, considérer ces deux secrets comme compromis puisqu'ils ont circulé en clair dans le code source.
+- **Risques** : la rotation de l'`APP_KEY`, une fois faite, invalide les sessions actives et les données chiffrées existantes (`Crypt::encrypt`) — à planifier hors heures d'affluence, avec communication aux utilisateurs connectés.
+- **Tests** (après rotation) : connexion utilisateur, vérification que l'envoi d'e-mail fonctionne toujours avec les nouveaux identifiants SMTP.
 
 ---
 

@@ -12,11 +12,14 @@ Documentation de mission, mise à jour au fil des phases. Chaque phase fait l'ob
 | 3. Refonte du modèle de données | [04-refonte-bdd.md](04-refonte-bdd.md) | ✅ Rédigé |
 | 4. Proposition d'architecture Laravel 12 | [05-architecture-cible.md](05-architecture-cible.md) | ✅ Rédigé |
 | 5. Plan de migration détaillé | [06-plan-migration.md](06-plan-migration.md) | ✅ Rédigé |
-| 6. Développement | — | ⏳ Non démarré — cf. note ci-dessous |
+| 6. Développement | — | 🔄 Démarré — Étapes 0 à 2 du [plan de migration](06-plan-migration.md) faites |
 
-## Note sur la Phase 6 (développement)
+## Avancement de la Phase 6 (développement)
 
-Le projet **n'est actuellement pas sous contrôle de version** (pas de dépôt Git). L'Étape 0 du [plan de migration](06-plan-migration.md) consiste précisément à y remédier avant toute modification de code — c'est un prérequis technique, pas une étape soumise à validation fonctionnelle. C'est la seule action à traiter avant de commencer à écrire du code ; le reste du plan (Étapes 1 à 14) peut ensuite s'enchaîner directement.
+- ✅ **Étape 0** : dépôt Git initialisé (commit initial `0b5d02a`), `.gitignore` en place.
+- ✅ **Étape 1** : code mort supprimé (contrôleurs/modèles doublons, routes mortes, fichiers racine parasites) — cf. détail dans [06-plan-migration.md](06-plan-migration.md#étape-1--nettoyage-du-code-mort-aucun-changement-fonctionnel--fait).
+- ⚠️ **Étape 2** : fichiers de config avec secrets en clair supprimés (`appold.php`, `mailold.php`). **Action restante hors de ma portée** : la rotation effective de l'`APP_KEY` de production et du mot de passe SMTP exposé nécessite un accès aux systèmes d'infrastructure réels (hébergeur, compte de messagerie) — à faire côté DCUS. Tant que ce n'est pas fait, ces deux identifiants doivent être considérés comme compromis.
+- ⏳ Étape 3 (environnement PHP 8.3 / Laravel 12) à suivre.
 
 ## Décisions actées avec le porteur de mission
 
