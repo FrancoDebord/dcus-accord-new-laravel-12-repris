@@ -3,101 +3,47 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
-
+use App\Http\Requests\Admin\Referentiels\ArrimageOddRequest;
 use App\Models\ArrimageOdd;
+use App\Services\ReferentielService;
 use Illuminate\Http\Request;
 
 class ODDController extends Controller
 {
-    //
-    function createOrUpdateOdd(Request $request){
-
-
-        $result=false;
-        $code_erreur = 0;
-
-        if(!empty($request->id)){
-
-
-            $nature = ArrimageOdd::find($request->id);
-
-            if($nature){
-
-                $result = $nature->update($request->all());
-            }
-        }
-        else
-        {
-            $result = ArrimageOdd::create($request->all());
-        }
-
-
-        if(!$result){
-
-            $code_erreur = 1;
-        }
-
-        return response()->json([
-
-            "code_erreur"=>$code_erreur,
-            "message"=>""
-        ]);
+    public function __construct(private ReferentielService $service)
+    {
     }
 
+    public function createOrUpdateOdd(ArrimageOddRequest $request)
+    {
+        $this->service->createOrUpdate(new ArrimageOdd, $request->input('id'), $request->validated());
 
-    /**
-     *Activer et désactiver une étape
-     */
-
-    function activerDesactiverOdd(Request $request){
-
-        $id_pilier = $request->id;
-        $active = $request->active;
-
-        $code_erreur=0;
-
-        $nature = ArrimageOdd::find($id_pilier);
-
-        if($nature){
-
-            $nature->active = $active=="oui"?"non":"oui";
-
-            $nature->save();
-        }
-        else{
-            $code_erreur=1;
-        }
-
-        return response()->json([
-            "code_erreur"=>$code_erreur
-        ]);
-
+        return response()->json(['code_erreur' => 0, 'message' => '']);
     }
 
+    public function activerDesactiverOdd(Request $request)
+    {
+        $odd = ArrimageOdd::find($request->input('id'));
 
-    /**
-     * Supprimer une étape d'accord
-     */
-    function supprimerOdd(Request $request){
-
-
-        $code_erreur=0;
-
-        $id = $request->id;
-        $nature = ArrimageOdd::find($id);
-        if($nature){
-
-            $n_rows = ArrimageOdd::destroy($id);
-
-            if(!$n_rows){
-
-                $code_erreur=1;
-            }
+        if (! $odd || ! $request->user() || ! $request->user()->can('update', $odd)) {
+            return response()->json(['code_erreur' => 1]);
         }
 
-        return response()->json([
-            "code_erreur"=>$code_erreur
-        ]);
+        $this->service->toggleActive($odd);
+
+        return response()->json(['code_erreur' => 0]);
     }
 
+    public function supprimerOdd(Request $request)
+    {
+        $odd = ArrimageOdd::find($request->input('id'));
+
+        if (! $odd || ! $request->user() || ! $request->user()->can('delete', $odd)) {
+            return response()->json(['code_erreur' => 1]);
+        }
+
+        $this->service->delete($odd);
+
+        return response()->json(['code_erreur' => 0]);
+    }
 }

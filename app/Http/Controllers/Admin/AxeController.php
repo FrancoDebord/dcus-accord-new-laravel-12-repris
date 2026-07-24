@@ -3,101 +3,51 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
-
+use App\Http\Requests\Admin\Referentiels\AxeRequest;
 use App\Models\Axe;
+use App\Services\ReferentielService;
 use Illuminate\Http\Request;
 
 class AxeController extends Controller
 {
-    //
-
-    function createOrUpdateAxe(Request $request){
-
-
-        $result=false;
-        $code_erreur = 0;
-
-        if(!empty($request->id)){
-
-
-            $nature = Axe::find($request->id);
-
-            if($nature){
-
-                $result = $nature->update($request->all());
-            }
-        }
-        else
-        {
-            $result = Axe::create($request->all());
-        }
-
-
-        if(!$result){
-
-            $code_erreur = 1;
-        }
-
-        return response()->json([
-
-            "code_erreur"=>$code_erreur,
-            "message"=>""
-        ]);
+    public function __construct(private ReferentielService $service)
+    {
     }
 
+    public function createOrUpdateAxe(AxeRequest $request)
+    {
+        $this->service->createOrUpdate(new Axe, $request->input('id'), $request->validated());
 
-    /**
-     *Activer et désactiver une étape
-     */
-
-    function activerDesactiverAxe(Request $request){
-
-        $id_pilier = $request->id;
-        $active = $request->active;
-
-        $code_erreur=0;
-
-        $nature = Axe::find($id_pilier);
-
-        if($nature){
-
-            $nature->active = $active=="oui"?"non":"oui";
-
-            $nature->save();
-        }
-        else{
-            $code_erreur=1;
-        }
-
-        return response()->json([
-            "code_erreur"=>$code_erreur
-        ]);
-
+        return response()->json(['code_erreur' => 0, 'message' => '']);
     }
 
-
     /**
-     * Supprimer une étape d'accord
+     * Conserve le contrat JSON existant (code_erreur, pas de 404) : les vues
+     * Blade/JS ne sont pas encore migrées (hors périmètre de ce module).
      */
-    function supprimerAxe(Request $request){
+    public function activerDesactiverAxe(Request $request)
+    {
+        $axe = Axe::find($request->input('id'));
 
-
-        $code_erreur=0;
-
-        $id = $request->id;
-        $nature = Axe::find($id);
-        if($nature){
-
-            $n_rows = Axe::destroy($id);
-
-            if(!$n_rows){
-
-                $code_erreur=1;
-            }
+        if (! $axe || ! $request->user() || ! $request->user()->can('update', $axe)) {
+            return response()->json(['code_erreur' => 1]);
         }
 
-        return response()->json([
-            "code_erreur"=>$code_erreur
-        ]);
+        $this->service->toggleActive($axe);
+
+        return response()->json(['code_erreur' => 0]);
+    }
+
+    public function supprimerAxe(Request $request)
+    {
+        $axe = Axe::find($request->input('id'));
+
+        if (! $axe || ! $request->user() || ! $request->user()->can('delete', $axe)) {
+            return response()->json(['code_erreur' => 1]);
+        }
+
+        $this->service->delete($axe);
+
+        return response()->json(['code_erreur' => 0]);
     }
 }
