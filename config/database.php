@@ -63,6 +63,36 @@ return [
             ]) : [],
         ],
 
+        // Connexions dédiées à la bascule de schéma (Phase 3 / Étape 7 du plan
+        // de migration) : 'legacy' pointe sur l'ancienne base (lecture seule
+        // pour l'ETL), 'new' sur la nouvelle base au schéma cible. Aucune des
+        // deux ne remplace la connexion 'mysql' par défaut ci-dessus.
+        'legacy' => [
+            'driver' => 'mysql',
+            'host' => env('DB_HOST', '127.0.0.1'),
+            'port' => env('DB_PORT', '3306'),
+            'database' => env('DB_LEGACY_DATABASE', 'base_dcus_cooperation'),
+            'username' => env('DB_USERNAME', 'root'),
+            'password' => env('DB_PASSWORD', ''),
+            'charset' => 'utf8mb4',
+            'collation' => 'utf8mb4_unicode_ci',
+            'prefix' => '',
+            'strict' => false,
+        ],
+
+        'new' => [
+            'driver' => 'mysql',
+            'host' => env('DB_HOST', '127.0.0.1'),
+            'port' => env('DB_PORT', '3306'),
+            'database' => env('DB_NEW_DATABASE', 'base_dcus_cooperation_v2'),
+            'username' => env('DB_USERNAME', 'root'),
+            'password' => env('DB_PASSWORD', ''),
+            'charset' => 'utf8mb4',
+            'collation' => 'utf8mb4_unicode_ci',
+            'prefix' => '',
+            'strict' => false,
+        ],
+
         'pgsql' => [
             'driver' => 'pgsql',
             'url' => env('DATABASE_URL'),
