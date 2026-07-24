@@ -1,0 +1,66 @@
+<section class="dashboard-counts no-padding-bottom">
+  <div class="container-fluid">
+    <div class="row bg-white has-shadow">
+      <!-- Item -->
+      <div class="col-xl-3 col-sm-6">
+        <div class="item d-flex align-items-center">
+          <div class="icon bg-violet"><i class="fa fa-university"></i></div>
+          <div class="title"><span>Nos<br>Partenaires</span>
+            
+          </div>
+          <div class="number"><strong>{{ $nb_partenaire }}</strong></div>
+        </div>
+       <div class="mx-2">
+        <div class="progress">
+              <div role="progressbar" style="width: 25%; height: 4px;" aria-valuenow="25" aria-valuemin="0" aria-valuemax="100" class="progress-bar bg-violet"></div>
+            </div>
+       </div>
+      </div>
+      <!-- Item -->
+      <div class="col-xl-3 col-sm-6">
+        <div class="item d-flex align-items-center">
+          <div class="icon bg-red"><i class="fa fa-university"></i></div>
+          <div class="title"><span>Structures<br> partenaires</span>
+           
+          </div>
+          <div class="number"><strong>{{ $nb_structures_partenaires }}</strong></div>
+        </div>
+         <div class="mx-2">
+             <div class="progress">
+              <div role="progressbar" style="width: 70%; height: 4px;" aria-valuenow="70" aria-valuemin="0" aria-valuemax="100" class="progress-bar bg-red"></div>
+            </div>
+          </div>
+      </div>
+      <!-- Item -->
+      <div class="col-xl-3 col-sm-6">
+        <div class="item d-flex align-items-center">
+          <div class="icon bg-green"><i class="fa fa-book"></i></div>
+          <div class="title"><span>Accords</span>
+           
+          </div>
+          <div class="number"><strong>{{ $nb_accords }}</strong></div>
+        </div>
+         <div class="mx-2">
+              <div class="progress">
+              <div role="progressbar" style="width: 40%; height: 4px;" aria-valuenow="40" aria-valuemin="0" aria-valuemax="100" class="progress-bar bg-green"></div>
+            </div>
+          </div>
+      </div>
+      <!-- Item -->
+      <div class="col-xl-3 col-sm-6">
+        <div class="item d-flex align-items-center">
+          <div class="icon bg-orange"><i class="fa fa-flag"></i></div>
+          <div class="title"><span>Pays</span>
+           
+          </div>
+          <div class="number"><strong>{{ $nb_pays }}</strong></div>
+        </div>
+         <div class="mx-2">
+               <div class="progress">
+              <div role="progressbar" style="width: 50%; height: 4px;" aria-valuenow="50" aria-valuemin="0" aria-valuemax="100" class="progress-bar bg-orange"></div>
+            </div>
+          </div>
+      </div>
+    </div>
+  </div>
+</section>

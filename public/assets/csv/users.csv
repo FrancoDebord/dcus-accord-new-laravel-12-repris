@@ -1,0 +1,19 @@
+﻿user_id;user_name;user_password;role_id;user_nom;user_prenom;user_fonction;user_travail;user_contact
+22;;;;;;;;
+40;admin;lionel;0;NOM;PRENOMS;FONCTION;mail@gmail.com;97-10-05-36
+42;VOVAL;COM;;SAVI;Prisca;Agent de l'Admin. publique;dcus@yahoo.fr;11-11-11-11
+43;FEMI;lionel;;PRINCE;lionel;Agent de l'Admin. publique;ddd@gmail.com;33-33-33-33
+44;ADJIBI;1972;;ADJIBI;Nassirou;Agent de l'Admin. publique;nass@hotmail.com;11-11-11-11
+45;ELIANE;yolande;;SAIZONOU;eliane;Autres...;122233yh@kkkk.ooo;11-22-22-23
+46;LASTAR;coco;;FRANCISCO;léonida;Agent de l'Admin. publique;prisleo8@yahoo.fr;11-11-11-11
+47;ELSY;fernande;;YEMADJRO;Rodrigue;Agent de l'Admin. publique;rodyemadjro@yahoo.fr;11-11-11-11
+48;SEDJIVOH;SEDJIVOH;;SAIZONOU;ELIANE;Agent de l'Admin. publique;SEDJIVOH@YAHOOFR;97-64-43-14
+49;SAIZONOU;saizonou;;SAIZONOU;eliane;Agent de l'Admin. publique;eliane gmailcom;97-64-43-14
+50;MENONMAKOUDJI;MANASSE;;MENONMAKOUDJI;D. RODOLPHE;Stagiaire;MOLDENIS01@YAHOO.FR;95-63-49-84
+51;ADAM;ADAM;;ADAM;ZACHARIE;Stagiaire;ADAMZAC@YAHOO.FR;96-26-64-23
+52;HOJULYA;PERSPICA;;HOUNKPOKOU;YABO JULIETTE;Stagiaire;HOJULYA@YAHOO.FR;97-46-10-75
+53;IRENE;0000;;FREITAS;IRENE;Stagiaire;bfpricesse@gmail.com;94-40-69-00
+54;THEODORE;1989;;GBEZIN;theodore;Stagiaire;theodore@gmail.com;96-71-08-81
+55;TQJ;;;;;;;
+56;TOGBE;;;;;;;
+57;KANT;06175404;;TOGBE;kant;Etudiant(e);kant@gmailcom;21-12-25-87

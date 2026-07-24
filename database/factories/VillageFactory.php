@@ -1,0 +1,29 @@
+<?php
+
+namespace Database\Factories;
+
+use App\Village;
+use Illuminate\Database\Eloquent\Factories\Factory;
+
+class VillageFactory extends Factory
+{
+    /**
+     * The name of the factory's corresponding model.
+     *
+     * @var string
+     */
+    protected $model = Village::class;
+
+    /**
+     * Define the model's default state.
+     *
+     * @return array
+     */
+    public function definition()
+    {
+        return [
+            "nom_village"=>$this->faker->streetName,
+            "arrondissement_id"=>rand(1,77)
+        ];
+    }
+}

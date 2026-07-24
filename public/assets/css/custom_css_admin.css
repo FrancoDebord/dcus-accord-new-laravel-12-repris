@@ -1,0 +1,33 @@
+.mtop-20 {
+    margin-top: -20px;
+}
+
+.mtop-40 {
+    margin-top: -40px;
+}
+
+.mtop-60 {
+    margin-top: -60px;
+}
+
+.mtop-10 {
+    margin-top: -10px;
+}
+
+.ma-liste {
+    list-style-type: square;
+}
+
+.zone_texte {
+    max-width: 100%;
+    max-height: 100%;
+    min-height: 100px;
+}
+
+.xx-small {
+    font-size: small;
+}
+
+.hides {
+    display: none;
+}

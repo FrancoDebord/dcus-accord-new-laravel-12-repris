@@ -1,0 +1,383 @@
+﻿N°;Part_a_name;Part_b_name;Part_c_name;Part_e_name;Part_d_name;Part_b_Pays;Date_Accord;Domaine;Documents;Etabl_name;Accord_Type;Domaine_Type;Continent_pays
+1;UNB;UEL;;;;Belgique;04/11/1987;Programme d’Echange;Accord de coopération Scientifique et Culturelle;Tous Ets;Publique;Echange;Europe
+2;INE;INTEC;;;;France;04/03/1987;Formation des Etudiants et Comptables - Diplômes DECS et  DEC;Accord de coopération Scientifique Culturelle et Pédagogique;INE;Publique;Formation;Europe
+4;UNB;ULPS;;;;France;01/06/1988;Enseignement - Formation - Recherche;Accord de Coopération;Tous Ets;Publique;Formation;Europe
+5;UNB;Ulav;;;;Canada;03/03/1989;Agriculture - Alimentation;Accord-cadre;Tous Ets;Publique;Formation;Amérique du nord
+10;UNB;UNSA;;;;France;18/11/1991;Recherche - Enseignement - Echanges Culturel, scientifique et Pédagogique;Accord de coopération;Tous Ets;Publique;Formation;Europe
+11;IMSP;IIAS;;;;Italie;19/03/1991;Physique - Mathématiques;Accord de Coopération Scientifique;IMSP;Publique;Formation;Europe
+12;INE;CNAM;;;;France;07/02/1992;Formation des cadres Comptables Supérieurs et des Experts Comptables;Accord Universitaire;INE;Publique;Formation;Europe
+13;UNB;ULi2;;;;France;11/11/1992;Relation Scientifiques - Recherche - Enseignement Supérieur;Projet d’accord;Tous Ets;Publique;Formation;Europe
+14;UNB;UQTR;;;;Canada;29/07/1992;Recherche - Formation - Développement Technologique adapté;Accord de Coopération Scientifique;Tous Ets;Publique;Formation;Amérique du nord
+15;UNB;URCA;;;;France;26/03/1993;Recherche - Enseignement;Accord de coopération Universitaire;Tous Ets;Publique;Formation;Europe
+16;UNB;UB;;;;France;16/08/1993;Diffusion de la connaissance;Accord Interuniversitaire;Tous Ets;Publique;Echange;Europe
+17;UNB;CNAM;;;;France;08/07/1993;Science de l’ingénieur;Accord;Tous Ets;Publique;Formation;Europe
+18;UNB;UCLo;;;;France;16/04/1993;Enseignement - Laboratoire - Pharmacie;Convention de Coopération;Tous Ets;Publique;Formation;Europe
+19;INEEPS;INJS;;;;Niger;16/12/1995;Enseignement - Recherche;Accord de coopération;INEEPS;Publique;Formation;Afrique
+21;UNB;Upo;;;;France;02/01/1995;Formation - enseignement - échanges culturels, scientifiques et pédagogiques;Accord de Coopération Universitaire;FAST;Publique;Formation;Europe
+22;UNB;AUPELF;;;;Canada;11/12/1995;Mise en place du centre SYFED à l’UNB;Convention d’hébergement;Tous Ets;Publique;Développement;Amérique du nord
+23;UNB;CEERPC;;;;Chine;11/08/1995;Tradition - Interprétation - documentation scientifique;Protocole d’entente;Tous Ets;Publique;Echange;Asie
+24;UNB;UQH;;;;Canada;20/03/1995;Formation - Enseignement - Recherche;Protocole d’entente;Tous Ets;Publique;Formation;Amérique du nord
+26;UNB;EIER;ETSHER;;;Burkina Faso;12/07/1996;Echange d’enseignants et de chercheurs;Accord de coopération scientifique  technique;Tous Ets;Publique;Echange;Afrique
+27;UNB;Gouv USA;;;;USA;25/07/1996;Listening comprehension - Didacties - Littérature et civilisation Américaine en 3e et 4e années;Protocole d’entente;Tous Ets;Publique;Formation;Amérique du nord
+28;FSS;FM;;;;Allemagne;01/07/1996;Echange d’enseignants et d’étudiants du 3e cycle;Convention et Coopération;FSS;Publique;Echange;Europe
+29;UNB;UFM;;;;Allemagne;20/08/1997;Recherche - Formation et informations scientifiques;Accord Général de coopération;Tous Ets;Publique;Formation;Europe
+30;UNB;CESAG;;;;Sénégal;23/05/1997;Echanges d’expériences en Ressources Humaines et en Logistique puis en renforcement institutionnel;Accord de coopération inter institution;INE;Publique;Echange;Afrique
+31;UNB;USTM;;;;Gabon;13/04/1997;Préparation de thèse en cotutelle sur « chimie »;Convention cadre;Tous Ets;Thèse;Diplôme;Afrique
+32;UNB;ICRAF;;;;Nigeria;25/08/1997;Education - formation;Mémorandum of understanding;Tous Ets;Publique;Formation;Afrique
+33;UNB;Ula;UO;;;Suisse;29/04/1997;Vérification de modalité de la subvention;Protocole Fixant les conditions de la subvention;Tous Ets;Publique;Développement;Europe
+34;INE;PPAB;CTA;;;Bénin;18/12/1997;Promotion de l’exportation de l’ananas du Bénin;Protocole d’accord;INE;Publique;Développement;Afrique
+35;UAC;Utu;;;;Italie;18/02/2011;Culture - Science - Didactique;Accord-Cadre  de coopération;Tous Ets;Publique;Formation;Europe
+36;UAC;DRHST;;;;Bénin;22/11/2011;Demande financière pour « appui à la formation des formateurs dans la production de matériel didactique numérique »;Accord;Tous Ets;Publique;Développement;Afrique
+37;ENAM;ERSUMA;;;;Bénin;01/03/2011;Etude sur l’harmonisation du droit de travail dans des Etats membres de l’OHADA et le renforcement des connaissances et capacité des acteurs de l’administration publique;Accord de partenariat;ENAM;Publique;Formation;Afrique
+38;UAC;UDSD;;;;Bénin;18/02/2011;Sciences - Pédagogie;Accord-Cadre de coopération académique;Tous Ets;Publique;Formation;Afrique
+39;UAC;IEPL;;;;Bénin;15/02/2011;Sciences - Pédagogie;Accord interuniversitaire;Tous Ets;Publique;Formation;Afrique
+40;UAC;IRGIB-Africa;;;;Bénin;28/07/2011;Enseignement Supérieur - Recherche scientifique;Accord-cadre de coopération;Tous Ets;Publique;Formation;Afrique
+41;UAC;UND;;;;Tchad;14/09/2011;Sciences - Pédagogie - Administration - Sport - Culture;Accord interuniversitaire;Tous Ets;Publique;Formation;Afrique
+44;UAC;ISFOP;;;;Bénin;28/07/2011;Enseignement supérieur - Recherche scientifique;Accord-cadre de coopération;Tous Ets;Publique;Formation;Afrique
+45;UAC;AASD;;;;France;21/07/2011;Projet de salle de documentation par internet et de salle de rédaction des thèses et mémoires;Convention financière et de mise en œuvre;Tous Ets;Publique;Développement;Europe
+46;UAC;Jean-Paul Ledant;;;;France;30/12/2011;appui méthodologique concernant la préparation d’un cadre logique en vue de la préparation d’un nouveau programme d’appui institutionnel de la CUD;Contrat de prestation de service;Tous Ets;Publique;Développement;Europe
+47;UAC;UPPS;EPA;;ICCROM;France;20/04/2011;Diplôme de spécialiste en conservation préventive dans les musées, les bibliothèques et les archives d’Afrique Sub-Saharienne;Convention;Tous Ets;Publique;Diplôme;Europe
+48;UAC;UCAD;;;;Sénégal;24/05/2011;Cotutelle international de thèse;Convention;Tous Ets;Thèse;Diplôme;Afrique
+49;UAC;UBN;;;;Nigeria;06/12/2011;Recherche - Enseignement - Culture - Communication;Protocole d’accord de coopération;Tous Ets;Publique;Formation;Afrique
+50;UAC;ECB;;;;Bénin;28/11/2011;Création d’école Maternel, Primaire, Secondaire et Universitaire - Assistance aux pauvres et abandonnés;Protocole d’accord;Tous ETS;Publique;Développement;Afrique
+51;UAC;UA;;;;France;16/05/2011;Enseignement - Recherche;Accord de coopération;Tous Ets;Publique;Formation;Europe
+52;UAC;MTN;;;;Bénin;03/05/2011;Centre Numérique de Recherche Documentaire;Convention de partenariat;Tous Ets;Publique;Développement;Afrique
+53;UAC;AUF;;;;Sénégal;22/06/2011;"Soutien des laboratoires d’origine dans le cadre du Programme ""Horizons Francophones""";Convention;Tous Ets;Publique;Développement;Afrique
+54;UAC;ULCO;;;;France;15/11/2011;Sur le thème : « Caractéristiques physico-chimiques et effets toxicologique des polluants particulaires et gazeux d’origine automobile et industrielle de la ville de Cotonou »;Convention;Tous Ets;Thèse;Diplôme;Europe
+55;ENAM;EADSP;;;;France;17/08/2011;Echange scientifique et universitaires;Convention Partenariat;Tous Ets;Publique;Echange;Europe
+57;UAC;UAM;;;;France;12/07/2013;Sciences humaines - Science Sociales;Accord de coopération internationale;Tous Ets;Publique;Formation;Europe
+59;UAC;UPe;;;;France;12/04/2001;Renforcement - Elargissement;Avenant à l’accord-cadre de coopération;Tous Ets;Publique;Développement;Europe
+60;UAC;INRS;;;;Canada;09/04/2014;Développement - Recherche - Formation;Entente de collaboration internationale;Tous Ets;Publique;Développement;Amérique du nord
+61;UNB;UAP;;;;Bénin;19/07/1999;Relation moelusques diptères aquatiques de milieu à distomatose au Bénin;Convention de cotutelle de thèse;Tous Ets;Thèse;Diplôme;Afrique
+62;UAC;ULi2;;;;France;11/01/2003;Renforcement des bases culturelles - Enseignement - Recherche;Protocole d’accord;Tous Ets;Publique;Développement;Europe
+63;UAC;UOr;;;;USA;10/09/2003;Thème : « Marché parallèle des médicaments au bénin-Fonctionnement et Implications »  de Mr Christian RIETSCH;Convention de cotutelle de thèse;Tous Ets;Thèse;Diplôme;Amérique du nord
+64;UAC;UJML;;;;France;06/01/2003;Thème : « Emergence de Nouveaux Acteurs de coopération décentralisés au Afrique sub-saharienne »  de Mr Christophe LIHOUENOU;Convention de cotutelle de thèse;Tous Ets;Thèse;Diplôme;Europe
+65;UAC;UPe;;;;France;26/09/2003;Science de la vie de Mr Moudachirou IBIKOUNLE;Convention de cotutelle de thèse;Tous Ets;Thèse;Diplôme;Europe
+66;UAC;FNUAP;;;;USA;20/03/2003;Conception et gestion des programmes et activité en santé;Accord de collaboration;Tous Ets;Publique;Développement;Amérique du nord
+67;UAC;UP;UTM;;;Bénin;14/03/2003;Recherche - Enseignement Supérieur;Accord de coopération;Tous Ets;Publique;Formation;Afrique
+77;UAC;UFC;;;;France;14/05/2003;Enseignement de Français - Formation d’Enseignement;Accord;Tous Ets;Publique;Formation;Europe
+78;UAC;UB;;;;France;24/04/2003;Développement de l’enseignement Supérieur - Recherche;Accord-cadre de coopération universitaire;Tous Ets;Publique;Développement;Europe
+79;UAC;AAn;;;;France;19/03/2003;Sciences - Technique;Accord de coopération scientifique et technique;Tous Ets;Publique;Formation;Europe
+80;UAC;CIUF;;;;France;01/01/2008;Coopération au développement;Coopération Universitaire Institutionnelle/Avenant à la convention;Tous Ets;Publique;Développement;Europe
+81;UAC;UVSQY;;;;France;13/01/2003;Echanges de documents d’enseignement de recherche, d’étudiants;Convention de coopération;FSS;Publique;Echange;Europe
+82;UAC;UOt;;;;Canada;22/01/2003;Echanges de connaissances scientifiques et pédagogiques dans les sciences médicales;Convention de coopération universitaire;Tous Ets;Publique;Echange;Amérique du nord
+83;Gouv Bénin;IRD;;;;Bénin;17/07/2003;Recherche - Expertise - Formation Informations Scientifiques et technique;Accord de siège;Tous Ets;Publique;Formation;Afrique
+84;Gouv Bénin;AUF;;;;Canada;12/06/2003;Développement de la formation soutien de la Production des conteurs pédagogique et scientifiques;Accord de siège;Tous Ets;Publique;Développement;Amérique du nord
+85;UAC;UEVE;;;;France;19/01/2004;Création d’un Institut - Universitaire de formation professionnalisées développement social et Institutions démocratiques;Avenant à la convention de coopération Universitaire;Tous Ets;Publique;Développement;Europe
+88;UAC;FGFRM;;;;Suisse;28/10/2004;Formation en santé création site interactif;Avenant N° 1 à L’accord de coopération;FSS;Publique;Formation;Europe
+91;UAC;UVSQY;;;;France;13/03/2003;Science de gestion et Economique de  M. HOUNMENOU G. Bernard;Convention de cotutelle de thèse;FASEG;Thèse;Diplôme;Europe
+92;UAC;ULPS;;;;France;03/09/2003;Biochimie - Biologie Moléculaire;Convention de cotutelle de thèse;Tous Ets;Publique;Formation;Europe
+93;UAC;UOr;;;;France;10/07/2003;Sciences Economiques;Convention de cotutelle de thèse;FASEG;Publique;Formation;Europe
+94;UAC;UPe;;;;France;12/09/2003;Droit;Avenant N°4 à l’accord-cadre de coopération;Tous Ets;Publique;Formation;Europe
+95;UAC;UPe;;;;France;04/04/2003;Elargissement de laboratoire de pharmacologie et d’homologie;Avenant N°3 à l’accord-cadre de coopération;Tous Ets;Publique;Développement;Europe
+96;FAB;ERM;;;;Belgique;01/01/2003;Formation Militaire et Médicale;Avenant N°1 au Protocole d’accord;FSS;Publique;Formation;Europe
+100;Gouv Bénin;Gouv Côte d'ivoire;;;;Côte d'Ivoire;15/05/2014;Enseignement supérieur - Recherche scientifique;Accord de coopération;Tous Ets;Publique;Formation;Afrique
+101;Gouv Bénin;Gouv Côte d'ivoire;;;;Côte d'Ivoire;16/12/1999;Enseignement supérieur - Recherche scientifique;Accord de coopération;Tous ETS;Publique;Formation;Afrique
+102;UAC;Gouv Côte d'ivoire;;;;Côte d'Ivoire;08/07/2013;Contribution financière annuelle du gouvernement de côte d’ivoire à l’endroit de l’école du patrimoine Africain;Accord de coopération;Tous ETS;Publique;Développement;Afrique
+103;UAC;C/UEMOA;;;;Burkina Faso;25/03/2004;Gestion du soutien à la formation recherche 2003-2004;Convention;Tous ETS;Publique;Développement;Afrique
+139;UAC;UAMN;;;;Niger;29/07/2004;Développement de la coopération;Convention cadre de coopération;Tous ETS;Publique;Développement;Afrique
+142;UAC;ULi2;;;;France;26/10/2004;Sciences Technologies;Convention de coopération de cotutelle de thèse;Tous ETS;Thèse;Diplôme;Europe
+144;UAC;UEVE;;;;France;08/07/2005;Développement de la Recherche - Enseignement supérieur;Accord de coopération;Tous ETS;Publique;Développement;Europe
+145;UAC;UPXN;;;;France;11/10/2004;Enseignement - Recherche;Accord - cadre de coopération;Tous ETS;Publique;Formation;Europe
+146;UAC;UT;;;;Tunisie;23/10/2004;Recherche enseignement;Accord de coopération interuniversitaire;Tous ETS;Publique;Formation;Afrique
+147;UAC;UCO;;;;France;08/10/2004;Enseignement - Formation - Recherche;Accord - cadre de coopération scientifique et technique;Tous ETS;Publique;Formation;Europe
+148;UAC;TAU;;;;USA;17/06/2004;Enseignement - Recherche;Mémorandum d’accord de coopération;Tous ETS;Publique;Formation;Amérique du nord
+151;UNB;CRDI;;;;Sénégal;07/08/2002;Projet de recherche : « Pollution des écosystèmes…… »;Protocole d’accord;Tous Ets;Thèse;Diplôme;Afrique
+152;CPU;AUF;CRUFAOCI;;;France;28/05/2002;Enseignement supérieur - Recherche;Mémorandum de partenariat;Tous Ets;Publique;Formation;Europe
+153;UAC;UP XI;;;;France;20/12/2002;Médecine;Convention de cotutelle de thèse;FAST;Thèse;Diplôme;Europe
+154;UAC;FUNDP;;;;Belgique;09/12/2002;Enseignement - Recherche;Convention de cession;FSS;Publique;Formation;Europe
+155;UAC;UPe;;;;France;31/05/2002;DEA en sciences de l’ingénieur et thèse;Avenant N°2 à l’Accord-Cadre de coopération;FAST;Thèse;Diplôme;Europe
+156;UAC;CIUF;;;;Belgique;27/11/2002;programme CUD  2003 - 2007;Coopération universitaire et institutionnelle;Tous Ets;Publique;Développement;Europe
+157;UAC;UPPS;;;;France;17/12/2002;Etude des populations et du développement;Accord de coopération Scientifique;Tous Ets;Publique;Développement;Europe
+158;UAC;FKA;C/UNESCO;;;Allemagne;23/01/2002;Projet promotion de la démocratie en Afrique de l’Ouest;Contrat;FADESP;Publique;Développement;Europe
+159;UAC;UND;;;;Tchad;12/06/2002;Enseignement - Recherche;Accord-cadre de coopération;Tous Ets;Publique;Formation;Afrique
+160;UAC;CCACB;;;;Chine;27/12/2002;Formation - Recherche;Accord de coopération;Tous Ets;Publique;Formation;Asie
+161;UAC;UAA;;;;Côte d'Ivoire;16/04/2004;Enseignement - Recherche;Accord-Cadre de coopération;Tous Ets;Publique;Formation;Afrique
+162;UAC;UPAM;;;;France;16/10/2002;Sciences;Accord interuniversitaire;Tous Ets;Publique;Formation;Europe
+163;UAC;SUNY;;;;USA;20/11/2002;Échange d’enseignants et  de personnels techniques formations;Accord Académique d’échange;FLASH;Publique;Echange;Amérique du nord
+164;UAC;UJML;;;;France;06/03/2014;Thème : « L’autorisation budgétaire en droit financier ouest-africains francophone »;Convention de cotutelle de thèse;Tous Ets;Thèse;Diplôme;Europe
+165;UAC;ULi2;;;;France;12/02/2014;Thème : « Travail informel à Cotonou : Impact sanitaire et environnemental »;Convention de coopération pour cotutelle de thèse;Tous Ets;Thèse;Diplôme;Europe
+166;UAC;UNa;;;;France;20/03/2014;Algèbre de processus de dépliages;Convention internationale de cotutelle de thèse;Tous Ets;Thèse;Diplôme;Europe
+167;UAC;UCBN;;;;France;03/04/2014;Thème « Comportement hydro-thermo  mécanique de matériaux structuraux pour la construction associant des fibres de kénaf à des terres argileuses du Bénin »;Convention de cotutelle de thèse;Tous Ets;Thèse;Diplôme;Europe
+168;UAC;UT2;;;;France;27/02/2014;Thème « La dynamique de l’occupation du sol dans le secteur de Natitingou Boukoumbé. De l’analyse diachronique à la modélisation prospective »;Convention de cotutelle de thèse;Tous Ets;Thèse;Diplôme;Europe
+169;UAC;ULi2;;;;France;27/02/2014;Santé Publique;Avenant à une convention de coopération de cotutelle de thèse;Tous Ets;Thèse;Diplôme;Europe
+170;UAC;UPPS;;;;France;31/03/2014;La licéité en droit constitutionnel;Convention internationale de cotutelle de thèse;Tous Ets;Thèse;Diplôme;Europe
+171;UAC;UPMC;;;;France;04/02/2014;Thème : « Analyse longitudinale multi variée par modèle mixtes et applications à l’épidémiologie du paludisme »;Convention de cotutelle internationale de thèse;Tous Ets;Thèse;Diplôme;Europe
+172;UAC;AU;;;;Nigeria;06/02/2014;Enseignement Supérieur - Recherche;Mémorandum d’entente;Tous Ets;Publique;Formation;Afrique
+173;UAC;UPor;;;;Portugal;17/04/2014;Enseignent Supérieur- Echange d’éducation;Accord de partenariat de consortium;Tous Ets;Publique;Formation;Europe
+175;UAC;ARES;;;;Belgique;29/04/2014;Programme d’Appui institutionnel pour la période 2014 - 2016;Convention d’exécution;Tous Ets;Publique;Développement;Europe
+176;UAC;INHA;;;;France;23/10/2013;Recherche - Développement Echange d’enseignants;Convention de coopération;Tous Ets;Publique;Formation;Europe
+177;UAC;INHA;;;;France;25/03/2014;Fixation des modalités de versement au profit de la bibliothèque de l’UAC;Convention de coopération de Fonds;Tous Ets;Publique;Développement;Europe
+178;UAC;ESACM;;;;France;09/04/2014;Echange culturelle;Convention de coopération d’échange;FLASH;Publique;Echange;Europe
+179;UAC;UG;;;;Allemagne;21/05/2014;Sciences - Education;Protocole de coopération académique et scientifique;Tous Ets;Publique;Formation;Europe
+180;UAC;ULa;;;;Canada;13/02/2014;Recherche - Enseignement - Formation;Accord-cadre de coopération;Tous Ets;Publique;Formation;Amérique du nord
+181;UAC;UJM;;;;France;15/07/2013;Formation continue - Recherche - Enseignement;Accord de coopération;Tous Ets;Publique;Formation;Europe
+183;UAC;UB1;;;;France;17/09/2013;Génie civil - Géotechnique - Travaux de recherche dans le cadre de l’obtention du doctorat;Accord Spécifique;Tous Ets;Publique;Formation;Europe
+184;UAC;UBB;;;;Roumanie;11/06/2013;Amélioration des programmes de recherche et d’éducation Echange d’étudiants, d’enseignants et de chercheurs;Accord de coopération;Tous Ets;Publique;Développement;Europe
+185;UAC;UNESCO;;;;Bénin;22/05/2012;Les devoirs et obligations du partenaire d’exécution du projet CAMPUS VIRTUEL AFRICAIN;Accord de partenariat d’exécution;Tous Ets;Publique;Développement;Afrique
+186;UAC;CHUB;;;;France;26/12/2012;Le garantir d’un meilleur niveau de formation dans le domaine des sciences médicales et accroître leur positionnement et rayonnement internationaux;Accord;FSS;Publique;Développement;Europe
+187;UAC;ULi2;;;;France;21/05/2012;Une écriture de l’urgence : Poétique et pragmatique du CMUS Journaliste de OUINGNON H Hyacinthe;Convention de coopération pour cotutelle de thèse;Tous Ets;Thèse;Diplôme;Europe
+189;UAC;UNa;;;;France;06/07/2012;Thème : « Le principe d’égalité en droit béninois et la famille »de Mme HONVOU Simone Kossiba;Convention de cotutelle internationale de thèse;Tous Ets;Thèse;Diplôme;Europe
+190;UAC;CAC;;;;Bénin;21/11/2012;Perspective de Renforcement mutuel;Accord Cadre de Partenariat;Tous Ets;Publique;Développement;Afrique
+191;UAC;UMa;;;;Niger;15/06/2012;Développement académique;Accord Cadre de Coopération;Tous Ets;Publique;Développement;Afrique
+192;UAC;UM II;;;;France;25/10/2012;Echange d’enseignants chercheurs, de personnels et d’étudiant dans le domaine de formation continue;Accord-cadre de coopération Inter universitaire;Tous Ets;Publique;Echange;Europe
+193;UAC;UTa;;;;Niger;31/07/2012;Développement académique;AccordCadre de  Coopération;Tous Ets;Publique;Développement;Afrique
+195;UAC;UA;;;;France;04/12/2012;Enseignement - Recherche;Accord de coopération;Tous Ets;Publique;Formation;Europe
+196;UAC;LIBS;;;;Gabon;09/11/2012;Enseignement Supérieur - Recherche scientifique;Accord-cadre de Coopération;Tous Ets;Publique;Formation;Afrique
+197;UAC;LPR;CNRS;;ESPCI;France;02/07/2012;Apport de la rosée pour lutter contre la désertification;Accord de coopération de recherche;Tous Ets;Publique;Développement;Europe
+198;UAC;AUF;;;;Canada;19/12/2012;Stimulation et valorisation de la recherche;Convention;Tous Ets;Publique;Développement;Amérique du nord
+200;UAC;UNP;;;;France;10/12/2012;Cloud Communautaire;Accord de principe;Tous Ets;Publique;Echange;Europe
+201;UAC;UNFII;;;;Italie;18/04/2012;The promotion forms of cooperation activities within scientific educational and training field of reciprocal interest;Accord Bilatéral;Tous Ets;Publique;Développement;Europe
+202;UAC;AfricaRice;;;;Bénin;05/06/2012;Enseignement Supérieur - Recherche scientifique rizicole;Accord-cadre de coopération;Tous Ets;Publique;Formation;Afrique
+203;UAC;UEF;;;;Brésil;28/08/2012;Exchange of professors researchers and student;Accord de coopération;Tous Ets;Publique;Echange;Amérique du sud
+205;UAC;Uio;;;;Nigeria;07/09/2012;Renforcement académique;Accord-cadre de coopération Inter universitaire;Tous Ets;Publique;Développement;Afrique
+206;UAC;ULu;;;;Congo;27/07/2012;Développement académique;Accord-cadre de coopération;Tous Ets;Publique;Développement;Afrique
+207;UAC;UDB;;;;Brésil;14/12/2012;Echange d’étudiants - Promotion d’évènements scientifiques;Accord de coopération académique, culturelle et scientifique;Tous Ets;Publique;Echange;Amérique du sud
+208;UAC;ULB;ESTBR;;;Belgique;24/09/2012;Relation scientifiques - Pédagogique et technique;Convention de coopération;Tous Ets;Publique;Echange;Europe
+209;UAC;UR;;;;France;18/09/2012;Sciences - Culture;Convention de coopération internationale;Tous Ets;Publique;Formation;Europe
+211;UAC;UZig;;;;Sénégal;26/12/2012;Recherche enseignement - Formation;Accord-cadre de coopération;Tous Ets;Publique;Formation;Afrique
+212;UAC;CHUB;;;;France;26/12/2012;Sciences pharmaceutiques;Accord Mobilité/Avenant N°2 à l’Accord-cadre;FSS;Publique;Formation;Europe
+213;UAC;UPS;;;;France;22/11/2012;Sciences - Technique;Accord de coopération Inter universitaire;Tous Ets;Publique;Formation;Europe
+214;UAC;UZin;;;;Niger;10/09/2012;Développement académique;Accord-cadre de coopération;Tous Ets;Publique;Développement;Afrique
+216;UAC;UBB;;;;Roumanie;16/09/2013;Communication - Programmes de recherche et d’éducation - Echange d’étudiants, d’enseignants, de chercheurs et de personnels;Accord de coopération;Tous Ets;Publique;Echange;Europe
+218;UNB;UD;;;;France;15/06/1982;Enseignement - Formation - Recherche;Accord Interuniversitaire;Tous Ets;Publique;Formation;Europe
+219;FSS;ULi2;;;;France;30/12/1982;Actions pédagogiques - Recherche  - Soins;Accord Interuniversitaire;FSS;Publique;Formation;Europe
+220;UNB;UPXN;;;;France;31/12/1993;Recherche - Enseignement - Encadrement des étudiants et des Chercheurs - Echanges d’enseignants - Formation des cadres techniques;Accord de coopération;Tous Ets;Publique;Formation;Europe
+221;UNB;UDBA;;;;Allemagne;19/03/1982;Littérature - Socio - culturelle - Sport - Biologie;Accord de coopération;Tous Ets;Publique;Formation;Europe
+222;UNB;UD;;;;France;25/01/1984;Enseignement - Santé - Pédagogique - Formation - Recherche;Accord Interuniversitaire;Tous Ets;Publique;Formation;Europe
+223;FSS;ULav;;;;Canada;19/04/1985;Enseignement - Formation - Recherche en Pédagogie;Accord Interuniversitaire;FSS;Publique;Formation;Amérique du nord
+224;UNB;ULPS;;;;France;17/06/1986;Recherche en Biologie - Moléculaire et cellulaire - Enseignement;Projet d’accord;Tous Ets;Publique;Formation;Europe
+225;UNB;WSU;;;;USA;29/05/1986;Echange internationale - Programmes d’étude - Recherche de financement;Accord de coopération;Tous Ets;Publique;Echange;Amérique du nord
+226;ENAM;MJDTRC;;;;Congo;25/05/2012;Echanges scientifiques et Universitaires - Renforcement des échanges existants;Convention de partenariat;ENAM;Publique;Echange;Afrique
+227;ENAM;DFC;;;;Niger;21/02/2012;Formation - Financement;Contrat;ENAM;Publique;Développement;Afrique
+228;UNB;UHPN;;;;France;18/01/1994;De science des matériaux et de génie Biologique;Convention cadre;Tous Ets;Thèse;Diplôme;Europe
+229;UNB;UH;;;;France;22/06/1999;Enseignement - Recherche - Formation de formateurs;Convention;Tous Ets;Publique;Formation;Europe
+230;UNB;IGR;;;;France;11/06/1999;Création de laboratoire de radiobiologie au Bénin avec échange de stagiaire;Convention;Tous Ets;Publique;Développement;Europe
+231;UNB;UVSB;;;;France;28/06/1999;Sciences - Pédagogie;Accord de coopération;FLASH;Publique;Formation;Europe
+232;UNB;ICCROM;;;;France;11/11/1998;Formation - Recherche - Perfectionnement de Professionnels africains;Convention;Tous Ets;Publique;Formation;Europe
+233;UNB;CBANDSBI;;;;USA;16/02/1998;Enseignement - Stage;Protocole d’entente;Tous Ets;Publique;Formation;Amérique du nord
+234;FLASH;FP III;;;;Allemagne;15/07/1998;Echange de chercheurs doctorants échange d’étudiants - Echange de l’information et de littérature;Accord de Coopération Scientifique;Tous Ets;Publique;Echange;Europe
+235;UNB;CNAM;;;;France;17/02/1998;Diffusion de la documentation;Avenant N°1 à la Convention;Tous Ets;Publique;Echange;Europe
+236;UAC;UPS;;;;France;29/03/2007;Enseignement - Recherche;Protocole d’accord;Tous Ets;Publique;Formation;Europe
+237;UAC;ULCO;;;;France;04/04/2007;Recherche - Enseignement - Formation - Diffusion de connaissances scientifique et culturelle;Protocole d’accord de coopération;Tous Ets;Publique;Formation;Europe
+238;UAC;UAA;;;;Côte d'Ivoire;29/08/2007;Mise en œuvre du Projet institutionnalisation de l’approche écosystème et santé humaine ne Afrique de l’Ouest et de centre;Protocole d’accord;Tous Ets;Publique;Développement;Afrique
+239;ENAM;MCA;;;;Bénin;31/12/2007;Mise en œuvre des activités du Projet  Accès à la Justice;Protocole d’Accord de partenariat;ENAM;Publique;Développement;Afrique
+276;UAC;ULi2;;;;France;04/10/2007;Cotutelle de thèse;Avenant à une convention de coopération;Tous Ets;Thèse;Diplôme;Europe
+277;UAC;UR;;;;France;17/04/2007;Sciences - Formation - Communication;Convention de coopération internationale;Tous Ets;Publique;Formation;Europe
+278;UAC;AUF;;;;Canada;03/10/2007;"Formation régionale des Formateurs aux TIC :""FFTI-Transfert 2007""";Convention de partenariat;Tous Ets;Publique;Formation;Amérique du nord
+279;UAC;PAT;;;;France;06/02/2013;Echange entre enseignants et chercheurs de l’UAC - organisation forum, séminaire, colloque…-Recherche, publication;Accord-cadre de coopération;Tous Ets;Publique;Echange;Europe
+280;ESGCVAK;UAC;;;;Bénin;31/07/2013;Enseignement supérieur - Recherche scientifique;Accord-cadre de coopération;Tous Ets;Privée;Formation;Afrique
+281;ESTIM;UAC;;;;Bénin;31/07/2013;Enseignement supérieur - Recherche scientifique;Accord-cadre de coopération;Tous Ets;Privée;Formation;Afrique
+282;ISOR;UAC;;;;Bénin;31/07/2013;Enseignement supérieur  -Recherche scientifique;Accord-cadre de coopération;Tous Ets;Privée;Formation;Afrique
+283;IUP;UAC;;;;Bénin;31/07/2013;Enseignement supérieur - Recherche scientifique;Accord-cadre de coopération;Tous Ets;Privée;Formation;Afrique
+284;UAC;Usar;;;;Tchad;21/11/2013;Coopération scientifique et développer les programmes de recherche;Accord de coopération;Tous Ets;Publique;Développement;Afrique
+286;UAC;AUUP;;;;Inde;02/04/2013;Développement Scientifique et formation;Accord;Tous Ets;Publique;Développement;Asie
+287;ENEAM;ERSM;;;;Bénin;01/03/2013;Formation - Recherche;Accord de partenariat;Tous Ets;Publique;Formation;Afrique
+288;UAC;DFC;;;;Burkina Faso;21/02/2012;Développement scientifique;Contrat;Tous Ets;Publique;Développement;Afrique
+289;UAC;UJMo;;;;France;17/01/2012;Echange de connaissances;Convention de partenariat;Tous Ets;Publique;Echange;Europe
+290;UAC;IRD;;;;France;02/11/2013;Recherche scientifique et technique - Formation;Contrat de collaboration scientifique;Tous Ets;Publique;Formation;Europe
+292;UAC;UAN;;;;Burkina Faso;18/12/2013;Enseignement - Recherche - Formation - Echanges documentaires et publications de travaux;Accord de partenariat;Tous Ets;Publique;Formation;Afrique
+293;UAC;FDCD;;;;Pays-bas;29/09/2013;Enseignement  - Formation - Réalisation du Projet : mise en place d’un institut de la sécurité alimentaire au Bénin (SECURA);Accord de partenariat;FSA;Publique;Formation;Europe
+294;UAC;UCF;UCA-Bénin;;;Bénin;16/04/2012;Don de matériels techniques Mobile GPS trimble GEOXH (Hard carrying case;Acte de Donation;Tous Ets;Publique;Développement;Afrique
+296;UAC;UPSc;;;;Allemagne;17/10/2012;Relations amicales échange sur le plan académique et culturel;Accord de coopération;Tous Ets;Publique;Echange;Europe
+298;UAC;UPS;;;;France;03/04/2012;Océanographie physique et  Applications;Convention Master 2;Tous Ets;Thèse;Diplôme;Europe
+301;UAC;UM II;;;;France;31/12/2007;Thèse de TCHOBO Fidèle Paul en Sciences de la vie;Convention de cotutelle de thèse;Tous Ets;Thèse;Diplôme;Europe
+302;UAC;INPL;;;;France;20/06/1999;Electronique - Mécanique - Transformation - Agroalimentaire;Accord de coopération;Tous Ets;Publique;Formation;Europe
+303;UAC;UFC;;;;France;01/10/1999;Enseignement du français - Formation d’enseignants;Accord;Tous Ets;Publique;Formation;Europe
+304;UNB;UBU;;;;Burundi;22/11/1999;Enseignement - Recherche;Accord de coopération;Tous Ets;Publique;Formation;Afrique
+305;UAC;USDA;;;;USA;15/11/2007;Training opportunité - Professional développement;Memorandum of understanding;Tous Ets;Publique;Formation;Amérique du nord
+306;UAC;UQAM;;;;Canada;19/09/2007;Chercheurs - Développement de projet de coopération;Protocole d’entente Cadre;Tous Ets;Publique;Développement;Amérique du nord
+307;UAC;UCBN;;;;France;25/05/2007;DEGUENON Alexis Armand;Convention de cotutelle internationale de thèse;Tous Ets;Thèse;Diplôme;Europe
+308;UAC;JCI - Bénin;;;;Bénin;31/12/2007;Organisation du Salon libre du Bénin - Communication;Convention de partenariat;Tous Ets;Publique;Développement;Afrique
+309;UAC;UBP;;;;France;28/02/2007;Thèse de NOUDOGBESSI Jean Pierre AKODOGBO dans le domaine de la Science de vie;Convention de cotutelle de thèse;Tous Ets;Thèse;Diplôme;Europe
+313;UAC;CNAM;;;;France;31/07/2007;Diplômes DCG, DGC, DSGC et DSCG - Master en comptabilité et Audit-Certificat et Bachelor en comptabilité;Convention;ENEAM;Publique;Diplôme;Europe
+315;UAC;HFHUB;IRD;;;France;03/09/2007;Enseignement - Recherche;Accord de coopération;Tous Ets;Publique;Formation;Europe
+316;UAC;Ubu;;;;Burundi;12/12/2006;Création d’une chaire UNESCO en physique mathématique et application;Accord;Tous Ets;Publique;Développement;Afrique
+317;UAC;UNESCO;;;;France;12/05/2006;Enseignement - Recherche;Accord-cadre de coopération;Tous Ets;Publique;Formation;Europe
+318;UAC;UK;;;;Togo;25/07/2006;Formation - Recherche;Accord de coopération;Tous Ets;Publique;Formation;Afrique
+319;UAC;ULB;;;;Belgique;04/09/2006;Recherche - Enseignement supérieur;Accord de coopération;LAPSM;Publique;Formation;Europe
+320;UAC;UM III;IRD;IRSP;CREC;France;02/11/2006;Mise en œuvre d'un Master International d’Entomologie médicale et vétérinaire (MIE);Convention de coopération;Tous Ets;Publique;Diplôme;Europe
+321;UAC;UCBN;;;;France;08/11/2006;Echange culturel scientifique;Protocole d’intention de coopération interuniversitaire;Tous Ets;Publique;Echange;Europe
+322;UAC;YES;UMB;;;USA;24/07/2006;International education and Sustainable Development;Accord de coopération et du développement;Tous Ets;Publique;Développement;Amérique du nord
+323;UAC;ULB;;;;Belgique;22/02/2006;Scientifique - Recherche;Convention de coopération;Tous Ets;Publique;Formation;Europe
+324;UAC;AUF;;;;Sénégal;02/03/2006;Renforcement institutionnel;Convention;Tous Ets;Publique;Développement;Afrique
+325;UAC;CACB;;;;Chine;13/03/2006;Formation d’étude et de l’inscription de 50 étudiants;Accord  de coopération;Tous Ets;Publique;Formation;Asie
+326;UAC;UEVE;;;;France;01/02/2010;Recherche - Formation des formateurs en master II et les thèses en cotutelle;Accord  de coopération;Tous Ets;Publique;Formation;Europe
+327;UAC;UTEA;;;;Russie;23/06/2006;Présentation des cours magistraux des travaux scientifiques;Accord Cadre;Tous Ets;Publique;Développement;Europe
+328;UAC;CNAM;;;;France;20/12/2006;Présentation d’un mémoire administratif;Avenant à la convention;Tous Ets;Publique;Développement;Europe
+329;UAC;DNRST;;;;Guinée;24/07/2006;Agro-industrie Botanique méthode chromatographique  chimie et valorisation des plantes aromatique et des plantes essentielles.;Accord  de coopération;Tous Ets;Publique;Formation;Afrique
+330;UAC;IRD;;;;France;09/01/2006;Science de la vie et de la terre - Science pour l’ingénieur;Accord Cadre;Tous Ets;Publique;Formation;Europe
+331;UAC;UAB;;;;Tchad;30/07/2006;Enseignement - Recherche;Accord  de coopération;Tous Ets;Publique;Formation;Afrique
+332;UAC;FASHS;;;;France;24/11/2005;Sociales et humaines;Cotutelle de thèse;Tous Ets;Thèse;Diplôme;Europe
+333;UAC;UPN;;;;France;17/10/2006;Inondation, risques sanitaire et en jeux de développement dans le littoral Béninois, Cotonou, zone risque mais fortement convoitée;Convention de cotutelle;Tous Ets;Thèse;Diplôme;Europe
+334;UAC;UPM;;;;France;23/11/2005;Discrimination fondée sur la religion ou les convictions  en matière de travail : procédé de gestion l’OIT  dans les pays Africains;Convention de cotutelle;Tous Ets;Thèse;Diplôme;Europe
+335;UAC;UPI;;;;France;17/01/2006;La préparation de la thèse;Cotutelle de thèse;Tous Ets;Thèse;Diplôme;Europe
+336;UAC;ENGREF;;;;France;12/01/2006;Caractérisation hydrothermique des matériaux locaux de construction (Bois composite ciment bois terre stabilisée);Convention  de cotutelle de thèse;Tous Ets;Thèse;Diplôme;Europe
+348;UAC;UPVD;;;;France;30/10/2009;Enseignement - Recherche gouvernance administrative;Renouvellement de l’accord de coopération;Tous Ets;Publique;Formation;Europe
+349;UAC;UF;;;;Allemagne;17/08/2009;Recherche scientifique - Echange documentaire d’enseignement;Accord international de coopération;Tous Ets;Publique;Formation;Europe
+350;UAC;UC;;;;Italie;13/07/2009;Enseignement - Recherche;Accord cadre;Tous Ets;Publique;Formation;Europe
+351;UAC;UDS;;;;Cameroun;30/07/2009;Science - Enseignement;Accord-cadre de coopération;Tous Ets;Publique;Formation;Afrique
+352;UAC;UB;;;;France;09/12/2009;Développement de l’enseignement Supérieur;Accord de coopération Universitaire;Tous Ets;Publique;Développement;Europe
+353;UAC;LIVSB;;;;France;15/10/2009;Institut de santé Publique d’épidémiologie et de développement;Protocole d’accord applicatif d’un Master à distance;Tous Ets;Thèse;Diplôme;Europe
+354;UAC;CIUF;;;;Belgique;31/12/2009;Exécution du programme ( CUI) partenaire 2009/2012;Coopération Universitaire Institutionnelle;Tous Ets;Publique;Développement;Europe
+355;UAC;WFU;;;;USA;10/03/2009;Enseignement Supérieur - Recherche;Protocole d’Accord;Tous Ets;Publique;Formation;Amérique du nord
+356;UAC;CAMILLIENS;;;;Bénin;24/07/2009;Formation en Santé à l'UAC;Protocole d’Accord;Tous Ets;Publique;Formation;Afrique
+357;UAC;UPM;;;;France;12/09/2009;Droits de l’homme;Avenant à la convention de cotutelle de thèse;Tous Ets;Thèse;Diplôme;Europe
+358;UAC;DGIC;;;;Chine;15/01/2009;Etablissement d’un institut Confucius;Convention de coopération;Tous Ets;Publique;Développement;Asie
+359;UAC;UCL;;;;France;13/10/2009;Formation en Medecine;Convention;FSS;Publique;Formation;Europe
+360;UAC;LASDEL;;;;Niger;09/01/2009;Enseignement - Recherche - Expertise Scientifique;Convention cadre de coopération Scientifique;Tous Ets;Publique;Formation;Afrique
+361;UAC;IC;;;;Chine;29/06/2009;Institut Confucius;Avenant à l’accord de coopération;Tous Ets;Publique;Développement;Asie
+362;UAC;CIUF;;;;Belgique;30/04/2009;Formation - Enseignement - Recherche;Coopération Universitaire Institutionnelle;Tous Ets;Publique;Formation;Europe
+363;UAC;UBS;;;;France;18/06/2009;Partenariat Pédagogique médicale TIC;Avenant à la convention de coopération;FSS;Publique;Développement;Europe
+364;UAC;UL;;;;Togo;14/12/2009;Recherche - Enseignement - Echange d’information scientifique;Accord interuniversitaire;Tous Ets;Publique;Formation;Afrique
+365;UAC;UMSS;;;;Bolivie;10/12/2009;Enseignement - Recherche administrative Universitaire;Accord de coopération;Tous Ets;Publique;Formation;Amérique du sud
+366;UAC;UCW;;;;Allemagne;13/03/2009;Recherche Scientifique - Enseignement - Communication;Accord;Tous Ets;Publique;Formation;Europe
+367;UAC;UO;LGBV;;;Burkina Faso;17/03/2009;Enseignement - Recherche liée à la génétique;Accord-cadre de coopération;Tous Ets;Publique;Formation;Afrique
+368;UAC;UTEA;;;;Russie;18/05/2004;Formation des chercheurs - Recherche;Accord-cadre de coopération;Tous Ets;Publique;Formation;Europe
+369;UAC;MEHU;UA;;;France;08/10/2004;Formation - Recherche;Accord de coopération;Tous Ets;Publique;Formation;Europe
+371;UAC;APB;;;;Bénin;29/10/2008;Développement;Protocole de transfert;Tous Ets;Publique;Développement;Afrique
+373;UAC;UPe;;;;France;21/12/2004;Enseignement - Recherche;Avenant N° 6 à L’accord de coopération;Tous Ets;Publique;Formation;Europe
+374;UAC;UPe;;;;France;16/07/2004;Faculté de droit;Avenant N° 5 à L’accord de coopération;FADESP;Publique;Formation;Europe
+375;UAC;FGFRM;;;;Suisse;28/10/2004;Médecine;Convention de coopération;FSS;Publique;Formation;Europe
+378;UAC;CIRAD;;;;France;09/04/2004;Etude d’oléagineux béninois en vue de favoriser leur exploitation par DJENONTIN Tindo Sébastien;Convention de cotutelle de thèse;Tous Ets;Thèse;Diplôme;Europe
+379;UAC;UPe;;;;France;08/07/2004;Sciences physiques de l’Université d’Abomey-Calavi;Convention de cotutelle de thèse;Tous Ets;Thèse;Diplôme;Europe
+380;UAC;UOr;;;;France;18/11/2004;Immunologie;Convention de cotutelle de thèse;Tous Ets;Thèse;Diplôme;Europe
+381;UAC;UNJ;;;;USA;28/04/2004;Programme d’échange académique;Accord de coopération;Tous Ets;Publique;Développement;Amérique du nord
+384;UAC;UP;;;;Bénin;15/07/2004;Formation - Recherche;Document-cadre de Concertation;Tous Ets;Publique;Formation;Afrique
+385;UAC;UCC;;;;Ghana;22/12/2004;Recherche - Education;Accord de coopération;Tous Ets;Publique;Formation;Afrique
+386;UAC;FRT;;;;France;25/07/2001;Formation - Recherche - Echanges de documents;Accord-cadre de coopération;Tous Ets;Publique;Formation;Europe
+387;UAC;UPe;;;;France;12/04/2001;Enseignement - Recherche;Accord-cadre de coopération;Tous Ets;Publique;Formation;Europe
+388;UNB;UM II;;;;France;08/06/2001;Sciences;Accord;Tous Ets;Publique;Formation;Europe
+389;UNB;Wua;;;;Pays-bas;01/08/2001;Réalisation du projet;Accord de coopération;Tous Ets;Publique;Développement;Europe
+390;UNB;UM III;;;;France;08/06/2001;Etude chimique et mise en valeur des plantes Béninoises;Accord Annexe 1;Tous Ets;Publique;Développement;Europe
+391;UAC;UPS XI;;;;France;15/03/2001;Enseignement - Recherche;Protocole d’accord;Tous Ets;Publique;Formation;Europe
+392;UNB;US;;;;France;02/01/2001;Enseignement - Recherche Scientifique;Convention de coopération;Tous Ets;Publique;Formation;Europe
+393;UAC;UPo;;;;France;27/12/2001;Formation - Recherche;Convention;Tous Ets;Publique;Formation;Europe
+394;UAC;Uge;;;;France;03/07/2001;Recherche - Formation;Protocole d’entente;Tous Ets;Publique;Formation;Europe
+395;UNB;UBP;;;;France;19/09/2001;Enseignement - Recherche Scientifique;Accord de coopération;Tous Ets;Publique;Formation;Europe
+396;UAC;CUB;;;;Congo;13/12/2001;Académique, scientifique, administratif;Accord-cadre de coopération interuniversitaire;Tous Ets;Publique;Formation;Afrique
+397;UAC;ULPS;;;;France;11/05/2001;Pharmacognosie et molécules naturelles bioactives;Accord de coopération;FAST;Publique;Formation;Europe
+398;UAC;UPSu;;;;Portugal;31/10/2013;Projet ANGLE;Accord d’entente;Tous Ets;Publique;Développement;Europe
+399;CEFORP;UPD;;;;France;27/12/2013;Recherche - Formation dans les Sciences sociales;Convention de collaboration Scientifique;Tous Ets;Publique;Formation;Europe
+400;ENAM;OIT;;;;France;26/09/2013;Introduction des Normes Internationales du Travail (NIT) et de Principes et Droits Fondamentaux au Travail (PDFT) dans le Programme de formation;Accord de partenariat;ENAM;Publique;Formation;Europe
+401;UAC;UCA;;;;Espagne;31/05/2013;Enseignement - Recherche;Accord de coopération;Tous Ets;Publique;Formation;Europe
+402;UAC;MID;;;;USA;03/06/2013;Mise place d’une plateforme de Partenariat - Développement des outils et instruments, Programmes et Projets;Protocole d’entente : MOU;Tous Ets;Publique;Développement;Amérique du nord
+403;UAC;UM I;;;;France;05/04/2013;Travaux de recherche 2010-2011 de  Mr Kpoton Jean-Claude;Avenant à la convention de cotutelle de thèse;Tous Ets;Thèse;Diplôme;Europe
+405;UAC;UM;;;;France;25/06/2012;Travaux de recherche 2011-2012 de MR Kpoton Jean Claude;Avenant à la convention de cotutelle de thèse;Tous Ets;Thèse;Diplôme;Europe
+406;UAC;UPXVIII;;;;France;28/06/2013;Analyse des pratiques informationnelle dans le champ du droit au Bénin;Convention de cotutelle de thèse;Tous Ets;Thèse;Diplôme;Europe
+407;UAC;Upa;;;;France;21/03/2013;Droit;Convention de cotutelle internationale de thèse;Tous Ets;Thèse;Diplôme;Europe
+411;UAC;UM;;;;Allemagne;19/03/2013;Recherche - Formation;Accord de coopération;Tous Ets;Publique;Formation;Europe
+412;UAC;RWU;;;;Allemagne;19/03/2013;Recherche - Formation;Accord de coopération;Tous Ets;Publique;Formation;Europe
+413;INMES;Par;PNCP;;;Bénin;25/06/2013;Contribuer à la réduction de la morbidité et de la mortalité liée au paludisme au Bénin;Mémorandum d’entente;Tous Ets;Publique;Développement;Afrique
+414;UAC;UNa;;;;France;27/02/2013;Français;Accord internationale de cotutelle de thèse;Tous Ets;Thèse;Diplôme;Europe
+415;UAC;UPXVIII;;;;France;23/04/2013;Géographie - Humaine et Régionale;convention de cotutelle de thèse;Tous Ets;Thèse;Diplôme;Europe
+417;UAC;Uli 1;;;;France;29/01/2014;Enseignement supérieur - Recherche scientifique et technique;convention de cotutelle de thèse;Tous Ets;Thèse;Diplôme;Europe
+418;UAC;UCJ;;;;Chine;14/06/2013;Génie civil et ingénierie mécanique et électronique;Protocole d’accord de formation;Tous Ets;Publique;Formation;Asie
+419;UAC;LUAS;;;;France;07/03/2014;Enseignement supérieur - Recherche;Accord de coopération;Tous Ets;Publique;Formation;Europe
+422;UAC;UMN;;;;Congo;20/02/2013;Scientifique - Prélogique - Administrative Pédagogique;Accord-cadre de coopération;Tous Ets;Publique;Formation;Afrique
+423;UAC;ONAUB;;;;Bénin;31/07/2013;Formation en architecture - Aménagement urbain;Accord-cadre de coopération;Tous Ets;Publique;Formation;Afrique
+424;UAC;UPaS;;;;France;12/11/2013;Mathématiques - Physique Chimie-Biologie;Accord inter-universitaire;Tous Ets;Publique;Formation;Europe
+425;UAC;ITM;FORS;CERMEL;;Allemagne;11/12/2013;Développement de la Recherche - Enseignement Supérieur;Convention de collaboration;Tous Ets;Publique;Développement;Europe
+427;UAC;UVA;;;;Kenya;20/12/2013;Adhésion au réseau UVA en qualité d'Institution Partenaire;Accord d'adhésion;Tous Ets;Publique;Echange;Afrique
+429;UAC;UEVE;;;;France;19/01/2004;Droit de l'Homme, Institutions Démocratiques, gouvernance locale et territoire, etc.;Accord de coopération;Tous Ets;Publique;Formation;Europe
+430;IRSP;ISDCAD;;;;Sénégal;20/09/2006;Formation - Enseignement - Recherche en Santé Publique;Projet de convention;Tous Ets;Privée;Formation;Afrique
+431;ESSF;FASEG;;;;Bénin;18/12/2009;Enseignement - Formation - Recherche;Convention de partenariat;Tous Ets;Privée;Formation;Afrique
+433;ISM-Adonaï;IPTEC;;;;Côte d'Ivoire;16/04/2007;Cours de renforcement aux étudiants de ISM Adonaï candidats au BTS;Convetion de partenariat;Tous Ets;Privée;Formation;Afrique
+574;ESSF;Institut CIBEMAG;;;;Ghana;13/02/2012;Formation initiale - formation continue - recherche dans les langues continues;Accord de partenariat;Tous Ets;Privée;Formation;Afrique
+575;ESGCVAK;2IE;;;;Burkina Faso;19/05/2010;Echange du personnel enseignant, chercheur, technique et administratif, formation à distance et des nouvelles technologies éducatives;Protocole d’accord;Tous Ets;Privée;Echange;Afrique
+576;ESGCVAK;Ulim;;;;France;17/11/2004;Préférentiel scientifique - Recherche commune;Protocole d’accord;Tous Ets;Privée;Echange;Europe
+577;ESGCVAK;ISMANS;;;;France;11/03/2008;Organisation concours EGA;Convention de coopération;Tous Ets;Privée;Diplôme;Europe
+578;ESGCVAK;Umai;;;;France;07/07/2008;Formation en Licence III;Convention cadre;Tous Ets;Privée;Diplôme;Europe
+579;ESGCVAK;ISTDI;;;;Cameroun;13/08/2008;Enseignement - Recherche scientifique;Accord cadre de partenariat;Tous Ets;Privée;Formation;Afrique
+580;ISM-Adonaï;PIM;;;;France;05/12/2007;Mission d’enseignement en gestion management et marketing;Convention de partenariat;Tous Ets;Privée;Formation;Europe
+581;ISM-Adonaï;UH;;;;France;30/01/2010;Enseignement - Gestion administrative universitaire;Accord cadre de coopération inter universitaire;Tous Ets;Privée;Formation;Europe
+582;ISM-Adonaï;UH;;;;France;07/12/2009;Mission d’enseignement en gestion management et marketing;Avenant à l’accord cadre inter universitaire;Tous Ets;Privée;Formation;Europe
+583;ISM-Adonaï;BRS Bénin;;;;Bénin;08/01/2008;Entrepreneuriat des jeunes;Protocole d’accord;Tous Ets;Privée;Développement;Afrique
+584;CERCO;FASEG;;;;Bénin;26/11/2012;Enseignement supérieur, formation technique et recherche à travers une synergie publique et privée;Accord cadre de partenariat;Tous Ets;Privée;Formation;Afrique
+585;UEPES;UAC;;;;Bénin;08/10/2013;Recrutement et formation des enseignants des universités et établissements privés d’enseignement supérieur;Document cadre d’échange;Tous Ets;Privée;Formation;Afrique
+586;CERCO;INJEPS;;;;Bénin;12/10/2006;Connexion internet et réseau intranet;Convention de partenariat;Tous Ets;Privée;Développement;Afrique
+587;CERCO;ISATech;;;;Côte d'Ivoire;10/01/2007;Création d’un établissement d’enseignement supérieur en Cote d’Ivoire;Contrat - Accord de partenariat;Tous Ets;Privée;Développement;Afrique
+588;CERCO;ISATech;;;;Côte d'Ivoire;27/09/2005;Enseignement académique;Contrat - Accord de partenariat;Tous Ets;Privée;Formation;Afrique
+589;CERCO;UP;;;;Bénin;04/06/2009;Enseignement - Formation - Recherche à travers une synergie publique - privé;Accord cadre de partenariat;Tous Ets;Privée;Formation;Afrique
+590;CERCO;CR-TICE;;;;Canada;27/06/2006;Science de l’éducation - NTIC;Entente de partenariat et de coopération;Tous Ets;Privée;Formation;Amérique du nord
+591;ISST;UMV;;;;Maroc;24/05/2013;Formation - coopération de recherche;Accord cadre de coopération;Tous Ets;Privée;Formation;Afrique
+592;UCAO;UAC;;;;Bénin;28/03/2013;Enseignement - Recherche scientifique;Accord cadre de coopération;Tous Ets;Privée;Formation;Afrique
+593;ESGCVAK;IUT Lokossa;;;;Bénin;15/06/2010;Système LMD;Avenant à l’accord  de partenariat;Tous Ets;Privée;Diplôme;Afrique
+594;ESGCVAK;EPAC;;;;Bénin;29/03/2011;Bibliothèque EPAC  - Validation des diplômes de Verechaguine par EPAC;Avenant à l’accord de partenariat;Tous Ets;Privée;Echange;Afrique
+595;ESGCVAK;UAC;;;;Bénin;31/07/2013;Mobilité des enseignants, des chercheurs et des étudiants - Formations et recherche;Accord-cadre de coopération;Tous Ets;Privée;Formation;Afrique
+596;FSS;HSPP;;;;Bénin;27/12/2012;Formation;Protocole d’accord;Tous Ets;Publique;Formation;Afrique
+597;CERCO;CEDRES;;;;Burkina Faso;25/11/2011;Enseignement - Formation - Recherche scientifique;Protocole d’accord cadre;Tous Ets;Privée;Formation;Afrique
+598;ENAS;TH;;;;Bénin;16/04/2012;Formation - Enseignement - Recherche;Accord de partenariat;Tous Ets;Privée;Formation;Afrique
+599;ISM-Adonaï;FASEG;;;;Bénin;06/04/2006;Formation - Enseignement - Recherche;Convention de partenariat;Tous Ets;Privée;Formation;Afrique
+600;ISM-Adonaï;CDB Sarl;;;;Bénin;27/05/2008;Formation - Recherche;Convention de partenariat;Tous Ets;Privée;Formation;Afrique
+601;ESGCVAK;IUT Lokossa;;;;Bénin;21/03/2007;Enseignement supérieur - Recherche;Accord de partenariat;Tous Ets;Privée;Formation;Afrique
+602;ESGCVAK;EPAC;;;;Bénin;04/05/2005;Enseignement - Recherche scientifique;Accord de partenariat;Tous Ets;Privée;Formation;Afrique
+603;ESGCVAK;LERGC-Sa;;;;Bénin;10/08/2009;Formation - Recherche;Accord de partenariat;Tous Ets;Privée;Formation;Afrique
+604;ESGCVAK;ISMANS;UAC;;ISFOP;France;19/03/2008;Enseignement - Recherche - Renforcement des capacités (Public-Privé);Accord cadre de partenariat;Tous Ets;Privée;Formation;Europe
+607;UNB;FUL;;;;France;24/06/1996;Echange - Environnement;Protocole de coopération;Tous Ets;Publique;Echange;Europe
+609;UAC;UBM;;;;Allemagne;19/04/2013;Echange  d'étudiants pour recherche et formation - Echange d'enseignants;Memorandum of understanding;Tous Ets;Publique;Echange;Europe
+612;UAC;JWG;;;;Allemagne;10/08/2009;Recherche - Echange d'étudiants et d'enseignants - Colloque …;Agreement on international cooperation;Tous Ets;Publique;Echange;Europe
+613;UAC;CIUF;;;;Belgique;11/10/2013;Convention d'exécution du programme ( CUI) partenaire 2009/2012;Avenant à la convention d'exécution du programme partenaire 2009/2012;Tous Ets;Publique;Développement;Europe
+616;UAC;CIUF;;;;Belgique;01/01/2008;convention d'exécution du programme CUD  2003 - 2007;Avenant à la convention concernant le programme 2003-2007;Tous Ets;Publique;Développement;Europe
+617;UAC;GU;;;;Belgique;15/08/2009;promotion des échanges scientifiques, de la culture et de la formation;Mémorandum of Understanding;Tous Ets;Publique;Développement;Europe
+618;UAC;ULB;;;;Belgique;30/06/2000;Convention de coopération;Avenant n°2 à la convention de coopération;Tous Ets;Publique;Echange;Europe
+619;UAC;FGAl;;;;Bénin;24/04/2014;Promotion de l'excellence, du développement, et l'épanouissement de la jeunesse;Accord-cadre de coopération;Tous Ets;Publique;Développement;Afrique
+620;UAC;INHA;;;;France;01/01/2014;Histoire de l'Art - Archéologie;Convention de reversement de fonds documentaire;Tous Ets;Publique;Formation;Europe
+621;UAC;EAE;;;;Gabon;30/04/2014;Formation - Enseignement supérieur - Recherche;Accord-cadre de coopération;Tous Ets;Publique;Formation;Afrique
+622;UAC;UAL;;;;Espagne;14/02/2014;Culture - Sciences;Accord de collaboration scientifique et culturelle;Tous Ets;Publique;Formation;Europe
+623;UAC;UNZ;;;;Chine;16/08/2005;Echange - Formation;Protocole de coopération;Tous Ets;Publique;Echange;Asie
+624;FASEG;FSEG;;;;Congo;19/07/2007;Nouveau Programme de Troisième Cycle Interuniversitaire (NPTCI);Convention;FASEG;Publique;Développement;Afrique
+625;UAC;UMN;;;;Congo;17/11/2005;Reforme LMD - Echange d'expériences - Activités scientifiques;Protocole d'accord de coopération;Tous Ets;Publique;Développement;Afrique
+626;UAC;C/UEMOA;;;;Burkina Faso;03/10/2011;Gestion du soutien de l'union pour la formation et la recherche edition 2011-2012;Convention;Tous Ets;Publique;Développement;Afrique
+627;UAC;C/UEMOA;;;;Burkina Faso;20/11/2013;Gestion du soutien de l'union pour la formation et la recherche edition 2013-2014;Convention;Tous Ets;Publique;Développement;Afrique
+628;UAC;C/UEMOA;;;;Burkina Faso;20/11/2012;Gestion du soutien de l'union pour la formation et la recherche edition 2012-2013;Convention;Tous Ets;Publique;Développement;Afrique
+629;UAC;2IE;;;;Burkina Faso;14/03/2008;Formation - Recherche en Sciences et Techniques;Accord de coopération;Tous Ets;Publique;Formation;Afrique
+674;UAC;AUSA;;;;USA;17/11/2008;To provide support for the maintenance and operation of the coiner;Memorandum of Understanding;Tous Ets;Publique;Développement;Amérique du nord
+675;UAC;CCA;;;;USA;23/11/2007;Formation - Recherche;Accord de partenariat Programme;Tous Ets;Publique;Formation;Amérique du nord
+676;ENEAM;IREEP;;;;Bénin;14/09/2005;Formation et de la recherche empirique en économie en science politique et en formulation de politique de développement;Protocole d’accord;ENEAM;Publique;Formation;Afrique
+679;UNB;FM/Ula;;;;Suisse;13/03/1995;Enseignement-Formation Recherche Appliquée;Accord de coopération;FSS;Publique;Formation;Europe
+680;UAC;UL;;;;Togo;07/12/2009;Modalités administratives;Convention de cotutelle de thèse en géographie;Tous Ets;Publique;Développement;Afrique
+681;UNB;UL;;;;Togo;16/05/1997;Enseignement conduisant au DEA en lettres Et science Humaines;Accord- cadre de coopération;Tous Ets;Publique;Diplôme;Afrique
+682;UAC;IRD;;;;France;03/09/2007;Etudes immunologique du diabète;Convention de Financements;Tous Ets;Publique;Développement;Europe
+683;UAC;SAP;;;;USA;19/05/2005;Participation au programme American Corner;Mémorandum d’Entente;Tous Ets;Publique;Développement;Amérique du nord
+684;UNB;Ugeo;;;;USA;21/12/2000;Développement;Don/ Prêt;Tous Ets;Publique;Développement;Amérique du nord
+685;UNB;ESF;;;;Canada;22/07/1994;Coopération Scientifique et culturelle;Accord de collaboration scientifique;FSA;Publique;Formation;Amérique du nord
+687;UAC;Uot;;;;Canada;28/01/2003;Echange de chercheurs et enseignants;Convention de coopération;Tous Ets;Publique;Echange;Amérique du nord
+688;UAC;Ulav;;;;Canada;16/10/2008;Echange de Professeur étudiants,;Accord- cadre;Tous Ets;Publique;Echange;Amérique du nord
+689;UAC;UQAM;;;;Canada;05/07/2007;Echanges de Professeur étudiants chercheurs;Protocole d’entente cadre;Tous Ets;Publique;Echange;Amérique du nord
+690;UAC;Ushe;;;;Canada;30/08/2004;Formation - Recherche;Protocole d’entente;Tous ETS;Publique;Formation;Amérique du nord
+691;UAC;INRS;;;;Canada;07/04/2014;Recherche  - Formation;Entente de collaboration;Tous Ets;Publique;Formation;Amérique du nord
+692;UAC;IDRC;;;;Canada;10/08/2013;Pratique de l’Ethique;Amendement N°1;Tous Ets;Publique;Formation;Amérique du nord
+693;CFPT-AAT;IRSP;;;;Togo;14/09/2006;Santé;Convention de collaboration;Tous Ets;Privée;Formation;Afrique
+694;ISBA;IRSP;TRANSNUT;;;Bénin;15/09/2006;Formation - Recherche;Protocole d’Accord de Partenariat;Tous Ets;Privée;Formation;Afrique
+695;UP;IRSP;;;;Bénin;09/01/2003;Recherche - accueil d’enseignants mission;Convention cadre;Tous Ets;Publique;Formation;Afrique
+697;IRSP;ULB;;;;Belgique;31/03/2003;La participation de l’ULB à l’exécution du contrat;Contrat de sous-Traitance;Tous Ets;Publique;Développement;Europe
+698;UAC;AMP;UFHB;UPD;UPB;France;25/09/2013;Formation - Recherche;Convention d’association Inter-Universitaire;Tous Ets;Publique;Formation;Europe
+699;UAC;BAFFM;;;;Canada;08/11/2006;Formation - Recherche;Convention cadre de coopération;Tous Ets;Publique;Formation;Amérique du nord
+700;IRSP;ISSP;;;;Burkina Faso;07/06/2007;Formation - Recherche;Accord de Coopération;Tous Ets;Publique;Formation;Afrique
+701;IRSP;INAS;;;;Maroc;14/06/2007;Formation - Recherche;Convention cadre de coopération;Tous Ets;Publique;Formation;Afrique
+702;IRSP;ESP;;;;Congo;25/02/2011;Echanges d’enseignants chercheurs;Protocole d’Accord;Tous Ets;Publique;Echange;Afrique
+703;CEFORP;IDSI;;;;France;27/12/2013;Formation - Recherche;Convention de collaboration;Tous Ets;Publique;Formation;Europe
+704;UAC;Uor;;;;France;05/12/2006;Echanges d’enseignants, chercheurs;Accord de Coopération;Tous Ets;Publique;Echange;Europe
+705;UAC;NPTCI;;;;Burkina Faso;22/07/2007;Contribuer à l’évaluation externe des enseignants;Convention;Tous Ets;Publique;Développement;Afrique
+706;UAC;UDT;;;;Tchad;27/05/2013;Sciences - Pédagogie;Accord- cadre de coopération;Tous Ets;Publique;Formation;Afrique
+707;UAC;FNUAP;;;;USA;29/05/2003;Formation des Formateurs en management de la santé de la reproduction pour l’Afrique Francophone sub-Saharienne;Accord de collaboration;Tous Ets;Publique;Formation;Amérique du nord
+709;UAC;CRESA;;;;Gabon;28/10/2008;Evaluation en santé;Avenant projet de la convention;Tous Ets;Publique;Formation;Afrique
+712;UAC;LUAS;;;;France;04/03/2004;Nursing - Business management;Mémorandum  of Under standing;Tous Ets;Publique;Développement;Europe
+713;UAC;UJOS;;;;Nigeria;03/04/2004;Togenerate  knowledge and put of its activities;Mémorandum  of Under standing;Tous Ets;Publique;Développement;Afrique
+714;UAC;KWEI;;;;Nigeria;05/06/2014;Echange - Recherche;Accord académique de coopération;Tous Ets;Publique;Echange;Afrique
+716;UAC;UMM;;;;Pays-bas;13/06/2012;Le droit de refus dans l’exécution du contrat de travail;Convention de cotutelle de thèse;Tous Ets;Thèse;Diplôme;Europe
+718;UAC;GTUC;;;;Ghana;12/03/2009;Formation;Mémorandum d’entente;Tous Ets;Publique;Formation;Afrique
+719;UAC;KNUST;;;;Ghana;14/05/2008;Echange de matériels;Mémorandum d’entente;Tous Ets;Publique;Echange;Afrique
+720;UAC;ULPC;;;;Espagne;20/10/2008;Echange de professeur et étudient;Convention cadre de collaboration;Tous Ets;Publique;Echange;Europe
+722;UAC;UNGE;;;;Guinée;27/08/2008;Enseignement - Recherche;Accord de coopération interuniversitaire;Tous Ets;Publique;Formation;Afrique
+724;UAC;CSASR;;;;Russie;31/12/2008;Réalités - Développement;Accord- cadre de coopération;Tous Ets;Publique;Développement;Europe
+725;UAC;UAA;;;;Côte d'Ivoire;07/06/2002;Echanges de personnels Etudiants;Accord- cadre de coopération;Tous Ets;Publique;Echange;Afrique
+726;Gouv bénin;Gouv Argentine;;;;Argentine;29/03/2010;Coopération scientifique et technique;Accord de coopération Scientifique et technique;Tous Ets;Publique;Formation;Amérique du sud
+727;UAC;UTAl;;;;Bulgarie;08/12/2005;Enseignement - Recherche;Accord - cadre de coopération;Tous Ets;Publique;Formation;Europe
+728;UAC;Ubay;;;;Allemagne;05/05/2014;Echanges d’enseignements - Enseignants;Mémorandum d’entente;Tous Ets;Publique;Echange;Europe
+729;UAC;Useg;;;;Mali;19/09/2013;Echanges d’étudiants - Enseignants;Convention de Partenariat;Tous Ets;Publique;Echange;Afrique
+731;UAC;CBDD;;;;Bénin;29/10/2003;lutte intégrée…;Protocole de transfert;Tous Ets;Publique;Développement;Afrique
+732;UNB;UPM;;;;France;03/07/2001;Recherche - Formation;Protocole d'entente sur la recherche et la formation;Tous Ets;Publique;Formation;Europe
+733;UAC;UOB;;;;Gabon;21/05/2005;Enseignement - Recherche - Formation;Accord inter-universitaire;Tous Ets;Publique;Formation;Afrique
+734;UAC;UCAD;;;;Sénégal;21/10/2005;Recherche - Formation - Enseignement;Accord-cadre de coopération;Tous Ets;Publique;Formation;Afrique

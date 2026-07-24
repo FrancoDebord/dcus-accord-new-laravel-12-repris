@@ -1,0 +1,63 @@
+@extends('admin.index')
+
+
+@section('title')
+    Statistique des accords
+@endsection
+
+
+@section('css')
+    <link rel="stylesheet" href="{{ asset('assets/css/css_interrogation_accord.css') }}">
+@endsection
+
+@section('header-title')
+    Statistique des accords
+@endsection
+
+@section('content')
+    <section class="section-bg">
+
+        <div class="container-fluid">
+
+
+
+                            @include('admin.includes.criteres-recherche-accords',["route_name"=>"rechercherAccordByCriteria"])
+
+                            <ul class="nav nav-tabs">
+                                <li class="nav-item">
+                                <a class="nav-link active" data-toggle="tab" href="#home">Résultats de recherche</a>
+                                </li>
+                                <li class="nav-item">
+                                <a class="nav-link" data-toggle="tab" href="#menu1">Rapports et graphiques</a>
+                                </li>
+                                <li class="nav-item">
+                                <a class="nav-link" data-toggle="tab" href="#menu2">Statistiques générales</a>
+                                </li>
+                            </ul>
+
+                            <!-- Tab panes -->
+                            <div class="card-header d-flex align-items-center has-shadow" >
+
+                                <div class="tab-content w-100" >
+                                    <div class="tab-pane  active" id="home">
+                                
+                                        @include('admin.interrogation-accord.resultats-recherche')
+                                    </div>
+                                    <div class="tab-pane container fade" id="menu1">
+                                        @include('admin.interrogation-accord.statistiques-generales')
+                                        
+                                    </div>
+                                    <div class="tab-pane container fade" id="menu2">
+                                        
+                                        @include('admin.interrogation-accord.statistiques-generales')
+                                    </div>
+                                </div>
+
+                            </div>
+
+
+                    </div>
+                    
+
+                </section>
+            @endsection

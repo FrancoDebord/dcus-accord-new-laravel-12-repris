@@ -1,0 +1,176 @@
+# Phase 5 — Plan de migration détaillé
+
+> Découpage en étapes courtes, chacune testable indépendamment, pour migrer progressivement sans casser la plateforme en production. S'appuie sur [01](01-audit-existant.md)-[05](05-architecture-cible.md). Le développement effectif (Phase 6) ne commence qu'après l'étape 0 ci-dessous, prérequis technique incontournable, indépendant de toute validation fonctionnelle.
+
+## Étape 0 — Mettre le projet sous contrôle de version
+
+**Constat** : le répertoire `e:\Projets_CREC\cooperation-universitaire` n'est actuellement **pas un dépôt Git**. Migrer un projet de cette taille sans versionnement interdit tout retour en arrière sûr en cas d'erreur.
+
+- **Fichiers concernés** : l'ensemble du projet (`git init`, `.gitignore` couvrant `vendor/`, `node_modules/`, `.env`, `storage/`).
+- **Risques** : aucun si fait avant toute modification — action strictement additive.
+- **Dépendances** : aucune, c'est le préalable à tout le reste.
+- **Tests** : `git status` propre après le commit initial ; vérifier qu'aucun secret (`.env`, `config/mailold.php` avec mot de passe SMTP en clair) n'est committé — à exclure explicitement ou nettoyer avant le premier commit (cf. Étape 2).
+
+---
+
+## Étape 1 — Nettoyage du code mort (aucun changement fonctionnel)
+
+Purement soustractif : réduit le volume à migrer sans toucher au comportement de l'application.
+
+- **Fichiers concernés** :
+  - Contrôleurs doublons morts : `AccordCooperationControllerold.php`, `olds/AccordCooperationControllerold.php`, `olds/AccordCooperationControllerNewOld.php`, `ProjetControllerold.php`, `RequeteAjaxAdminControllerld.php`, `GererUtilisateurControllerOldNow.php`, `GenerateurPDFController copy.php`, `app/AccordCooperationController.php` (racine), `app/Http/Controllers/AccordCooperation.php` (modèle égaré).
+  - Routes mortes : `web1.php`, `web2023.php`, `webNew.php`, `webold.php`, `webOld17092023.php`.
+  - Modèles morts : `app/User_7.php`, `app/Univers.php`, `app/create_newsletter_table.php`.
+  - Fichiers racine parasites : `env.txt`, `htaccess` (sans le point), `index.html` (page d'hébergeur).
+- **Risques** : faible — vérifier au préalable (grep, déjà fait en Phase 1) qu'aucun fichier n'est réellement référencé avant suppression.
+- **Dépendances** : Étape 0 (pour pouvoir revenir en arrière si un fichier était utilisé de façon inattendue).
+- **Tests** : lancer l'application après suppression, parcourir manuellement les principales pages publiques et `/admin` pour confirmer l'absence de régression visible.
+
+---
+
+## Étape 2 — Assainir la configuration et les secrets
+
+- **Fichiers concernés** : `config/appold.php` (contient un `APP_KEY` en clair), `config/mailold.php` (mot de passe SMTP en clair) — suppression des deux fichiers ; rotation de l'`APP_KEY` et du mot de passe SMTP exposés.
+- **Risques** : rotation de l'`APP_KEY` invalide les sessions actives et les données chiffrées existantes (`Crypt::encrypt`) — à planifier hors heures d'affluence, avec communication aux utilisateurs connectés.
+- **Dépendances** : Étape 0.
+- **Tests** : connexion utilisateur après rotation, vérification que l'envoi d'e-mail fonctionne toujours avec les nouveaux identifiants SMTP.
+
+---
+
+## Étape 3 — Préparer l'environnement Laravel 12 / PHP 8.3 en parallèle
+
+- **Fichiers concernés** : nouvel environnement (local/staging) avec PHP 8.3, sans toucher à la production existante.
+- **Risques** : aucun sur la prod, c'est un environnement miroir.
+- **Dépendances** : Étapes 0-2 faites sur la branche de travail.
+- **Tests** : `php -v`, `composer check-platform-reqs` une fois les dépendances de l'étape 4 posées.
+
+---
+
+## Étape 4 — Monter les dépendances Composer
+
+- **Fichiers concernés** : `composer.json`, génération d'un `composer.lock` (absent aujourd'hui — anomalie corrigée au passage).
+- **Actions** : remplacer/mettre à jour selon le tableau de la [Phase 4 §10](05-architecture-cible.md#10-dépendances-composer-cibles) — `laravel/framework` monté version par version (7→8→9→10→11→12) plutôt qu'en un saut, pour isoler les breaking changes à chaque palier.
+- **Risques** : **le plus élevé du plan** — 5 versions majeures, changements cumulés (Eloquent, validation, container, routing). Chaque palier doit être testé avant de passer au suivant.
+- **Dépendances** : Étape 3.
+- **Tests** : suite de tests Feature (à écrire en Étape 13, mais un minimum de smoke tests doit exister dès ce palier — cf. note ci-dessous), `php artisan route:list` sans erreur, `php artisan config:cache` sans erreur à chaque palier.
+
+> **Note importante** : l'existant n'a aucun test métier (Phase 1 §6). Avant de lancer l'étape 4, écrire un socle minimal de tests Feature « de non-régression » sur les parcours critiques actuels (connexion, CRUD accord, CRUD projet, recherche publique) — pas exhaustif, juste suffisant pour détecter une casse à chaque palier de montée de version.
+
+---
+
+## Étape 5 — Migrer `Kernel.php` vers `bootstrap/app.php`
+
+- **Fichiers concernés** : `app/Http/Kernel.php` (supprimé en L11+), `bootstrap/app.php` (nouvelle structure `Application::configure()->withMiddleware()->withRouting()`).
+- **Risques** : middlewares globaux/groupés mal reportés = comportement de session/CSRF/CORS cassé silencieusement.
+- **Dépendances** : Étape 4 (Laravel ≥ 11 installé).
+- **Tests** : vérifier CSRF sur un formulaire, vérifier CORS sur un appel API, vérifier que `TrustProxies`/`TrimStrings` sont toujours actifs.
+
+---
+
+## Étape 6 — Réorganiser les dossiers (déplacement, pas de logique)
+
+- **Fichiers concernés** : tous les modèles (`app/*.php` → `app/Models/*.php`), contrôleurs répartis en `Admin/`, `Api/V1/`, `Public/`, `Epes/` (cf. [Phase 4 §1](05-architecture-cible.md#1-organisation-des-dossiers-cible)).
+- **Risques** : faible mais mécanique fastidieuse — usages de `use App\NomModele` à corriger partout (contrôleurs, vues Blade, factories, seeders).
+- **Dépendances** : Étape 5.
+- **Tests** : `composer dump-autoload`, `php artisan route:list`, parcours complet des pages admin et publiques.
+
+---
+
+## Étape 7 — Nouvelles migrations DB + ETL des données existantes
+
+**L'étape la plus sensible du plan** — bascule vers le schéma cible de la [Phase 3](04-refonte-bdd.md).
+
+- **Fichiers concernés** : nouvelles migrations (`accords`, `accord_partenaires`, `accord_natures`, `accord_etapes`, `partenaires` modifiée, `individus_mobilite`, `besoins`, `user_partenaire_scopes`, `user_structure_scopes`, `roles`/`permissions`/`role_permission`/`user_roles` corrigées) + scripts de migration de données (commandes Artisan dédiées, une par domaine : `MigrerAccordsCommand`, `MigrerPartenairesCommand`, `MigrerUtilisateursCommand`...).
+- **Risques** :
+  - Perte de données si l'ETL est mal testé → **toujours exécuté sur une copie de la base de production**, jamais directement dessus.
+  - Fusion `accord_cadres` + `accord_cooperations` : vérifier qu'aucun accord n'a de collision d'ID après fusion (réindexation).
+  - Fusion `structure_affiliee_partenaires` → `partenaires` : vérifier la cohérence du nouveau `partenaire_parent_id` par rapport à l'ancien mécanisme déjà partiellement utilisé (`Partenaire.partenaire_parent`).
+- **Dépendances** : Étape 6 (les modèles doivent déjà être dans `app/Models/` avec les bonnes relations pour que les commandes ETL s'appuient dessus).
+- **Tests** :
+  - Comptage de lignes avant/après par table source → table cible (aucune perte).
+  - Échantillonnage manuel : prendre 10 accords, 10 partenaires, 10 utilisateurs au hasard et vérifier champ par champ que la donnée migrée correspond à l'originale.
+  - Test d'intégrité référentielle : toutes les FK nouvellement posées doivent passer sans erreur de contrainte (signe que les données orphelines ont été traitées, pas ignorées).
+
+---
+
+## Étape 8 — Mettre à jour les modèles Eloquent
+
+- **Fichiers concernés** : tous les modèles migrés en Étape 6, complétés avec les nouvelles relations (`accords()->partenaires()`, `belongsToMany` vers `natures`), `$casts` vers les Enums PHP (Phase 4 §3), `$fillable` explicites (remplace le quasi-absence actuelle).
+- **Risques** : régression silencieuse si une relation renommée n'est pas mise à jour dans une vue Blade qui l'utilise encore sous l'ancien nom.
+- **Dépendances** : Étape 7.
+- **Tests** : tests unitaires par modèle (une relation testée = une assertion `assertInstanceOf`/`assertCount`).
+
+---
+
+## Étape 9 — Extraire les Services et Form Requests (module par module)
+
+Fait module par module, dans l'ordre de risque croissant, chaque module livrable indépendamment :
+
+1. Référentiels (axes, piliers, ODD, PND...) — le plus simple, sert de gabarit.
+2. Partenaires (incluant EPES).
+3. Accords (le plus gros contrôleur : `AccordCooperationController`, 1228 lignes → `AccordService` + Form Requests + Policy).
+4. Projets et activités.
+5. Utilisateurs et droits (RBAC → Policies/Gates).
+6. Frontend public (élimination des N+1 identifiés en Phase 1).
+
+- **Fichiers concernés** : un contrôleur + son nouveau Service + ses Form Requests + sa Policy par module.
+- **Risques** : régression fonctionnelle si un cas particulier du contrôleur d'origine (souvent non documenté) est oublié lors de l'extraction — **relire le contrôleur d'origine ligne à ligne avant suppression**, pas seulement s'appuyer sur son nom de méthode.
+- **Dépendances** : Étape 8.
+- **Tests** : un test Feature par action CRUD du module (create/update/delete/list), un test par règle de Policy (utilisateur autorisé / non autorisé).
+
+---
+
+## Étape 10 — Sécuriser effectivement les routes `/admin`
+
+Corrige le problème de sécurité identifié en Phase 1 (§4), traité ici comme prévu plutôt qu'en urgence isolée.
+
+- **Fichiers concernés** : fichier de routes Admin (nouvelle structure), toutes les Policies du module concerné (Étape 9 doit être terminée pour ce module avant de poser le middleware, sinon les autorisations n'ont pas encore de Policy à vérifier).
+- **Risques** : si posé avant que les Policies existent, risque de bloquer des utilisateurs légitimes — **ordre strict : Policies d'abord (Étape 9), middleware ensuite**.
+- **Dépendances** : Étape 9 terminée pour tous les modules Admin.
+- **Tests** : test de sécurité automatisé — toute route du groupe Admin doit retourner 401/403 sans authentification/permission ; test positif avec chaque rôle défini dans les TDR.
+
+---
+
+## Étape 11 — Activer Fortify + Sanctum
+
+- **Fichiers concernés** : `composer.json` (ajout réel des packages), `app/Providers/FortifyServiceProvider.php`/`JetstreamServiceProvider.php` (le second supprimé si Jetstream n'est finalement pas utilisé — seul Fortify est retenu pour l'auth web, cf. Phase 4), `app/Models/User.php` (réactivation de `HasApiTokens`).
+- **Risques** : rupture de connexion pour les utilisateurs existants si le format de session change — tester sur un compte de test avant bascule générale.
+- **Dépendances** : Étape 10 (l'auth doit être stable avant de la faire reposer sur Fortify).
+- **Tests** : connexion, inscription, réinitialisation de mot de passe, émission d'un token API et appel authentifié à un endpoint `api/v1`.
+
+---
+
+## Étape 12 — Développer les fonctionnalités nouvelles de l'offre
+
+- **Fichiers concernés** : `Api/V1/*Controller`, `RapportDynamiqueService`, `SyncPartenaireService`, `AuditObserver`, interface Admin de l'espace EPES (filtrage `categorie_institution = epes`).
+- **Risques** : périmètre le plus proche de l'offre technique elle-même — risque principal = dérive de périmètre (cf. règle « ne pas s'écarter du périmètre »).
+- **Dépendances** : Étapes 1-11 terminées et stables.
+- **Tests** : détaillés dans l'offre elle-même (tests fonctionnels, techniques, sécurité — Phase 5 du document de mission).
+
+---
+
+## Étape 13 — Suite de tests complète
+
+- **Fichiers concernés** : `tests/Feature/*`, `tests/Unit/*` par module.
+- **Risques** : aucun sur la prod, mais un périmètre de test insuffisant laisse passer des régressions en Étape 14.
+- **Dépendances** : toutes les étapes précédentes.
+- **Tests** : c'est l'étape de test elle-même — couverture minimale : un test Feature par endpoint API, par action CRUD Admin, par règle de Policy, plus les tests de sécurité de l'Étape 10.
+
+---
+
+## Étape 14 — Déploiement
+
+- **Fichiers concernés** : configuration serveur (PHP 8.3, extensions requises), script de bascule (migration DB en production avec sauvegarde préalable obligatoire).
+- **Risques** : le plus élevé en impact (production réelle) mais le plus bas en incertitude technique si les étapes précédentes ont été suivies et testées sur staging.
+- **Dépendances** : validation du comité de suivi (Phase 5-6 du document de mission).
+- **Tests** : vérification post-déploiement sur l'environnement réel, accompagnement au démarrage (Phase 6 de l'offre).
+
+---
+
+## Vue d'ensemble des dépendances entre étapes
+
+```
+0 → 1 → 2 → 3 → 4 → 5 → 6 → 7 → 8 → 9 → 10 → 11 → 12 → 13 → 14
+```
+
+Chaîne volontairement linéaire : chaque étape suppose la précédente stable, pour qu'une régression détectée pointe toujours vers un seul changement récent — pas de parallélisation qui rendrait le diagnostic plus difficile sur un projet sans historique Git préexistant.
