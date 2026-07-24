@@ -59,8 +59,14 @@ return new class extends Migration
             $table->engine = 'InnoDB';
             $table->id();
             $table->foreignId('accord_id')->constrained('accords')->cascadeOnDelete();
-            $table->foreignId('partenaire_id')->constrained('partenaires')->cascadeOnDelete();
+            // Nullable : pour le rôle 'etablissement_cible', une structure
+            // affiliée précise (elle-même un partenaire, via partenaire_parent_id)
+            // peut être visée, ou aucune en particulier ("Tous établissements"),
+            // auquel cas seul le champ `appellation` porte l'information.
+            $table->foreignId('partenaire_id')->nullable()->constrained('partenaires')->nullOnDelete();
             $table->enum('role', ['partie_beninoise', 'partie_etrangere', 'etablissement_cible', 'autre_signataire']);
+            $table->string('appellation')->nullable()
+                ->comment('Précision libre quand aucune structure précise n\'est visée (ex: "Tous les établissements")');
             $table->date('date_signature')->nullable();
             $table->timestamps();
             $table->softDeletes();

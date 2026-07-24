@@ -420,10 +420,12 @@ class MigrateLegacyDataCommand extends Command
         $this->resyncAutoIncrement('accords');
 
         // accord_partenaires : fusion de accord_cooperation_partenaire_relationships
-        // (rôle explicite) et etabl_cibles_accords (uniquement les 92/438 lignes
-        // avec un partenaire_id réel et non nul - les 346 restantes ne référencent
-        // aucun partenaire précis, valeur "0" = "tous les établissements", note
-        // texte libre "appellation" non reprise ici, cf. documentation).
+        // (rôle explicite) et etabl_cibles_accords. Un partenaire (ex: une
+        // université) peut signer un accord pour le compte d'une structure qui
+        // lui est affiliée ("structure bénéficiaire de l'accord" - elle-même un
+        // partenaire, via partenaire_parent_id). Quand aucune structure précise
+        // n'est visée, partenaire_id reste NULL et `appellation` porte la note
+        // libre ("Tous les établissements").
         $validPartenaireIds = DB::connection('new')->table('partenaires')->pluck('id')->flip();
 
         DB::connection('legacy')->table('accord_cooperation_partenaire_relationships')
@@ -447,16 +449,15 @@ class MigrateLegacyDataCommand extends Command
             });
 
         DB::connection('legacy')->table('etabl_cibles_accords')
-            ->where('partenaire_id', '>', 0)->orderBy('id')->chunk(200, function ($rows) use ($validPartenaireIds) {
+            ->orderBy('id')->chunk(200, function ($rows) use ($validPartenaireIds) {
                 $insert = [];
                 foreach ($rows as $r) {
-                    if (!isset($validPartenaireIds[$r->partenaire_id])) {
-                        continue;
-                    }
+                    $hasPartenaire = $r->partenaire_id > 0 && isset($validPartenaireIds[$r->partenaire_id]);
                     $insert[] = [
                         'accord_id' => $r->accord_cooperation_id,
-                        'partenaire_id' => $r->partenaire_id,
+                        'partenaire_id' => $hasPartenaire ? $r->partenaire_id : null,
                         'role' => 'etablissement_cible',
+                        'appellation' => $r->appellation ?: null,
                         'date_signature' => null,
                         'created_at' => $r->created_at, 'updated_at' => $r->updated_at, 'deleted_at' => $r->deleted_at,
                     ];
