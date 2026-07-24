@@ -51,7 +51,7 @@ Route::match(["get"],'/dcus/services-dcus',
 Route::match(["get"],'/dcus/services-dcus/{service_id}-{slug}',
 "FrontendController@serviceDCUSDetail")->name("serviceDCUSDetail");
 
-Route::match(["get"],'/partenaires',
+Route::match(["get"],'/nos-partenaires',
 "FrontendController@getListPartenaires")->name("getListPartenaires");
 Route::match(["get"],'/partenaire/{id}-{slug?}',
 "FrontendController@presentationDetailleePartenaire")->name("presentationDetailleePartenaire");
