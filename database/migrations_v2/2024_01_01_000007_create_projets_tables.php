@@ -36,6 +36,7 @@ return new class extends Migration
             $table->longText('description_projet')->nullable();
             $table->longText('carte_potentiel_financement')->nullable();
             $table->decimal('cout_global', 20, 2)->default(0);
+            $table->foreignId('created_by_user_id')->nullable()->constrained('users')->nullOnDelete();
 
             $table->timestamps();
             $table->softDeletes();

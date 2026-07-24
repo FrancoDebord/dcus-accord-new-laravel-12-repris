@@ -40,6 +40,9 @@ return new class extends Migration
 
             $table->boolean('agree')->default(true);
             $table->boolean('afficher')->default(true);
+            $table->boolean('a_la_une')->default(false);
+            $table->unsignedBigInteger('user_creator_id')->nullable()
+                ->comment('Pas de contrainte FK : cette table est créée avant users dans l\'ordre des migrations');
 
             $table->timestamps();
             $table->softDeletes();

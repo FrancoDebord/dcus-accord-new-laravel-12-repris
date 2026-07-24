@@ -37,6 +37,10 @@ return new class extends Migration
             $table->string('document_url')->nullable();
             $table->unsignedInteger('nb_vues')->default(0);
             $table->unsignedInteger('nb_telechargements')->default(0);
+            $table->unsignedInteger('duree_annee')->nullable();
+            $table->foreignId('created_by_user_id')->nullable()->constrained('users')->nullOnDelete();
+            $table->string('partenaire_createur_raw')->nullable()
+                ->comment('Valeur brute de l\'ancien champ partenaire_ayant_cree_accord, parfois au format CSV ("0,434") dans les données existantes - non réinterprétée');
 
             $table->timestamps();
             $table->softDeletes();
