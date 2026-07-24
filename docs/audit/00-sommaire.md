@@ -12,7 +12,7 @@ Documentation de mission, mise à jour au fil des phases. Chaque phase fait l'ob
 | 3. Refonte du modèle de données | [04-refonte-bdd.md](04-refonte-bdd.md) | ✅ Rédigé |
 | 4. Proposition d'architecture Laravel 12 | [05-architecture-cible.md](05-architecture-cible.md) | ✅ Rédigé |
 | 5. Plan de migration détaillé | [06-plan-migration.md](06-plan-migration.md) | ✅ Rédigé |
-| 6. Développement | — | 🔄 En cours — Étapes 0, 1, 2, 4, 5 et 6 faites sur la branche `laravel-12-migration` |
+| 6. Développement | — | 🔄 En cours — Étapes 0 à 7 faites sur la branche `laravel-12-migration` |
 
 ## Avancement de la Phase 6 (développement)
 
@@ -23,7 +23,8 @@ Documentation de mission, mise à jour au fil des phases. Chaque phase fait l'ob
 - ✅ **Étape 5** (Kernel.php → bootstrap/app.php) : faite et vérifiée en conditions HTTP réelles.
 - ✅ **Étape 6** : modèles déplacés vers `app/Models/`, contrôleurs de back-office vers `app/Http/Controllers/Admin/`, 9 fichiers morts supprimés au total. Toutes les références corrigées et vérifiées (0 résiduelle).
 - ✅ **Correction hors plan** : collision entre la route `/partenaires` et le dossier `public/partenaires/` (uploads) — renommée en `/nos-partenaires`, découverte et corrigée grâce aux tests HTTP réels systématiques.
-- ⏳ Étapes 7 à 14 à suivre (refonte BDD — **nécessite validation explicite avant exécution, touche de vraies données** —, extraction des Services/Policies, sécurisation effective de `/admin`, Fortify/Sanctum, nouvelles fonctionnalités, tests, déploiement).
+- ✅ **Étape 7** : bascule du schéma vers une **base séparée** (`base_dcus_cooperation_v2`), à la demande explicite du porteur de mission — la base existante n'a jamais été modifiée. Nouveau schéma (53 tables, `database/migrations_v2/`) + commande ETL (`php artisan legacy:migrate-data`) qui copie et transforme les données. Toutes les tables vérifiées ligne par ligne (référentiels, géo, 399 partenaires, 25 utilisateurs, 406 accords, 144 138 contacts...). Détail complet, bugs rencontrés et corrigés dans [06-plan-migration.md](06-plan-migration.md#étape-7--nouvelles-migrations-db--etl-des-données-existantes--fait).
+- ⏳ Étapes 8 à 14 à suivre (mise à jour des modèles Eloquent et contrôleurs pour utiliser le nouveau schéma, extraction des Services/Policies, sécurisation effective de `/admin`, Fortify/Sanctum, nouvelles fonctionnalités, tests, déploiement). **L'application ne pointe pas encore vers la nouvelle base** — la bascule applicative reste à faire.
 
 ## Décisions actées avec le porteur de mission
 

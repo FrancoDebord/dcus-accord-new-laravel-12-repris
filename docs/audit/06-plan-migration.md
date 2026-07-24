@@ -89,7 +89,35 @@ Découverte lors des tests HTTP réels de l'Étape 6 (pas via `route:list`, qui 
 
 ---
 
-## Étape 7 — Nouvelles migrations DB + ETL des données existantes
+## Étape 7 — Nouvelles migrations DB + ETL des données existantes ✅ Fait
+
+**Décision de méthode (demandée explicitement par le porteur de mission) : bascule vers une base séparée plutôt qu'en place.** La base existante `base_dcus_cooperation` n'a jamais été modifiée. Une nouvelle base `base_dcus_cooperation_v2` a été créée à côté, avec le schéma cible de la Phase 3 (`database/migrations_v2/`, 11 fichiers, 53 tables), et une commande Artisan dédiée (`php artisan legacy:migrate-data`, `app/Console/Commands/MigrateLegacyDataCommand.php`) copie et transforme les données de l'une vers l'autre. Deux connexions nommées explicites dans `config/database.php` (`legacy` en lecture, `new` en écriture) éliminent tout risque de confusion avec la connexion par défaut.
+
+**Résultat vérifié** (comptages ligne par ligne comparés entre les deux bases, plus échantillons ciblés) :
+
+| Domaine | Constat |
+|---|---|
+| Référentiels, géographie | Copie identité intégrale (mêmes IDs), 0 perte. |
+| Partenaires (399 lignes) | Copie intégrale + `categorie_institution` dérivée (`partenaire_etranger`=229, `universite_publique_beninoise`=112, `epes`=10, `autre`=48 pour les partenaires dont le champ `statut` était resté vide en base — limitation acceptée, corrigible plus tard via l'interface). Hiérarchie `partenaire_parent_id` (98 liens) vérifiée exacte. |
+| Utilisateurs + RBAC | 25 utilisateurs migrés. RBAC legacy (`role_permissions`, non normalisé) transformé en `permissions`/`role_permission` normalisées (144 permissions distinctes, 604 liens rôle↔permission après dédoublonnage de doublons déjà présents en base). Le mécanisme parallèle `user_type` (Phase 1 §5.8) traduit en 3 rôles synthétiques plutôt que perdu. `user_partenaire_scopes` reconstruit depuis `users.universite_id` (14 liens) ; `structure_affiliee_id` volontairement non repris (interrogeait une table vide, donc sans effet réel en production). |
+| Accords (406 lignes) | `accord_cadres` s'est révélé vide (0 ligne) en production : la fusion prévue en Phase 3 n'a eu aucune donnée à fusionner, seule `accord_cooperations` contenait des données réelles. `accord_partenaires` fusionne 813 lignes de `accord_cooperation_partenaire_relationships` + 92/438 lignes de `etabl_cibles_accords` (les 346 restantes ne référencent aucun partenaire précis — perte de fidélité assumée et documentée, note texte libre "appellation" non reprise). |
+| Projets et cascade | Très peu de données réelles (2 projets). `beneficiaires_projets` reconstruit depuis le champ CSV `projets.partenaires_impliques`, la table du même nom n'ayant jamais eu de FK `projet_id` réelle dans l'existant. |
+| Contenu | `contacts` : 144 138 lignes migrées par lots de 1000. `newsletters` : 53/57 (4 doublons d'email dédupliqués, contrainte unique absente de l'ancienne table). `bourses`/`actualites`/`services_dcus` : copie intégrale, y compris les 3 tables sans fichier de migration dans l'existant (schéma reconstitué depuis la base réelle). |
+
+**Problèmes réels rencontrés et corrigés en cours d'exécution** (tous avant la validation finale, aucun n'a affecté la base `legacy`) :
+1. Moteur MySQL par défaut de ce serveur = MyISAM, pas InnoDB → clés étrangères silencieusement impossibles et clés uniques longues en échec (erreur 1071). Corrigé par `$table->engine = 'InnoDB'` explicite sur les 53 tables.
+2. Une erreur de script (regex `preg_replace` ayant échoué silencieusement) a vidé les 11 fichiers de migration en cours de correction — détecté immédiatement (`wc -l` à 0) et corrigé en les réécrivant.
+3. FK auto-référencée (`partenaires.partenaire_parent_id`) cassée par l'ordre d'insertion en lots → insertion en deux temps (NULL puis mise à jour).
+4. Transactions par domaine inopérantes : `ALTER TABLE` (resynchronisation de l'auto-increment) provoque un commit implicite en MySQL, rendant tout rollback englobant sans effet → remplacé par une reprise systématique via `migrate:fresh --database=new` avant chaque nouvel essai.
+5. Slugs d'accords dupliqués dans les données réelles (jamais contraints côté legacy) → désambiguïsation par suffixe d'id.
+6. FK historiquement non contraintes dans l'existant (cluster projets/objectifs/actions/activités/tâches, cf. Phase 1 §5.6) → références orphelines réelles trouvées en données ; colonnes rendues nullables plutôt que de perdre les lignes.
+7. Bug de dérivation `categorie_institution` : `str_contains($statut, 'public')` ne matchait jamais "publique" (français, avec un q) — corrigé en cherchant `'publi'`. Repéré uniquement grâce à la vérification de distribution après coup, pas par relecture de code.
+
+**Fichiers concernés** : `config/database.php` (connexions `legacy`/`new`), `database/migrations_v2/*.php` (11 fichiers), `app/Console/Commands/MigrateLegacyDataCommand.php`.
+**Tests faits** : comptages ligne par ligne pour chaque table (script de vérification dédié), échantillons ciblés (hiérarchie partenaires, contenu d'un accord, périmètres utilisateur), re-exécution complète de l'ETL après chaque correctif (`migrate:fresh` + `legacy:migrate-data`) pour repartir d'un état propre plutôt que de corriger en place.
+**Reste à faire avant la Phase 6 (développement)** : mettre à jour les modèles Eloquent et les contrôleurs pour pointer vers le nouveau schéma (Étapes 8-9 du plan) — la base `new` est prête mais l'application ne l'utilise pas encore.
+
+---
 
 **L'étape la plus sensible du plan** — bascule vers le schéma cible de la [Phase 3](04-refonte-bdd.md).
 
