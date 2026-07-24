@@ -220,15 +220,23 @@ class MigrateLegacyDataCommand extends Command
 
     private function deriveCategorieInstitution($r, $beninId): string
     {
-        $estEtranger = ($r->pays_id != $beninId) || (($r->localisation_partenaire ?? null) === 'etrangere');
+        // Valeurs réelles observées dans partenaires.statut ("publique national",
+        // "privé national", "étrangère publique", "étrangère privé", "autre",
+        // ou vide) - différentes du simple enum publique/privée/étrangère de la
+        // migration d'origine, constaté en vérifiant les données réelles plutôt
+        // que de se fier au fichier de migration historique.
+        $statut = mb_strtolower($r->statut ?? '');
+        $estEtranger = ($r->pays_id != $beninId)
+            || (($r->localisation_partenaire ?? null) === 'etrangere')
+            || str_contains($statut, 'étrangère') || str_contains($statut, 'etrangere');
+
         if ($estEtranger) {
             return 'partenaire_etranger';
         }
-        $statut = $r->statut ?? null;
-        if ($statut === 'publique') {
+        if (str_contains($statut, 'national') && str_contains($statut, 'publi')) {
             return 'universite_publique_beninoise';
         }
-        if ($statut === 'privée' || $statut === 'privee') {
+        if (str_contains($statut, 'national') && (str_contains($statut, 'privé') || str_contains($statut, 'prive'))) {
             return 'epes';
         }
         return 'autre';
