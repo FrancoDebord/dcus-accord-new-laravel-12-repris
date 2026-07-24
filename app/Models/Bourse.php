@@ -2,23 +2,18 @@
 
 namespace App\Models;
 
-// use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\SoftDeletes;
 
 class Bourse extends Model
 {
-    // use HasFactory;
+    use HasFactory;
+    use SoftDeletes;
 
-    protected $table="bourses";
+    protected $connection = 'new';
 
-    protected $guarded = [
-        "created_at", "updated_at"
-    ];
+    protected $fillable = ['intitule_bourse', 'provenance', 'breve_description', 'description', 'date_heure_cloture'];
 
-
-
-    public function setDateHeureClotureAttribute($value){
-
-        $this->attributes['date_heure_cloture'] = implode("T", explode(" ",$value));
-    }
+    protected $casts = ['date_heure_cloture' => 'datetime'];
 }

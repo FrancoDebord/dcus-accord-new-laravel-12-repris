@@ -2,21 +2,24 @@
 
 namespace App\Models;
 
-// use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
 class Pilier extends Model
 {
-    // use HasFactory;
+    use HasFactory;
     use SoftDeletes;
 
-    protected $table="piliers";
+    protected $connection = 'new';
 
-    protected $guarded = ["created_at","updated_at"];
+    protected $fillable = ['intitule_pilier', 'active'];
 
-    public function listeProjetsAffilies(){
+    protected $casts = ['active' => 'boolean'];
 
-        return $this->hasMany("App\Models\Projet","pilier_id");
+    public function projets(): HasMany
+    {
+        return $this->hasMany(Projet::class, 'pilier_id');
     }
 }

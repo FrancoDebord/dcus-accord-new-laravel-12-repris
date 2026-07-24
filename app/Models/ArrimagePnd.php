@@ -2,21 +2,24 @@
 
 namespace App\Models;
 
-// use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
 class ArrimagePnd extends Model
 {
-    // use HasFactory;
+    use HasFactory;
     use SoftDeletes;
 
-    protected $table="arrimage_pnds";
-    protected $guarded = ["created_at","updated_at"];
+    protected $connection = 'new';
 
+    protected $fillable = ['intitule_objectif', 'active'];
 
-    public function listeProjetsAffilies(){
+    protected $casts = ['active' => 'boolean'];
 
-        return $this->hasMany("App\Models\Projet","arrimage_pnd_id");
+    public function projets(): HasMany
+    {
+        return $this->hasMany(Projet::class, 'arrimage_pnd_id');
     }
 }

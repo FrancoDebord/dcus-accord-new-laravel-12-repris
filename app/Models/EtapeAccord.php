@@ -2,27 +2,28 @@
 
 namespace App\Models;
 
-// use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
 class EtapeAccord extends Model
 {
-    // use HasFactory;
+    use HasFactory;
     use SoftDeletes;
 
-    protected $table="etape_accords";
+    protected $connection = 'new';
 
-    protected $guarded = ["created_at","updated_at"];
+    protected $fillable = ['intitule', 'type_information_additionnelle'];
 
-
-    public function accords(){
-
-        return $this->belongsToMany("App\Models\AccordCooperation","pivot_accord_etapes","etape_accord_id","accord_id")
-        ->withPivot([
-            "partenaire_id","date_etape_accord","info","active"
-        ])
-        ->withTimestamps();
-
+    /**
+     * Phase 3 §3 : le pivot ne porte plus de partenaire_id (une étape de suivi
+     * concerne l'accord dans son ensemble, pas un partenaire en particulier).
+     */
+    public function accords(): BelongsToMany
+    {
+        return $this->belongsToMany(Accord::class, 'accord_etapes')
+            ->withPivot(['info', 'date_etape', 'active'])
+            ->withTimestamps();
     }
 }

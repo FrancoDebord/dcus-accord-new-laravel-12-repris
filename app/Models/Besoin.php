@@ -2,24 +2,27 @@
 
 namespace App\Models;
 
-// use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
 class Besoin extends Model
 {
-    // use HasFactory;
+    use HasFactory;
     use SoftDeletes;
 
-    protected $table="besoins";
-    protected $guarded = [
-        "created_at","updated_at","deleted_at"
-    ];
-    public function infosbesoin(){
+    protected $connection = 'new';
 
-        return $this->belongsTo("App\Models\InfosBesoin","infos_besoin_id");
+    protected $fillable = ['libelle_besoin', 'infos_besoin_id', 'type_besoin_id', 'description'];
+
+    public function infosBesoin(): BelongsTo
+    {
+        return $this->belongsTo(InfosBesoin::class, 'infos_besoin_id');
     }
 
-
-
+    public function typeBesoin(): BelongsTo
+    {
+        return $this->belongsTo(TypeBesoin::class, 'type_besoin_id');
+    }
 }

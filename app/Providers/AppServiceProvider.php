@@ -2,16 +2,14 @@
 
 namespace App\Providers;
 
-use App\Models\AccordCooperation;
+use App\Enums\CategorieInstitution;
+use App\Models\Accord;
 use App\Models\EtapeAccord;
 use App\Models\Partenaire;
 use App\Models\Pays;
 use App\Models\Projet;
 use App\Models\Role;
-use App\Models\StructureAffilieePartenaire;
 use App\Models\TypeBesoin;
-use App\Models\TypePartenaire;
-use App\Models\Universite;
 use Illuminate\Support\Facades\Auth;
 //use Illuminate\Pagination\Paginator;
 use Illuminate\Support\Facades\View;
@@ -41,29 +39,29 @@ class AppServiceProvider extends ServiceProvider
         }
         
         $nb_partenaire = Partenaire::count();
-        $all_accords = AccordCooperation::all();
+        $all_accords = Accord::all();
         $all_types_besoins = TypeBesoin::all();
         $list_partenaires = Partenaire::all();
-        $list_etablissements = Partenaire::whereNotNull("partenaire_parent");
+        $list_etablissements = Partenaire::whereNotNull("partenaire_parent_id");
 
-        $nb_structures_partenaires = Partenaire::whereNotNull("partenaire_parent")->count();
+        $nb_structures_partenaires = Partenaire::whereNotNull("partenaire_parent_id")->count();
         $nb_projet = Projet::count();
-        $nb_accords = AccordCooperation::count();
+        $nb_accords = Accord::count();
         $nb_pays = Pays::count();
-        $all_etapes_accords = EtapeAccord::orderBy("level","asc")->get();
-        
+        $all_etapes_accords = EtapeAccord::orderBy("id","asc")->get();
+
         $list_pays_all = Pays::all();
 
-        $all_types_partenaires = TypePartenaire::all();
-        $all_accords_pagin = AccordCooperation::paginate(10);
+        $all_types_partenaires = CategorieInstitution::cases();
+        $all_accords_pagin = Accord::paginate(10);
 
         $all_roles = Role::all();
-        
-        $all_partenaires_beninois=Partenaire::
+
+        $all_partenaires_beninois = Partenaire::
         join("pays","partenaires.pays_id","=","pays.id")
         ->where('nom_pays',"Bénin")
-        ->select('nom_structure',"partenaires.id as id","sigle","bp","tel","breve_presentation","type_partenaire","categorie_partenaire","statut","email","pays_id","partenaire_parent","agree","logo","longitude_partenaire","latitude_partenaire")
-        ->orderBy("nom_structure","asc")
+        ->select('intitule',"partenaires.id as id","sigle","bp","tel","breve_presentation","categorie_institution","categorie_partenariat","email","pays_id","partenaire_parent_id","agree","logo","partenaires.longitude","partenaires.latitude")
+        ->orderBy("intitule","asc")
         ->get();
 
         

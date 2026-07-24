@@ -2,22 +2,30 @@
 
 namespace App\Models;
 
-// use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\SoftDeletes;
 
 class ActiviteActionProjet extends Model
 {
-    // use HasFactory;
+    use HasFactory;
+    use SoftDeletes;
 
-    protected $table="activite_relatives_actions";
+    protected $connection = 'new';
 
-    public function actionConcernee(){
+    protected $table = 'activite_relatives_actions';
 
-        return $this->belongsTo("App\Models\ActionProjet","actions_obj_specifique_id");
+    protected $fillable = ['intitule', 'action_obj_specifique_id'];
+
+    public function action(): BelongsTo
+    {
+        return $this->belongsTo(ActionProjet::class, 'action_obj_specifique_id');
     }
 
-    public function listeTachesAffiliees(){
-
-        return $this->hasMany("App\Models\TacheActivite","activite_obj_spec_id");
+    public function taches(): HasMany
+    {
+        return $this->hasMany(TacheActivite::class, 'activite_relative_action_id');
     }
 }

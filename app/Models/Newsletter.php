@@ -2,22 +2,14 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
 class Newsletter extends Model
 {
-    protected $table="newsletters";
+    use HasFactory;
 
-    protected $guarded = [
-        "created_at","updated_at"
-    ];
-     /**
-     * The attributes that are mass assignable.
-     *
-     * @var array
-     */
-    protected $fillable = [
-        'email',
-    ];
+    protected $connection = 'new';
 
+    protected $fillable = ['email'];
 }

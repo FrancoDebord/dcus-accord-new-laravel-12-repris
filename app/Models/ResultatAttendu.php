@@ -2,17 +2,22 @@
 
 namespace App\Models;
 
-// use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\SoftDeletes;
 
 class ResultatAttendu extends Model
 {
-    // use HasFactory;
+    use HasFactory;
+    use SoftDeletes;
 
-    protected $table="resultat_attendus";
+    protected $connection = 'new';
 
-    public function projetConcerne(){
+    protected $fillable = ['intitule', 'projet_id'];
 
-        return $this->belongsTo("App\Models\Projet","projet_id");
+    public function projet(): BelongsTo
+    {
+        return $this->belongsTo(Projet::class, 'projet_id');
     }
 }

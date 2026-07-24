@@ -2,21 +2,24 @@
 
 namespace App\Models;
 
-// use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
 class OrganeTutelle extends Model
 {
-    // use HasFactory;
+    use HasFactory;
     use SoftDeletes;
 
-    protected $table="organe_tutelles";
+    protected $connection = 'new';
 
-    protected $guarded = ["created_at","updated_at"];
+    protected $fillable = ['intitule_organe', 'active'];
 
-    public function listeProjetsAffilies(){
+    protected $casts = ['active' => 'boolean'];
 
-        return $this->hasMany("App\Models\Projet","organe_tutelle_id");
+    public function projets(): HasMany
+    {
+        return $this->hasMany(Projet::class, 'organe_tutelle_id');
     }
 }

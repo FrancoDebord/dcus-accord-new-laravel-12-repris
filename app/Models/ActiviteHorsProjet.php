@@ -2,35 +2,47 @@
 
 namespace App\Models;
 
-// use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
-
 
 class ActiviteHorsProjet extends Model
 {
-    // use HasFactory;
+    use HasFactory;
     use SoftDeletes;
-    protected $guarded = ['created_at','updated_at','deleted_at'];
 
-    protected $table="activites_hors_projets";
+    protected $connection = 'new';
 
-    public function president_activite(){
+    protected $table = 'activites_hors_projets';
 
-        return $this->belongsTo("App\Models\Participants","preside_par");
+    protected $fillable = [
+        'intitule_activite', 'accord_id', 'objectif_activite', 'date_activite', 'lieu_activite',
+        'preside_par', 'communication', 'resultats', 'montant', 'budget_financement',
+        'fichier_rapport', 'images',
+    ];
+
+    protected $casts = [
+        'date_activite' => 'date',
+        'montant' => 'decimal:2',
+        'budget_financement' => 'decimal:2',
+    ];
+
+    public function president(): BelongsTo
+    {
+        return $this->belongsTo(Participants::class, 'preside_par');
     }
 
-    // public function participants(){
-
-    //     return $this->belongsToMany("App\Models\Participants","act_hors_projet_parts","participant_id","activites_hors_projet_id");
-    // }
-
-    public function accordsCooperation(){
-
-        return $this->belongsTo("App\Models\AccordCooperation","accord_cooperation_id");
+    public function accord(): BelongsTo
+    {
+        return $this->belongsTo(Accord::class, 'accord_id');
     }
-    public function participantsactivitesHP(){
 
-        return $this->belongsToMany("App\Models\Participants","act_hors_projet_parts","activites_hors_projet_id","participant_id");
+    public function participants(): BelongsToMany
+    {
+        return $this->belongsToMany(Participants::class, 'activite_participants', 'activite_id', 'participant_id')
+            ->wherePivot('activite_type', 'hors_projet')
+            ->withTimestamps();
     }
 }

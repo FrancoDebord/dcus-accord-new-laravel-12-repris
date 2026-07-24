@@ -2,21 +2,24 @@
 
 namespace App\Models;
 
-// use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
 class ObjectifPlanStrategiqueStructure extends Model
 {
-    // use HasFactory;
+    use HasFactory;
     use SoftDeletes;
 
-    protected $table="objectif_plan_strategique_structures";
+    protected $connection = 'new';
 
-    protected $guarded = ["created_at","updated_at"];
-    
-    public function listeProjetsAffilies(){
+    protected $fillable = ['intitule_objectif', 'active'];
 
-        return $this->hasMany("App\Models\Projet","objectif_plan_strategique_structure_id");
+    protected $casts = ['active' => 'boolean'];
+
+    public function projets(): HasMany
+    {
+        return $this->hasMany(Projet::class, 'objectif_plan_strategique_structure_id');
     }
 }

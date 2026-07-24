@@ -2,108 +2,77 @@
 
 namespace App\Models;
 
-// use Illuminate\Database\Eloquent\Factories\HasFactory;
+use App\Enums\CategorieInstitution;
+use App\Enums\CategoriePartenariat;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
+/**
+ * Phase 3 §2 : table unifiée - absorbe l'ancien structure_affiliee_partenaires
+ * (via partenaire_parent_id, auto-référence déjà réellement utilisée avant
+ * la bascule) et porte la distinction EPES via categorie_institution.
+ */
 class Partenaire extends Model
 {
-    // use HasFactory;
+    use HasFactory;
     use SoftDeletes;
 
-    protected $table="partenaires";
+    protected $connection = 'new';
 
-    protected $guarded = [
-        "created_at","updated_at","deleted_at"
+    protected $fillable = [
+        'partenaire_parent_id', 'intitule', 'slug', 'sigle', 'tel', 'email', 'bp', 'pays_id',
+        'categorie_institution', 'categorie_partenariat', 'breve_presentation', 'logo',
+        'latitude', 'longitude', 'agree', 'afficher', 'a_la_une',
     ];
 
-    public function pays(){
-        return $this->belongsTo("App\Models\Pays","pays_id");
+    protected $casts = [
+        'categorie_institution' => CategorieInstitution::class,
+        'categorie_partenariat' => CategoriePartenariat::class,
+        'agree' => 'boolean',
+        'afficher' => 'boolean',
+        'a_la_une' => 'boolean',
+        'latitude' => 'decimal:7',
+        'longitude' => 'decimal:7',
+    ];
+
+    public function pays(): BelongsTo
+    {
+        return $this->belongsTo(Pays::class, 'pays_id');
     }
 
-    public function listStructuresAffiliees(){
-        return $this->hasMany("App\Models\Partenaire","partenaire_parent");
-        // return $this->hasMany("App\Models\StructureAffilieePartenaire","partenaire_id");
+    public function parent(): BelongsTo
+    {
+        return $this->belongsTo(Partenaire::class, 'partenaire_parent_id');
     }
 
-    public function accordsCooperations(){
-
-        return $this->belongsToMany("App\Models\AccordCooperation","accord_cooperation_partenaire_relationships","partenaire_id","accord_cooperation_id")
-        ->withPivot([
-            "date_signature","type_partenaire_accord"
-        ])
-        ->withTimestamps();;
+    public function structuresAffiliees(): HasMany
+    {
+        return $this->hasMany(Partenaire::class, 'partenaire_parent_id');
     }
 
-    public function accordsCooperationsAvecUnPartenaireSpecifique($partenaire_id){
-
-        $this_partenaire_accords =  $this->belongsToMany("App\Models\AccordCooperation","accord_cooperation_partenaire_relationships","partenaire_id","accord_cooperation_id")
-        ->withPivot([
-            "date_signature","type_partenaire_accord"
-        ])
-        ->withTimestamps()
-        ->get();
-
-        $accords_specifiques_avec_partenaire_id = [];
-
-        foreach ($this_partenaire_accords as $key => $accord) {
-
-            
-            $ids_partenaires_accord = AccordCooperationPartenaireRelationship::where("accord_cooperation_id",$accord->id)
-            ->pluck("partenaire_id")->toArray();
-
-            if(in_array($partenaire_id, $ids_partenaires_accord)){ //alors, partenaire_id fait partie des partenaires
-
-                $accords_specifiques_avec_partenaire_id[] = $accord;
-
-            }
-
-        }
-
-
-        return collect($accords_specifiques_avec_partenaire_id);
+    public function accords(): BelongsToMany
+    {
+        return $this->belongsToMany(Accord::class, 'accord_partenaires')
+            ->withPivot(['role', 'appellation', 'date_signature'])
+            ->withTimestamps();
     }
 
-
-    public function listBesoinUniversite(){
-
-        return $this->hasMany("App\Models\BesoinUniversite","partenaire_id");
+    public function accordsPrincipaux(): HasMany
+    {
+        return $this->hasMany(Accord::class, 'partenaire_principal_id');
     }
 
-    public function partenaireAffilie(){
-
-        return $this->belongsTo("App\Models\Partenaire","partenaire_parent");
+    public function besoinsUniversite(): HasMany
+    {
+        return $this->hasMany(BesoinUniversite::class, 'partenaire_id');
     }
 
-    public function listPartenairesCooperation(){
-
-        $differents_accords = $this->accordsCooperations;
-
-       
-
-        $list_partenaires_avec_ce_partenaire = [];
-
-
-        foreach ($differents_accords as $key => $accord) {
-            
-            $list_partenaires_accords = $accord->partenaires;
-
-           
-            
-            foreach ($list_partenaires_accords as $key => $partenaire) {
-                
-                if(!in_array($partenaire->id,$list_partenaires_avec_ce_partenaire) && $partenaire->id != $this->id){
-                    
-                    $list_partenaires_avec_ce_partenaire[] = $partenaire->id;
-                }
-            }
-
-            // var_dump($list_partenaires_avec_ce_partenaire, $accord->intitule);
-
-        }
-
-        $partenaires_object = Partenaire::find($list_partenaires_avec_ce_partenaire);
-
-        return $partenaires_object;
+    public function isEpes(): bool
+    {
+        return $this->categorie_institution === CategorieInstitution::Epes;
     }
 }

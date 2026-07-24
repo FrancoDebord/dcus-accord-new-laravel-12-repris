@@ -2,15 +2,14 @@
 
 namespace App\Models;
 
-// use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
 class TypeBesoin extends Model
 {
-    // use HasFactory;
+    use HasFactory;
 
+    protected $connection = 'new';
 
-    protected $table="type_besoins";
-
-    protected $guarded = ["created_at","updated_at"];
+    protected $fillable = ['libelle_besoin'];
 }

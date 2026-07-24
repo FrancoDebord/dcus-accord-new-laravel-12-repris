@@ -2,20 +2,24 @@
 
 namespace App\Models;
 
-// use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
 class Axe extends Model
 {
-    // use HasFactory;
+    use HasFactory;
     use SoftDeletes;
 
-    protected $table="axes";
-    protected $guarded = ["created_at","updated_at"];
+    protected $connection = 'new';
 
-    public function listeProjetsAffilies(){
+    protected $fillable = ['intitule_axe', 'active'];
 
-        return $this->hasMany("App\Models\Projet","axe_id");
+    protected $casts = ['active' => 'boolean'];
+
+    public function projets(): HasMany
+    {
+        return $this->hasMany(Projet::class, 'axe_id');
     }
 }
