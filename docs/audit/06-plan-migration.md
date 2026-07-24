@@ -69,12 +69,14 @@ Purement soustractif : réduit le volume à migrer sans toucher au comportement 
 
 ---
 
-## Étape 6 — Réorganiser les dossiers (déplacement, pas de logique)
+## Étape 6 — Réorganiser les dossiers (déplacement, pas de logique) 🔄 Partie 1 faite (commit à suivre)
 
-- **Fichiers concernés** : tous les modèles (`app/*.php` → `app/Models/*.php`), contrôleurs répartis en `Admin/`, `Api/V1/`, `Public/`, `Epes/` (cf. [Phase 4 §1](05-architecture-cible.md#1-organisation-des-dossiers-cible)).
-- **Risques** : faible mais mécanique fastidieuse — usages de `use App\NomModele` à corriger partout (contrôleurs, vues Blade, factories, seeders).
+- **Fait — modèles** : 51 modèles Eloquent déplacés vers `app/Models/` (`git mv`, historique préservé), `PDFGenerator.php` (pas un modèle) vers `app/Services/`. Toutes les références corrigées dans tout le projet (`use`, FQCN, cibles de relation en chaîne dans `hasMany`/`belongsTo`/`belongsToMany`) — deux passages nécessaires, le premier script manquait les références avec antislash de tête explicite (`\App\User::factory()`) ; vérifié 0 référence résiduelle après coup avec un script de vérification dédié plutôt qu'une simple relecture.
+- **Vérifié en conditions réelles** : chargement Eloquent réel avec relations sur la vraie base de dev (`Partenaire::with('pays')->first()->pays->nom_pays` = "Bénin", 397 partenaires/395 accords/25 users), et test HTTP complet (accueil, `/contact`, `/actualites`, `/cartographie`, `/accords` en 200 ; `/admin/dashboard` en 302 vers `/login`).
+- **Découverte annexe importante** (à traiter en Phase 4/5, pas corrigée ici) : la route publique `/partenaires` est **masquée par le dossier `public/partenaires/`** (stockage des logos/documents des partenaires) — confirmé par test réel : `/partenaires` renvoie le 404 générique du serveur (PHP ou Apache), pas celui de Laravel, alors que toutes les autres pages publiques testées fonctionnent. Tout serveur web standard sert d'abord un dossier existant sur le disque avant de router vers `index.php`. Solution standard Laravel identifiée (déplacer les uploads vers `storage/app/public` + lien symbolique `public/storage`) mais **non appliquée** : implique de migrer les chemins déjà enregistrés en base (`partenaires.logo`, `document`...), donc à valider avant toute action sur les données réelles.
+- **Reste à faire** : répartir les contrôleurs en `Admin/`, `Api/V1/`, `Public/`, `Epes/` (cf. [Phase 4 §1](05-architecture-cible.md#1-organisation-des-dossiers-cible)) — reporté car plus risqué (impacte les noms de route générés par `Route::resources` et les vues qui les référencent) et moins urgent que la correction ci-dessus ou que la Phase 3 (refonte BDD).
 - **Dépendances** : Étape 5.
-- **Tests** : `composer dump-autoload`, `php artisan route:list`, parcours complet des pages admin et publiques.
+- **Tests faits** : `composer dump-autoload` (6976 classes, 0 erreur), `php artisan route:list`, `php artisan tinker` (chargement modèle réel), `php artisan serve` + `curl` sur plusieurs pages réelles.
 
 ---
 
