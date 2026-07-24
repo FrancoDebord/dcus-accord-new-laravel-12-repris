@@ -46,7 +46,7 @@ return new class extends Migration
             $table->engine = 'InnoDB';
             $table->id();
             $table->string('intitule');
-            $table->foreignId('projet_id')->constrained('projets')->cascadeOnDelete();
+            $table->foreignId('projet_id')->nullable()->constrained('projets')->nullOnDelete();
             $table->timestamps();
             $table->softDeletes();
         });
@@ -55,7 +55,7 @@ return new class extends Migration
             $table->engine = 'InnoDB';
             $table->id();
             $table->string('intitule');
-            $table->foreignId('objectif_specifique_id')->constrained('objectif_specifiques')->cascadeOnDelete();
+            $table->foreignId('objectif_specifique_id')->nullable()->constrained('objectif_specifiques')->nullOnDelete();
             $table->timestamps();
             $table->softDeletes();
         });
@@ -64,7 +64,7 @@ return new class extends Migration
             $table->engine = 'InnoDB';
             $table->id();
             $table->string('intitule');
-            $table->foreignId('action_obj_specifique_id')->constrained('actions_obj_specifiques')->cascadeOnDelete();
+            $table->foreignId('action_obj_specifique_id')->nullable()->constrained('actions_obj_specifiques')->nullOnDelete();
             $table->timestamps();
             $table->softDeletes();
         });
@@ -82,7 +82,7 @@ return new class extends Migration
             $table->string('structure_associee')->nullable();
             $table->string('mode_passation')->nullable();
             $table->string('observation')->nullable();
-            $table->foreignId('activite_relative_action_id')->constrained('activite_relatives_actions')->cascadeOnDelete();
+            $table->foreignId('activite_relative_action_id')->nullable()->constrained('activite_relatives_actions')->nullOnDelete();
             $table->enum('etat_execution', ['en_cours', 'termine', 'abandonne'])->default('en_cours');
             $table->decimal('pourcentage_execution', 5, 2)->unsigned()->default(0);
             $table->timestamps();
@@ -93,7 +93,7 @@ return new class extends Migration
             $table->engine = 'InnoDB';
             $table->id();
             $table->string('intitule');
-            $table->foreignId('projet_id')->constrained('projets')->cascadeOnDelete();
+            $table->foreignId('projet_id')->nullable()->constrained('projets')->nullOnDelete();
             $table->timestamps();
             $table->softDeletes();
         });
