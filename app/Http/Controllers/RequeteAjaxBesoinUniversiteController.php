@@ -2,7 +2,7 @@
 
 namespace App\Http\Controllers;
 
-use App\StructureAffilieePartenaire;
+use App\Models\StructureAffilieePartenaire;
 use Illuminate\Http\Request;
 
 class RequeteAjaxBesoinUniversiteController extends Controller

@@ -2,7 +2,7 @@
 
 namespace Database\Factories;
 
-use App\Axe;
+use App\Models\Axe;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 class AxeFactory extends Factory

@@ -4,9 +4,9 @@ namespace App\Http\Controllers;
 
 use App\Http\Requests\EnregistrerEtudiantInterRequest;
 use App\Http\Requests\ModierEtudiantInterRequest;
-use App\EtudiantsInternationaux;
-use App\Pays;
-use App\StructureAffilieePartenaire;
+use App\Models\EtudiantsInternationaux;
+use App\Models\Pays;
+use App\Models\StructureAffilieePartenaire;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 
@@ -74,7 +74,7 @@ class EtudiantsInternationauxController extends Controller
     /**
      * Display the specified resource.
      *
-     * @param  \App\EtudiantsInternationaux  $etudiantsInternationaux
+     * @param  \App\Models\EtudiantsInternationaux  $etudiantsInternationaux
      * @return \Illuminate\Http\Response
      */
     public function show($id)
@@ -95,7 +95,7 @@ class EtudiantsInternationauxController extends Controller
     /**
      * Show the form for editing the specified resource.
      *
-     * @param  \App\EtudiantsInternationaux  $etudiantsInternationaux
+     * @param  \App\Models\EtudiantsInternationaux  $etudiantsInternationaux
      * @return \Illuminate\Http\Response
      */
     public function edit($id)
@@ -115,7 +115,7 @@ class EtudiantsInternationauxController extends Controller
      * Update the specified resource in storage.
      *
      * @param  \Illuminate\Http\Request  $request
-     * @param  \App\EtudiantsInternationaux  $etudiantsInternationaux
+     * @param  \App\Models\EtudiantsInternationaux  $etudiantsInternationaux
      * @return \Illuminate\Http\Response
      */
     public function update(ModierEtudiantInterRequest $request,$id)
@@ -136,7 +136,7 @@ class EtudiantsInternationauxController extends Controller
     /**
      * Remove the specified resource from storage.
      *
-     * @param  \App\EtudiantsInternationaux  $etudiantsInternationaux
+     * @param  \App\Models\EtudiantsInternationaux  $etudiantsInternationaux
      * @return \Illuminate\Http\Response
      */
     public function destroy(EtudiantsInternationaux $etudiantsInternationaux)

@@ -2,7 +2,7 @@
 
 namespace Database\Seeders;
 
-use App\SecteurActiviteProjet;
+use App\Models\SecteurActiviteProjet;
 use Illuminate\Database\Seeder;
 
 class SecteurActiviteProjetSeeder extends Seeder

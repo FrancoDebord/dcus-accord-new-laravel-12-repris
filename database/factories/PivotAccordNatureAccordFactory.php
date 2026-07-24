@@ -2,7 +2,7 @@
 
 namespace Database\Factories;
 
-use App\PivotAccordNatureAccord;
+use App\Models\PivotAccordNatureAccord;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 class PivotAccordNatureAccordFactory extends Factory

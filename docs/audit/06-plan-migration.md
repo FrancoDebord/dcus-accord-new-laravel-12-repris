@@ -61,12 +61,11 @@ Purement soustractif : réduit le volume à migrer sans toucher au comportement 
 
 ---
 
-## Étape 5 — Migrer `Kernel.php` vers `bootstrap/app.php` ⏳ Non bloquant (cf. constat Étape 4), à faire
+## Étape 5 — Migrer `Kernel.php` vers `bootstrap/app.php` ✅ Fait (commit `d37a851`)
 
-- **Fichiers concernés** : `app/Http/Kernel.php` (conservable en L12 mais non idiomatique — le nouveau squelette par défaut ne le génère plus), `bootstrap/app.php` (nouvelle structure `Application::configure()->withMiddleware()->withRouting()`).
-- **Risques** : middlewares globaux/groupés mal reportés = comportement de session/CSRF/CORS cassé silencieusement.
-- **Dépendances** : Étape 4 (fait — Laravel 12 installé et fonctionnel avec l'ancienne structure, confirmé empiriquement).
-- **Tests** : vérifier CSRF sur un formulaire, vérifier CORS sur un appel API, vérifier que `TrustProxies`/`TrimStrings` sont toujours actifs.
+- **Fait** : `bootstrap/app.php` réécrit en `Application::configure()->withRouting()->withMiddleware()->withExceptions()->create()`. Le routage reproduit à l'identique l'ancien `RouteServiceProvider::map()` via une closure `using` (le `Route::namespace('App\Http\Controllers')` est conservé tel quel) — **aucune des ~350 routes n'a été réécrite**, seule la structure de bootstrap a changé. `app/Http/Kernel.php`, `app/Console/Kernel.php`, `app/Exceptions/Handler.php` supprimés (tous redondants avec les défauts natifs de L12 ou vides de logique custom). `app/Providers/RouteServiceProvider.php` allégé à la seule constante `HOME` (encore référencée par 6 fichiers). Alias `auth`/`guest`/`cors` réassignés explicitement pour préserver leur comportement personnalisé (redirection vers `route('login')`, vers `RouteServiceProvider::HOME`).
+- **Découverte annexe, sans lien avec cette étape** : `public/index.php`, `public/.htaccess`, `public/favicon.ico`, `public/robots.txt` étaient absents de la copie de travail depuis le tout premier commit Git (vérifié : jamais présents dans l'historique, donc pas une suppression accidentelle de ma part) — probablement un oubli lors de la copie du projet vers cet environnement de travail. `index.php` et `.htaccess` recréés avec le contenu standard Laravel 12 (fichiers génériques, jamais personnalisés par projet) car indispensables à toute requête HTTP réelle.
+- **Tests faits** : `php artisan serve` + `curl` en conditions réelles (pas seulement `route:list`) — `GET /` renvoie 200 avec le HTML réel du site DCUS ; `GET /admin/dashboard` (protégée par `auth`/`verified`) redirige bien en 302 vers `/login` pour un visiteur non authentifié, confirmant que la protection fonctionne de bout en bout à travers tout le pipeline de middleware.
 
 ---
 

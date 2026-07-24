@@ -2,21 +2,21 @@
 
 namespace App\Http\Controllers;
 
-use App\AccordCooperation;
-use App\AccordCooperationPartenaireRelationship;
-use App\ActionProjet;
-use App\ActiviteHorsProjet;
-use App\ActiviteHorsProjetParticipant;
-use App\EtablissementCibleAccordCooperation;
-use App\EtapeAccord;
-use App\ObjectifSpecifique;
-use App\Partenaire;
-use App\PivotAccordEtape;
-use App\PivotAccordNatureAccord;
-use App\Projet;
-use App\RepartitionCoutProjet;
-use App\ResultatAttendu;
-use App\StructureAffilieePartenaire;
+use App\Models\AccordCooperation;
+use App\Models\AccordCooperationPartenaireRelationship;
+use App\Models\ActionProjet;
+use App\Models\ActiviteHorsProjet;
+use App\Models\ActiviteHorsProjetParticipant;
+use App\Models\EtablissementCibleAccordCooperation;
+use App\Models\EtapeAccord;
+use App\Models\ObjectifSpecifique;
+use App\Models\Partenaire;
+use App\Models\PivotAccordEtape;
+use App\Models\PivotAccordNatureAccord;
+use App\Models\Projet;
+use App\Models\RepartitionCoutProjet;
+use App\Models\ResultatAttendu;
+use App\Models\StructureAffilieePartenaire;
 use DateTime;
 use Exception;
 use Illuminate\Http\Request;

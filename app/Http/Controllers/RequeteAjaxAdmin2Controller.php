@@ -2,10 +2,10 @@
 
 namespace App\Http\Controllers;
 
-use App\ActionProjet;
-use App\ActiviteActionProjet;
-use App\ObjectifSpecifique;
-use App\Projet;
+use App\Models\ActionProjet;
+use App\Models\ActiviteActionProjet;
+use App\Models\ObjectifSpecifique;
+use App\Models\Projet;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 

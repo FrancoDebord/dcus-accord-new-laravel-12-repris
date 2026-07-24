@@ -4,9 +4,9 @@ namespace App\Http\Controllers;
 
 use App\Http\Requests\EnregistrerPartenaireRequest;
 use App\Http\Requests\ModifierPartenaireRequest;
-use App\Partenaire;
-use App\Pays;
-use App\StructureAffilieePartenaire;
+use App\Models\Partenaire;
+use App\Models\Pays;
+use App\Models\StructureAffilieePartenaire;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
@@ -134,7 +134,7 @@ class PartenaireController extends Controller
     /**
      * Display the specified resource.
      *
-     * @param  \App\Partenaire  $partenaire
+     * @param  \App\Models\Partenaire  $partenaire
      * @return \Illuminate\Http\Response
      */
     public function show(Partenaire $partenaire)
@@ -156,7 +156,7 @@ class PartenaireController extends Controller
     /**
      * Show the form for editing the specified resource.
      *
-     * @param  \App\Partenaire  $partenaire
+     * @param  \App\Models\Partenaire  $partenaire
      * @return \Illuminate\Http\Response
      */
     public function edit(Partenaire $partenaire)
@@ -177,7 +177,7 @@ class PartenaireController extends Controller
      * Update the specified resource in storage.
      *
      * @param  \Illuminate\Http\Request  $request
-     * @param  \App\Partenaire  $partenaire
+     * @param  \App\Models\Partenaire  $partenaire
      * @return \Illuminate\Http\Response
      */
     public function update(ModifierPartenaireRequest $request, Partenaire $partenaire)
@@ -223,7 +223,7 @@ class PartenaireController extends Controller
     /**
      * Remove the specified resource from storage.
      *
-     * @param  \App\Partenaire  $partenaire
+     * @param  \App\Models\Partenaire  $partenaire
      * @return \Illuminate\Http\Response
      */
     public function destroy(Partenaire $partenaire)

@@ -2,7 +2,7 @@
 
 namespace Database\Seeders;
 
-use App\Participants;
+use App\Models\Participants;
 use Illuminate\Database\Seeder;
 
 class ParticipantsSeeder extends Seeder

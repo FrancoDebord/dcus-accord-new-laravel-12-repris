@@ -2,14 +2,14 @@
 
 namespace App\Http\Controllers;
 
-use App\AccordCooperation;
-use App\AccordCooperationPartenaireRelationship;
-use App\Actualite;
-use App\Bourse;
-use App\EtablissementCibleAccordCooperation;
-use App\Partenaire;
-use App\PivotAccordEtape;
-use App\StructureAffilieePartenaire;
+use App\Models\AccordCooperation;
+use App\Models\AccordCooperationPartenaireRelationship;
+use App\Models\Actualite;
+use App\Models\Bourse;
+use App\Models\EtablissementCibleAccordCooperation;
+use App\Models\Partenaire;
+use App\Models\PivotAccordEtape;
+use App\Models\StructureAffilieePartenaire;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 

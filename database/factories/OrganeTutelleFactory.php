@@ -2,7 +2,7 @@
 
 namespace Database\Factories;
 
-use App\OrganeTutelle;
+use App\Models\OrganeTutelle;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 class OrganeTutelleFactory extends Factory

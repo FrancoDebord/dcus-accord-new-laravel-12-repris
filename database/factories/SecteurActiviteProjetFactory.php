@@ -2,7 +2,7 @@
 
 namespace Database\Factories;
 
-use App\SecteurActiviteProjet;
+use App\Models\SecteurActiviteProjet;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 class SecteurActiviteProjetFactory extends Factory

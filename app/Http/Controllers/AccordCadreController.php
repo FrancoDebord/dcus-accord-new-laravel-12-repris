@@ -3,10 +3,10 @@
 namespace App\Http\Controllers;
 
 use App\Http\Requests\EnregistrerAccordCadreRequest;
-use App\AccordCadre;
-use App\AccordCooperation;
-use App\Partenaire;
-use App\Pays;
+use App\Models\AccordCadre;
+use App\Models\AccordCooperation;
+use App\Models\Partenaire;
+use App\Models\Pays;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Str;
@@ -138,7 +138,7 @@ class AccordCadreController extends Controller
     /**
      * Display the specified resource.
      *
-     * @param  \App\AccordCadre  $accordCadre
+     * @param  \App\Models\AccordCadre  $accordCadre
      * @return \Illuminate\Http\Response
      */
     public function show(AccordCadre $accordCadre)
@@ -184,7 +184,7 @@ class AccordCadreController extends Controller
     /**
      * Show the form for editing the specified resource.
      *
-     * @param  \App\AccordCadre  $accordCadre
+     * @param  \App\Models\AccordCadre  $accordCadre
      * @return \Illuminate\Http\Response
      */
     public function edit(AccordCadre $accord_cadre)
@@ -207,7 +207,7 @@ class AccordCadreController extends Controller
      * Update the specified resource in storage.
      *
      * @param  \Illuminate\Http\Request  $request
-     * @param  \App\AccordCadre  $accordCadre
+     * @param  \App\Models\AccordCadre  $accordCadre
      * @return \Illuminate\Http\Response
      */
     public function update(Request $request, AccordCadre $accordCadre)
@@ -259,7 +259,7 @@ class AccordCadreController extends Controller
     /**
      * Remove the specified resource from storage.
      *
-     * @param  \App\AccordCadre  $accordCadre
+     * @param  \App\Models\AccordCadre  $accordCadre
      * @return \Illuminate\Http\Response
      */
     public function destroy(AccordCadre $accordCadre)

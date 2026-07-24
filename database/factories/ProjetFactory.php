@@ -2,7 +2,7 @@
 
 namespace Database\Factories;
 
-use App\Projet;
+use App\Models\Projet;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 class ProjetFactory extends Factory

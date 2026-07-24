@@ -2,7 +2,7 @@
 
 namespace App\Http\Controllers;
 
-use App\RepartitionCoutProjet;
+use App\Models\RepartitionCoutProjet;
 use Illuminate\Http\Request;
 
 class RepartitionCoutProjetController extends Controller
@@ -41,7 +41,7 @@ class RepartitionCoutProjetController extends Controller
     /**
      * Display the specified resource.
      *
-     * @param  \App\RepartitionCoutProjet  $repartitionCoutProjet
+     * @param  \App\Models\RepartitionCoutProjet  $repartitionCoutProjet
      * @return \Illuminate\Http\Response
      */
     public function show(RepartitionCoutProjet $repartitionCoutProjet)
@@ -52,7 +52,7 @@ class RepartitionCoutProjetController extends Controller
     /**
      * Show the form for editing the specified resource.
      *
-     * @param  \App\RepartitionCoutProjet  $repartitionCoutProjet
+     * @param  \App\Models\RepartitionCoutProjet  $repartitionCoutProjet
      * @return \Illuminate\Http\Response
      */
     public function edit(RepartitionCoutProjet $repartitionCoutProjet)
@@ -64,7 +64,7 @@ class RepartitionCoutProjetController extends Controller
      * Update the specified resource in storage.
      *
      * @param  \Illuminate\Http\Request  $request
-     * @param  \App\RepartitionCoutProjet  $repartitionCoutProjet
+     * @param  \App\Models\RepartitionCoutProjet  $repartitionCoutProjet
      * @return \Illuminate\Http\Response
      */
     public function update(Request $request, RepartitionCoutProjet $repartitionCoutProjet)
@@ -75,7 +75,7 @@ class RepartitionCoutProjetController extends Controller
     /**
      * Remove the specified resource from storage.
      *
-     * @param  \App\RepartitionCoutProjet  $repartitionCoutProjet
+     * @param  \App\Models\RepartitionCoutProjet  $repartitionCoutProjet
      * @return \Illuminate\Http\Response
      */
     public function destroy(RepartitionCoutProjet $repartitionCoutProjet)

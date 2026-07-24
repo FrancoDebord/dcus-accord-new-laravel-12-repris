@@ -2,7 +2,7 @@
 
 namespace Database\Factories;
 
-use App\TypeBesoin;
+use App\Models\TypeBesoin;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 class TypeBesoinFactory extends Factory

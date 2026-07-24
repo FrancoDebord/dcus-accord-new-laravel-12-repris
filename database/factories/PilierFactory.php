@@ -2,7 +2,7 @@
 
 namespace Database\Factories;
 
-use App\Pilier;
+use App\Models\Pilier;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 class PilierFactory extends Factory

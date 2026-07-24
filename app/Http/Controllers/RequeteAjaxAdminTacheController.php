@@ -2,12 +2,12 @@
 
 namespace App\Http\Controllers;
 
-use App\AccordCooperation;
-use App\ActionProjet;
-use App\ActiviteActionProjet;
-use App\ObjectifSpecifique;
-use App\Projet;
-use App\TacheActivite;
+use App\Models\AccordCooperation;
+use App\Models\ActionProjet;
+use App\Models\ActiviteActionProjet;
+use App\Models\ObjectifSpecifique;
+use App\Models\Projet;
+use App\Models\TacheActivite;
 use Illuminate\Http\Request;
 
 class RequeteAjaxAdminTacheController extends Controller

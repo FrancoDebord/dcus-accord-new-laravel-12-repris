@@ -2,7 +2,7 @@
 
 namespace App\Http\Controllers;
 
-use App\NatureAccord;
+use App\Models\NatureAccord;
 use Illuminate\Http\Request;
 
 class NatureAccordController extends Controller

@@ -2,7 +2,7 @@
 
 namespace Database\Factories;
 
-use App\Arrondissement;
+use App\Models\Arrondissement;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 class ArrondissementFactory extends Factory

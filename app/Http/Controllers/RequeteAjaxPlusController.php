@@ -3,10 +3,10 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
-use App\ActiviteHorsProjet;
-use App\EnseignantsInternationaux;
-use App\EtudiantsInternationaux;
-use App\Participants;
+use App\Models\ActiviteHorsProjet;
+use App\Models\EnseignantsInternationaux;
+use App\Models\EtudiantsInternationaux;
+use App\Models\Participants;
 use Illuminate\Support\Facades\DB;
 
 class RequeteAjaxPlusController extends Controller

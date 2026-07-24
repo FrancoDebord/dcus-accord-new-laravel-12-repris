@@ -13,7 +13,7 @@ class DatabaseSeeder extends Seeder
      */
     public function run()
     {
-        \App\User::factory(2)->create();
+        \App\Models\User::factory(2)->create();
 
         $this->call(PaysSeeder::class);
         $this->call(NatureAccordSeeder::class);

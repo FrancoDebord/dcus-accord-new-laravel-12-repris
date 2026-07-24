@@ -2,7 +2,7 @@
 
 namespace Database\Seeders;
 
-use App\Pays;
+use App\Models\Pays;
 use Illuminate\Database\Seeder;
 
 class PaysSeeder extends Seeder

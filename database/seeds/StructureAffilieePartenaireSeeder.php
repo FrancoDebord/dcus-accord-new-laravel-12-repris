@@ -2,7 +2,7 @@
 
 namespace Database\Seeders;
 
-use App\StructureAffilieePartenaire;
+use App\Models\StructureAffilieePartenaire;
 use Illuminate\Database\Seeder;
 
 class StructureAffilieePartenaireSeeder extends Seeder

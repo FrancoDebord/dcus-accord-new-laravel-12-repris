@@ -2,7 +2,7 @@
 
 namespace Database\Factories;
 
-use App\ZoneInterventionProjet;
+use App\Models\ZoneInterventionProjet;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 class ZoneInterventionProjetFactory extends Factory

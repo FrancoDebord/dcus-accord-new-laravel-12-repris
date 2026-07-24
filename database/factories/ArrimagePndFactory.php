@@ -2,7 +2,7 @@
 
 namespace Database\Factories;
 
-use App\ArrimagePnd;
+use App\Models\ArrimagePnd;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 class ArrimagePndFactory extends Factory

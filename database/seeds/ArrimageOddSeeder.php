@@ -2,7 +2,7 @@
 
 namespace Database\Seeders;
 
-use App\ArrimageOdd;
+use App\Models\ArrimageOdd;
 use Illuminate\Database\Seeder;
 
 class ArrimageOddSeeder extends Seeder

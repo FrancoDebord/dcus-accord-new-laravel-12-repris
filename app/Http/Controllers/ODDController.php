@@ -2,7 +2,7 @@
 
 namespace App\Http\Controllers;
 
-use App\ArrimageOdd;
+use App\Models\ArrimageOdd;
 use Illuminate\Http\Request;
 
 class ODDController extends Controller

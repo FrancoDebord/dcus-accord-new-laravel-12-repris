@@ -2,7 +2,7 @@
 
 namespace Database\Seeders;
 
-use App\Axe;
+use App\Models\Axe;
 use Illuminate\Database\Seeder;
 
 class AxeSeeder extends Seeder

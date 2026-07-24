@@ -2,7 +2,7 @@
 
 namespace App\Http\Controllers;
 
-use App\Pilier;
+use App\Models\Pilier;
 use Illuminate\Http\Request;
 
 class PilierController extends Controller

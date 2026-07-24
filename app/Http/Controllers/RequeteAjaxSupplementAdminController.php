@@ -2,8 +2,8 @@
 
 namespace App\Http\Controllers;
 
-use App\AccordCooperation;
-use App\Partenaire;
+use App\Models\AccordCooperation;
+use App\Models\Partenaire;
 use Illuminate\Http\Request;
 
 class RequeteAjaxSupplementAdminController extends Controller

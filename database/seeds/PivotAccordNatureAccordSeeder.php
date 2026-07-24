@@ -2,7 +2,7 @@
 
 namespace Database\Seeders;
 
-use App\PivotAccordNatureAccord;
+use App\Models\PivotAccordNatureAccord;
 use Illuminate\Database\Seeder;
 
 class PivotAccordNatureAccordSeeder extends Seeder

@@ -2,7 +2,7 @@
 
 namespace Database\Seeders;
 
-use App\Arrondissement;
+use App\Models\Arrondissement;
 use Illuminate\Database\Seeder;
 
 class ArrondissementSeeder extends Seeder

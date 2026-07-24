@@ -2,10 +2,10 @@
 
 namespace App\Http\Controllers;
 
-use App\Arrondissement;
-use App\Commune;
-use App\Departement;
-use App\Pays;
+use App\Models\Arrondissement;
+use App\Models\Commune;
+use App\Models\Departement;
+use App\Models\Pays;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Http\Request;
 

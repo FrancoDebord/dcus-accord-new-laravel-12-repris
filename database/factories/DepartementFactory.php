@@ -2,7 +2,7 @@
 
 namespace Database\Factories;
 
-use App\Departement;
+use App\Models\Departement;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 class DepartementFactory extends Factory

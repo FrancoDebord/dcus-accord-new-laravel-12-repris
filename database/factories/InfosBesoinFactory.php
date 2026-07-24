@@ -2,7 +2,7 @@
 
 namespace Database\Factories;
 
-use App\InfosBesoin;
+use App\Models\InfosBesoin;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 class InfosBesoinFactory extends Factory

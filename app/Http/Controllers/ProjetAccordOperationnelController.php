@@ -2,9 +2,9 @@
 
 namespace App\Http\Controllers;
 
-use App\AccordCooperation;
-use App\Projet;
-use App\StructureAffilieePartenaire;
+use App\Models\AccordCooperation;
+use App\Models\Projet;
+use App\Models\StructureAffilieePartenaire;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;

@@ -2,7 +2,7 @@
 
 namespace App\Http\Controllers;
 
-use App\Axe;
+use App\Models\Axe;
 use Illuminate\Http\Request;
 
 class AxeController extends Controller

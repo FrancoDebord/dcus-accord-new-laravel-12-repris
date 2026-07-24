@@ -2,9 +2,9 @@
 
 namespace App\Http\Controllers;
 
-use App\AccordCadre;
-use App\AccordCooperation;
-use App\PDFGenerator;
+use App\Models\AccordCadre;
+use App\Models\AccordCooperation;
+use App\Services\PDFGenerator;
 use Illuminate\Http\Request;
 
 class RecueilAccordController extends Controller

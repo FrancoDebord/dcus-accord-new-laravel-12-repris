@@ -2,22 +2,22 @@
 
 namespace App\Http\Controllers;
 
-use App\AccordCadre;
-use App\AccordCooperation;
-use App\AccordCooperationPartenaireRelationship;
-use App\Actualite;
-use App\Contact;
-use App\EtablissementCibleAccordCooperation;
-use App\Partenaire;
-use App\Pays;
-use App\PivotAccordEtape;
-use App\Projet;
-use App\StructureAffilieePartenaire;
+use App\Models\AccordCadre;
+use App\Models\AccordCooperation;
+use App\Models\AccordCooperationPartenaireRelationship;
+use App\Models\Actualite;
+use App\Models\Contact;
+use App\Models\EtablissementCibleAccordCooperation;
+use App\Models\Partenaire;
+use App\Models\Pays;
+use App\Models\PivotAccordEtape;
+use App\Models\Projet;
+use App\Models\StructureAffilieePartenaire;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Cookie;
 use Illuminate\Support\Facades\File;
-use App\Newsletter;
-use App\ServiceDcus;
+use App\Models\Newsletter;
+use App\Models\ServiceDcus;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Facades\Response;

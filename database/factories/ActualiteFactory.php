@@ -2,7 +2,7 @@
 
 namespace Database\Factories;
 
-use App\Actualite;
+use App\Models\Actualite;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 class ActualiteFactory extends Factory

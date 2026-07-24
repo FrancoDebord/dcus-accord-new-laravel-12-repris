@@ -3,7 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Http\Requests\EnregistrerBourseRequest;
-use App\Bourse;
+use App\Models\Bourse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 
@@ -67,7 +67,7 @@ class BourseController extends Controller
     /**
      * Display the specified resource.
      *
-     * @param  \App\Bourse  $bourse
+     * @param  \App\Models\Bourse  $bourse
      * @return \Illuminate\Http\Response
      */
     public function show($id)
@@ -86,7 +86,7 @@ class BourseController extends Controller
     /**
      * Show the form for editing the specified resource.
      *
-     * @param  \App\Bourse  $bourse
+     * @param  \App\Models\Bourse  $bourse
      * @return \Illuminate\Http\Response
      */
     public function edit($id)
@@ -105,7 +105,7 @@ class BourseController extends Controller
      * Update the specified resource in storage.
      *
      * @param  \Illuminate\Http\Request  $request
-     * @param  \App\Bourse  $bourse
+     * @param  \App\Models\Bourse  $bourse
      * @return \Illuminate\Http\Response
      */
     public function update(EnregistrerBourseRequest $request, $id)
@@ -132,7 +132,7 @@ class BourseController extends Controller
     /**
      * Remove the specified resource from storage.
      *
-     * @param  \App\Bourse  $bourse
+     * @param  \App\Models\Bourse  $bourse
      * @return \Illuminate\Http\Response
      */
     public function destroy(Bourse $bourse)

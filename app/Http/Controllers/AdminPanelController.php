@@ -2,12 +2,12 @@
 
 namespace App\Http\Controllers;
 
-use App\AccordCadre;
-use App\AccordCooperation;
-use App\EtudiantsInternationaux;
-use App\StructureAffilieePartenaire;
-use App\Pays;
-use App\Partenaire;
+use App\Models\AccordCadre;
+use App\Models\AccordCooperation;
+use App\Models\EtudiantsInternationaux;
+use App\Models\StructureAffilieePartenaire;
+use App\Models\Pays;
+use App\Models\Partenaire;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;

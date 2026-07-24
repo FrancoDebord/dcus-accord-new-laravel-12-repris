@@ -2,7 +2,7 @@
 
 namespace App\Http\Controllers;
 
-use App\TypeBesoin;
+use App\Models\TypeBesoin;
 use Illuminate\Http\Request;
 use Mockery\Matcher\Type;
 

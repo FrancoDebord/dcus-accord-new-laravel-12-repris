@@ -2,7 +2,7 @@
 
 namespace Database\Seeders;
 
-use App\OrganeTutelle;
+use App\Models\OrganeTutelle;
 use Illuminate\Database\Seeder;
 
 class OrganeTuelleSeeder extends Seeder

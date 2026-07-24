@@ -2,7 +2,7 @@
 
 namespace Database\Factories;
 
-use App\EtablissementCibleAccordCooperation;
+use App\Models\EtablissementCibleAccordCooperation;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 class EtablissementCibleAccordCooperationFactory extends Factory

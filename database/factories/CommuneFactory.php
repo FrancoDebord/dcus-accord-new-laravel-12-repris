@@ -2,7 +2,7 @@
 
 namespace Database\Factories;
 
-use App\Commune;
+use App\Models\Commune;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 class CommuneFactory extends Factory

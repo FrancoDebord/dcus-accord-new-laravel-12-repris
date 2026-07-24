@@ -2,7 +2,7 @@
 
 namespace Database\Factories;
 
-use App\AccordCooperationPartenaireRelationship;
+use App\Models\AccordCooperationPartenaireRelationship;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 class AccordCooperationPartenaireRelationshipFactory extends Factory

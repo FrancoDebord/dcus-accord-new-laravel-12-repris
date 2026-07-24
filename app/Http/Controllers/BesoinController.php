@@ -3,11 +3,11 @@
 namespace App\Http\Controllers;
 
 use App\Http\Requests\EnregistrerBesoinRequest;
-use App\Besoin;
-use App\InfosBesoin;
-use App\Partenaire;
-use App\PartenaireBesoin;
-use App\TypeBesoin;
+use App\Models\Besoin;
+use App\Models\InfosBesoin;
+use App\Models\Partenaire;
+use App\Models\PartenaireBesoin;
+use App\Models\TypeBesoin;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;

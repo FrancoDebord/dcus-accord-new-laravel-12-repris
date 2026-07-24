@@ -2,7 +2,7 @@
 
 namespace App\Http\Controllers;
 
-use App\SecteurActiviteProjet;
+use App\Models\SecteurActiviteProjet;
 use Illuminate\Http\Request;
 
 class SecteurActiviteController extends Controller

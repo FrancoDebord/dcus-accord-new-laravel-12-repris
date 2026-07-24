@@ -2,11 +2,11 @@
 
 namespace App\Http\Controllers;
 
-use App\EnseignantsInternationaux;
+use App\Models\EnseignantsInternationaux;
 use App\Http\Requests\EnregistrerEnseignantInterRequest;
 use App\Http\Requests\ModifierEnseignantInternationauxRequest;
-use App\Pays;
-use App\StructureAffilieePartenaire;
+use App\Models\Pays;
+use App\Models\StructureAffilieePartenaire;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 
@@ -80,7 +80,7 @@ class EnseignantsInternationauxController extends Controller
     /**
      * Display the specified resource.
      *
-     * @param  \App\EnseignantsInternationaux  $enseignant
+     * @param  \App\Models\EnseignantsInternationaux  $enseignant
      * @return \Illuminate\Http\Response
      */
     public function show($id)
@@ -102,7 +102,7 @@ class EnseignantsInternationauxController extends Controller
     /**
      * Show the form for editing the specified resource.
      *
-     * @param  \App\EtudiantsInternationaux  $etudiantsInternationaux
+     * @param  \App\Models\EtudiantsInternationaux  $etudiantsInternationaux
      * @return \Illuminate\Http\Response
      */
     public function edit($id)
@@ -122,7 +122,7 @@ class EnseignantsInternationauxController extends Controller
      * Update the specified resource in storage.
      *
      * @param  \Illuminate\Http\Request  $request
-     * @param  \App\EnseignantsInternationaux  $enseignant
+     * @param  \App\Models\EnseignantsInternationaux  $enseignant
      * @return \Illuminate\Http\Response
      */
     public function update(ModifierEnseignantInternationauxRequest $request,$id)
@@ -143,7 +143,7 @@ class EnseignantsInternationauxController extends Controller
     /**
      * Remove the specified resource from storage.
      *
-     * @param  \App\EnseignantsInternationaux  $enseignant
+     * @param  \App\Models\EnseignantsInternationaux  $enseignant
      * @return \Illuminate\Http\Response
      */
     public function destroy(EnseignantsInternationaux $enseignant)

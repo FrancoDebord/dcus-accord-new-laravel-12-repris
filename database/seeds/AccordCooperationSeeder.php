@@ -2,7 +2,7 @@
 
 namespace Database\Seeders;
 
-use App\AccordCooperation;
+use App\Models\AccordCooperation;
 use Illuminate\Database\Seeder;
 
 class AccordCooperationSeeder extends Seeder

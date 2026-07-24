@@ -2,7 +2,7 @@
 
 namespace Database\Seeders;
 
-use App\ObjectifPlanStrategiqueStructure;
+use App\Models\ObjectifPlanStrategiqueStructure;
 use Illuminate\Database\Seeder;
 
 class ObjectifPlanStrategiqueStructureSeeder extends Seeder

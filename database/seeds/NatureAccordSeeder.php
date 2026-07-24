@@ -2,7 +2,7 @@
 
 namespace Database\Seeders;
 
-use App\NatureAccord;
+use App\Models\NatureAccord;
 use Illuminate\Database\Seeder;
 
 class NatureAccordSeeder extends Seeder

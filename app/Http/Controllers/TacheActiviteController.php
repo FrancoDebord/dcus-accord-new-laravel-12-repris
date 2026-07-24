@@ -4,12 +4,12 @@ namespace App\Http\Controllers;
 
 use App\Http\Requests\EnregistrerTacheRequest;
 use App\Http\Requests\ModifierTacheRequest;
-use App\AccordCooperation;
-use App\ActionProjet;
-use App\ActiviteActionProjet;
-use App\OrganeTutelle;
-use App\Projet;
-use App\TacheActivite;
+use App\Models\AccordCooperation;
+use App\Models\ActionProjet;
+use App\Models\ActiviteActionProjet;
+use App\Models\OrganeTutelle;
+use App\Models\Projet;
+use App\Models\TacheActivite;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 
@@ -213,7 +213,7 @@ class TacheActiviteController extends Controller
     /**
      * Display the specified resource.
      *
-     * @param  \App\TacheActivite  $tacheActivite
+     * @param  \App\Models\TacheActivite  $tacheActivite
      * @return \Illuminate\Http\Response
      */
     public function show($id)
@@ -248,7 +248,7 @@ class TacheActiviteController extends Controller
     /**
      * Show the form for editing the specified resource.
      *
-     * @param  \App\TacheActivite  $tache
+     * @param  \App\Models\TacheActivite  $tache
      * @return \Illuminate\Http\Response
      */
     public function edit($id)
@@ -283,7 +283,7 @@ class TacheActiviteController extends Controller
      * Update the specified resource in storage.
      *
      * @param  \Illuminate\Http\Request  $request
-     * @param  \App\TacheActivite  $tacheActivite
+     * @param  \App\Models\TacheActivite  $tacheActivite
      * @return \Illuminate\Http\Response
      */
     public function update(ModifierTacheRequest $request, $id)
@@ -321,7 +321,7 @@ class TacheActiviteController extends Controller
     /**
      * Remove the specified resource from storage.
      *
-     * @param  \App\TacheActivite  $tacheActivite
+     * @param  \App\Models\TacheActivite  $tacheActivite
      * @return \Illuminate\Http\Response
      */
     public function destroy(TacheActivite $tacheActivite)

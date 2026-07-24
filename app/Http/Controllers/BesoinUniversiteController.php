@@ -4,9 +4,9 @@ namespace App\Http\Controllers;
 
 use App\Http\Requests\EnregistrerBesoinunivRequest;
 use App\Http\Requests\ModifierBesoinUnivRequest;
-use App\BesoinUniversite;
-use App\Partenaire;
-use App\StructureAffilieePartenaire;
+use App\Models\BesoinUniversite;
+use App\Models\Partenaire;
+use App\Models\StructureAffilieePartenaire;
 use Illuminate\Http\Request;
 
 class BesoinUniversiteController extends Controller
@@ -63,7 +63,7 @@ class BesoinUniversiteController extends Controller
     /**
      * Display the specified resource.
      *
-     * @param  \App\BesoinUniversite  $besoinUniversite
+     * @param  \App\Models\BesoinUniversite  $besoinUniversite
      * @return \Illuminate\Http\Response
      */
     public function show(BesoinUniversite $besoinUniversite)
@@ -74,7 +74,7 @@ class BesoinUniversiteController extends Controller
     /**
      * Show the form for editing the specified resource.
      *
-     * @param  \App\BesoinUniversite  $besoinUniversite
+     * @param  \App\Models\BesoinUniversite  $besoinUniversite
      * @return \Illuminate\Http\Response
      */
     public function edit( $id)
@@ -90,7 +90,7 @@ class BesoinUniversiteController extends Controller
      * Update the specified resource in storage.
      *
      * @param  \Illuminate\Http\Request  $request
-     * @param  \App\BesoinUniversite  $besoinUniversite
+     * @param  \App\Models\BesoinUniversite  $besoinUniversite
      * @return \Illuminate\Http\Response
      */
     public function update(ModifierBesoinUnivRequest $request, $id)
@@ -105,7 +105,7 @@ class BesoinUniversiteController extends Controller
     /**
      * Remove the specified resource from storage.
      *
-     * @param  \App\BesoinUniversite  $besoinUniversite
+     * @param  \App\Models\BesoinUniversite  $besoinUniversite
      * @return \Illuminate\Http\Response
      */
     public function destroy(BesoinUniversite $besoinUniversite)

@@ -2,11 +2,11 @@
 
 namespace App\Http\Controllers;
 
-use App\AccordCooperation;
-use App\ActionProjet;
-use App\ObjectifSpecifique;
-use App\Projet;
-use App\TacheActivite;
+use App\Models\AccordCooperation;
+use App\Models\ActionProjet;
+use App\Models\ObjectifSpecifique;
+use App\Models\Projet;
+use App\Models\TacheActivite;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;

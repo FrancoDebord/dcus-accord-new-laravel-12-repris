@@ -2,23 +2,23 @@
 
 namespace App\Http\Controllers;
 
-use App\AccordCooperation;
-use App\Arrondissement;
-use App\Commune;
-use App\Departement;
-use App\EtablissementCibleAccordCooperation;
-use App\EtapeAccord;
-use App\Partenaire;
-use App\Pays;
+use App\Models\AccordCooperation;
+use App\Models\Arrondissement;
+use App\Models\Commune;
+use App\Models\Departement;
+use App\Models\EtablissementCibleAccordCooperation;
+use App\Models\EtapeAccord;
+use App\Models\Partenaire;
+use App\Models\Pays;
 use Illuminate\Http\Request;
 // use Cramby\Fpdf\Fpdf\Fpdf;
 // use \Crabbly\Fpdf\Fpdf;
-use App\PDFGenerator;
-use App\PivotAccordEtape;
-use App\Projet;
-use App\RepartitionCoutProjet;
-use App\Village;
-use App\ZoneInterventionProjet;
+use App\Services\PDFGenerator;
+use App\Models\PivotAccordEtape;
+use App\Models\Projet;
+use App\Models\RepartitionCoutProjet;
+use App\Models\Village;
+use App\Models\ZoneInterventionProjet;
 use Illuminate\Support\Facades\DB;
 
 class GenerateurPDFController extends Controller

@@ -2,7 +2,7 @@
 
 namespace Database\Seeders;
 
-use App\EtapeAccord;
+use App\Models\EtapeAccord;
 use Illuminate\Database\Seeder;
 
 class EtapeAccordSeeder extends Seeder

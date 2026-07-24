@@ -2,7 +2,7 @@
 
 namespace Database\Seeders;
 
-use App\Departement;
+use App\Models\Departement;
 use Illuminate\Database\Seeder;
 
 class DepartementSeeder extends Seeder

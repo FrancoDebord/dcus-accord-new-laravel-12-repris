@@ -2,7 +2,7 @@
 
 namespace Database\Factories;
 
-use App\Bourse;
+use App\Models\Bourse;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 class BourseFactory extends Factory

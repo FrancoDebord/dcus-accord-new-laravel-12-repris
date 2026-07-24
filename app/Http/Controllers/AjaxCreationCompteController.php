@@ -3,8 +3,8 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
-use App\StructureAffilieePartenaire;
-use App\Partenaire;
+use App\Models\StructureAffilieePartenaire;
+use App\Models\Partenaire;
 
 
 class AjaxCreationCompteController extends Controller

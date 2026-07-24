@@ -2,7 +2,7 @@
 
 namespace App\Http\Controllers;
 
-use App\EtapeAccord;
+use App\Models\EtapeAccord;
 use Illuminate\Http\Request;
 
 class ParametrageStoreController extends Controller

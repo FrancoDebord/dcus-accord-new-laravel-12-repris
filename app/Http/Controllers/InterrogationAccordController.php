@@ -2,11 +2,11 @@
 
 namespace App\Http\Controllers;
 
-use App\AccordCadre;
-use App\AccordCooperation;
-use App\NatureAccord;
-use App\Partenaire;
-use App\Pays;
+use App\Models\AccordCadre;
+use App\Models\AccordCooperation;
+use App\Models\NatureAccord;
+use App\Models\Partenaire;
+use App\Models\Pays;
 use Illuminate\Database\Query\Builder;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;

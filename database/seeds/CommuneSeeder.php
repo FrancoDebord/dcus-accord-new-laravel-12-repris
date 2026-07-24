@@ -2,7 +2,7 @@
 
 namespace Database\Seeders;
 
-use App\Commune;
+use App\Models\Commune;
 use Illuminate\Database\Seeder;
 
 class CommuneSeeder extends Seeder

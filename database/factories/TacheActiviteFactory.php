@@ -2,7 +2,7 @@
 
 namespace Database\Factories;
 
-use App\TacheActivite;
+use App\Models\TacheActivite;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 class TacheActiviteFactory extends Factory

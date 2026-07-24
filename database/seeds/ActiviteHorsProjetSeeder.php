@@ -2,7 +2,7 @@
 
 namespace Database\Seeders;
 
-use App\ActiviteHorsProjet;
+use App\Models\ActiviteHorsProjet;
 use Illuminate\Database\Seeder;
 
 class ActiviteHorsProjetSeeder extends Seeder

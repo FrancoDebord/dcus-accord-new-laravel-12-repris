@@ -2,16 +2,16 @@
 
 namespace App\Providers;
 
-use App\AccordCooperation;
-use App\EtapeAccord;
-use App\Partenaire;
-use App\Pays;
-use App\Projet;
-use App\Role;
-use App\StructureAffilieePartenaire;
-use App\TypeBesoin;
-use App\TypePartenaire;
-use App\Universite;
+use App\Models\AccordCooperation;
+use App\Models\EtapeAccord;
+use App\Models\Partenaire;
+use App\Models\Pays;
+use App\Models\Projet;
+use App\Models\Role;
+use App\Models\StructureAffilieePartenaire;
+use App\Models\TypeBesoin;
+use App\Models\TypePartenaire;
+use App\Models\Universite;
 use Illuminate\Support\Facades\Auth;
 //use Illuminate\Pagination\Paginator;
 use Illuminate\Support\Facades\View;

@@ -2,7 +2,7 @@
 
 namespace Database\Factories;
 
-use App\ArrimageOdd;
+use App\Models\ArrimageOdd;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 class ArrimageOddFactory extends Factory

@@ -2,12 +2,12 @@
 
 namespace App\Http\Controllers;
 
-use App\AccordCooperation;
-use App\ActionProjet;
-use App\ActiviteActionProjet;
-use App\ObjectifSpecifique;
-use App\Projet;
-use App\ResultatAttendu;
+use App\Models\AccordCooperation;
+use App\Models\ActionProjet;
+use App\Models\ActiviteActionProjet;
+use App\Models\ObjectifSpecifique;
+use App\Models\Projet;
+use App\Models\ResultatAttendu;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;

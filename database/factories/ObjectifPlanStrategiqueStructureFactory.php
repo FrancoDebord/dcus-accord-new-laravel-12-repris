@@ -2,7 +2,7 @@
 
 namespace Database\Factories;
 
-use App\ObjectifPlanStrategiqueStructure;
+use App\Models\ObjectifPlanStrategiqueStructure;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 class ObjectifPlanStrategiqueStructureFactory extends Factory

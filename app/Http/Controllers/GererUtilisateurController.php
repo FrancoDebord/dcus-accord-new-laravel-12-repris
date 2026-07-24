@@ -2,10 +2,10 @@
 
 namespace App\Http\Controllers;
 
-use App\Role;
-use App\RolePermission;
-use App\User;
-use App\UserRole;
+use App\Models\Role;
+use App\Models\RolePermission;
+use App\Models\User;
+use App\Models\UserRole;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;

@@ -2,7 +2,7 @@
 
 namespace Database\Factories;
 
-use App\PartenaireBesoin;
+use App\Models\PartenaireBesoin;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 class PartenaireBesoinFactory extends Factory

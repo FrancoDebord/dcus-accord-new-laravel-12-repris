@@ -2,7 +2,7 @@
 
 namespace Database\Factories;
 
-use App\NatureAccord;
+use App\Models\NatureAccord;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 class NatureAccordFactory extends Factory

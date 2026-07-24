@@ -2,11 +2,11 @@
 
 namespace App\Http\Controllers;
 
-use App\AccordCooperation;
-use App\ActionProjet;
-use App\ActiviteActionProjet;
-use App\Projet;
-use App\TacheActivite;
+use App\Models\AccordCooperation;
+use App\Models\ActionProjet;
+use App\Models\ActiviteActionProjet;
+use App\Models\Projet;
+use App\Models\TacheActivite;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 
@@ -96,7 +96,7 @@ class ActiviteActionProjetController extends Controller
     /**
      * Display the specified resource.
      *
-     * @param  \App\ActiviteActionProjet  $activiteActionProjet
+     * @param  \App\Models\ActiviteActionProjet  $activiteActionProjet
      * @return \Illuminate\Http\Response
      */
     public function show($id)
@@ -154,7 +154,7 @@ class ActiviteActionProjetController extends Controller
     /**
      * Show the form for editing the specified resource.
      *
-     * @param  \App\ActiviteActionProjet  $activiteActionProjet
+     * @param  \App\Models\ActiviteActionProjet  $activiteActionProjet
      * @return \Illuminate\Http\Response
      */
     public function edit(ActiviteActionProjet $activiteActionProjet)
@@ -166,7 +166,7 @@ class ActiviteActionProjetController extends Controller
      * Update the specified resource in storage.
      *
      * @param  \Illuminate\Http\Request  $request
-     * @param  \App\ActiviteActionProjet  $activiteActionProjet
+     * @param  \App\Models\ActiviteActionProjet  $activiteActionProjet
      * @return \Illuminate\Http\Response
      */
     public function update(Request $request, ActiviteActionProjet $activiteActionProjet)
@@ -177,7 +177,7 @@ class ActiviteActionProjetController extends Controller
     /**
      * Remove the specified resource from storage.
      *
-     * @param  \App\ActiviteActionProjet  $activiteActionProjet
+     * @param  \App\Models\ActiviteActionProjet  $activiteActionProjet
      * @return \Illuminate\Http\Response
      */
     public function destroy(ActiviteActionProjet $activiteActionProjet)

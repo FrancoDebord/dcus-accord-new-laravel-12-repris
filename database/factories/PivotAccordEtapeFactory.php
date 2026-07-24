@@ -2,7 +2,7 @@
 
 namespace Database\Factories;
 
-use App\PivotAccordEtape;
+use App\Models\PivotAccordEtape;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 class PivotAccordEtapeFactory extends Factory

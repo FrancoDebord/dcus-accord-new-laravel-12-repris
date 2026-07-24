@@ -2,7 +2,7 @@
 
 namespace Database\Factories;
 
-use App\EtapeAccord;
+use App\Models\EtapeAccord;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 class EtapeAccordFactory extends Factory

@@ -4,20 +4,20 @@ namespace App\Http\Controllers;
 
 use App\Http\Requests\EnregistrerAccordCooperationRequest;
 use App\Http\Requests\ModifierAccordCooperationRequest;
-use App\AccordCadre;
-use App\AccordCooperation;
-use App\AccordCooperationPartenaireRelationship;
-use App\ActiviteHorsProjet;
+use App\Models\AccordCadre;
+use App\Models\AccordCooperation;
+use App\Models\AccordCooperationPartenaireRelationship;
+use App\Models\ActiviteHorsProjet;
 use App\DirecteurThese;
-use App\EtablissementCibleAccordCooperation;
-use App\EtapeAccord;
+use App\Models\EtablissementCibleAccordCooperation;
+use App\Models\EtapeAccord;
 use App\EtudiantThese;
-use App\NatureAccord;
-use App\Partenaire;
-use App\PivotAccordEtape;
-use App\PivotAccordNatureAccord;
-use App\Projet;
-use App\StructureAffilieePartenaire;
+use App\Models\NatureAccord;
+use App\Models\Partenaire;
+use App\Models\PivotAccordEtape;
+use App\Models\PivotAccordNatureAccord;
+use App\Models\Projet;
+use App\Models\StructureAffilieePartenaire;
 use Database\Seeders\ActiviteHorsProjetSeeder;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -655,7 +655,7 @@ class AccordCooperationController extends Controller
     /**
      * Display the specified resource.
      *
-     * @param  \App\AccordCooperation  $accordCooperation
+     * @param  \App\Models\AccordCooperation  $accordCooperation
      * @return \Illuminate\Http\Response
      */
     public function show(AccordCooperation $accordCooperation)
@@ -791,7 +791,7 @@ class AccordCooperationController extends Controller
     /**
      * Show the form for editing the specified resource.
      *
-     * @param  \App\AccordCooperation  $accordCooperation
+     * @param  \App\Models\AccordCooperation  $accordCooperation
      * @return \Illuminate\Http\Response
      */
     public function edit(AccordCooperation $accordCooperation)
@@ -1014,7 +1014,7 @@ class AccordCooperationController extends Controller
      * Update the specified resource in storage.
      *
      * @param  \Illuminate\Http\Request  $request
-     * @param  \App\AccordCooperation  $accordCooperation
+     * @param  \App\Models\AccordCooperation  $accordCooperation
      * @return \Illuminate\Http\Response
      */
     public function update(ModifierAccordCooperationRequest $request, AccordCooperation $accordCooperation)
@@ -1205,7 +1205,7 @@ class AccordCooperationController extends Controller
     /**
      * Remove the specified resource from storage.
      *
-     * @param  \App\AccordCooperation  $accordCooperation
+     * @param  \App\Models\AccordCooperation  $accordCooperation
      * @return \Illuminate\Http\Response
      */
     public function destroy(AccordCooperation $accordCooperation)

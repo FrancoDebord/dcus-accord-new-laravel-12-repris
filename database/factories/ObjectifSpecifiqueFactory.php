@@ -2,7 +2,7 @@
 
 namespace Database\Factories;
 
-use App\ObjectifSpecifique;
+use App\Models\ObjectifSpecifique;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 class ObjectifSpecifiqueFactory extends Factory

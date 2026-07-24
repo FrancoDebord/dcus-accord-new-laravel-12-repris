@@ -2,7 +2,7 @@
 
 namespace App\Http\Controllers;
 
-use App\OrganeTutelle;
+use App\Models\OrganeTutelle;
 use Illuminate\Http\Request;
 
 class OrganeTutelleController extends Controller

@@ -2,7 +2,7 @@
 
 namespace Database\Seeders;
 
-use App\Village;
+use App\Models\Village;
 use Illuminate\Database\Seeder;
 
 class VillageSeeder extends Seeder

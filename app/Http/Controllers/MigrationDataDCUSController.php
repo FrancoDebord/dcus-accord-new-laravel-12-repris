@@ -2,17 +2,17 @@
 
 namespace App\Http\Controllers;
 
-use App\AccordCooperation;
-use App\AccordCooperationPartenaireRelationship;
-use App\EtablissementCibleAccordCooperation;
-use App\EtapeAccord;
-use App\NatureAccord;
-use App\Partenaire;
+use App\Models\AccordCooperation;
+use App\Models\AccordCooperationPartenaireRelationship;
+use App\Models\EtablissementCibleAccordCooperation;
+use App\Models\EtapeAccord;
+use App\Models\NatureAccord;
+use App\Models\Partenaire;
 use Illuminate\Http\Request;
-use App\Pays;
-use App\PivotAccordEtape;
-use App\PivotAccordNatureAccord;
-use App\StructureAffilieePartenaire;
+use App\Models\Pays;
+use App\Models\PivotAccordEtape;
+use App\Models\PivotAccordNatureAccord;
+use App\Models\StructureAffilieePartenaire;
 use Database\Seeders\AccordCooperationPartenaireRelationshipSeeder;
 
 class MigrationDataDCUSController extends Controller

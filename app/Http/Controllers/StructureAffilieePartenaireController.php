@@ -3,8 +3,8 @@
 namespace App\Http\Controllers;
 
 use App\Http\Requests\EnregistrerStructureAffilieeRequest;
-use App\Partenaire;
-use App\StructureAffilieePartenaire;
+use App\Models\Partenaire;
+use App\Models\StructureAffilieePartenaire;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Str;
@@ -84,7 +84,7 @@ class StructureAffilieePartenaireController extends Controller
     /**
      * Display the specified resource.
      *
-     * @param  \App\StructureAffilieePartenaire  $structureAffilieePartenaire
+     * @param  \App\Models\StructureAffilieePartenaire  $structureAffilieePartenaire
      * @return \Illuminate\Http\Response
      */
     public function show($id)
@@ -106,7 +106,7 @@ class StructureAffilieePartenaireController extends Controller
     /**
      * Show the form for editing the specified resource.
      *
-     * @param  \App\StructureAffilieePartenaire  $structureAffilieePartenaire
+     * @param  \App\Models\StructureAffilieePartenaire  $structureAffilieePartenaire
      * @return \Illuminate\Http\Response
      */
     public function edit($id)
@@ -128,7 +128,7 @@ class StructureAffilieePartenaireController extends Controller
      * Update the specified resource in storage.
      *
      * @param  \Illuminate\Http\Request  $request
-     * @param  \App\StructureAffilieePartenaire  $structureAffilieePartenaire
+     * @param  \App\Models\StructureAffilieePartenaire  $structureAffilieePartenaire
      * @return \Illuminate\Http\Response
      */
     public function update(Request $request, $id)
@@ -147,7 +147,7 @@ class StructureAffilieePartenaireController extends Controller
     /**
      * Remove the specified resource from storage.
      *
-     * @param  \App\StructureAffilieePartenaire  $structureAffilieePartenaire
+     * @param  \App\Models\StructureAffilieePartenaire  $structureAffilieePartenaire
      * @return \Illuminate\Http\Response
      */
     public function destroy(StructureAffilieePartenaire $structureAffilieePartenaire)

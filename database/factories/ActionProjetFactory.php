@@ -2,7 +2,7 @@
 
 namespace Database\Factories;
 
-use App\ActionProjet;
+use App\Models\ActionProjet;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 class ActionProjetFactory extends Factory

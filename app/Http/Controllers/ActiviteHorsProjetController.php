@@ -2,14 +2,14 @@
 
 namespace App\Http\Controllers;
 
-use App\ActiviteHorsProjet;
+use App\Models\ActiviteHorsProjet;
 use Illuminate\Http\Request;
-use App\AccordCooperation;
-use App\Participants;
+use App\Models\AccordCooperation;
+use App\Models\Participants;
 use App\Http\Requests\EnregistrerActiviteHPRequest;
 use App\Http\Requests\ModifierActiviteHPRequest;
 
-use App\ActiviteHorsProjetParticipant;
+use App\Models\ActiviteHorsProjetParticipant;
 use Illuminate\Support\Facades\Auth;
 
 class ActiviteHorsProjetController extends Controller
@@ -91,7 +91,7 @@ class ActiviteHorsProjetController extends Controller
     /**
      * Display the specified resource.
      *
-     * @param  \App\ActiviteHorsProjet  $activiteHorsProjet
+     * @param  \App\Models\ActiviteHorsProjet  $activiteHorsProjet
      * @return \Illuminate\Http\Response
      */
     public function show($id)
@@ -116,7 +116,7 @@ class ActiviteHorsProjetController extends Controller
     /**
      * Show the form for editing the specified resource.
      *
-     * @param  \App\ActiviteHorsProjet  $activiteHorsProjet
+     * @param  \App\Models\ActiviteHorsProjet  $activiteHorsProjet
      * @return \Illuminate\Http\Response
      */
     public function edit( $id)
@@ -139,7 +139,7 @@ class ActiviteHorsProjetController extends Controller
      * Update the specified resource in storage.
      *
      * @param  \Illuminate\Http\Request  $request
-     * @param  \App\ActiviteHorsProjet  $activiteHorsProjet
+     * @param  \App\Models\ActiviteHorsProjet  $activiteHorsProjet
      * @return \Illuminate\Http\Response
      */
     public function update(ModifierActiviteHPRequest $request, $id)
@@ -174,7 +174,7 @@ class ActiviteHorsProjetController extends Controller
     /**
      * Remove the specified resource from storage.
      *
-     * @param  \App\ActiviteHorsProjet  $activiteHorsProjet
+     * @param  \App\Models\ActiviteHorsProjet  $activiteHorsProjet
      * @return \Illuminate\Http\Response
      */
     public function destroy(ActiviteHorsProjet $activiteHorsProjet)

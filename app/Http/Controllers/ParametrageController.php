@@ -2,21 +2,21 @@
 
 namespace App\Http\Controllers;
 
-use App\ArrimageOdd;
-use App\ArrimagePnd;
-use App\Arrondissement;
-use App\Axe;
-use App\Commune;
-use App\Departement;
-use App\EtapeAccord;
-use App\NatureAccord;
-use App\ObjectifPlanStrategiqueStructure;
-use App\OrganeTutelle;
-use App\Pays;
-use App\Pilier;
-use App\SecteurActiviteProjet;
-use App\TypeBesoin;
-use App\Village;
+use App\Models\ArrimageOdd;
+use App\Models\ArrimagePnd;
+use App\Models\Arrondissement;
+use App\Models\Axe;
+use App\Models\Commune;
+use App\Models\Departement;
+use App\Models\EtapeAccord;
+use App\Models\NatureAccord;
+use App\Models\ObjectifPlanStrategiqueStructure;
+use App\Models\OrganeTutelle;
+use App\Models\Pays;
+use App\Models\Pilier;
+use App\Models\SecteurActiviteProjet;
+use App\Models\TypeBesoin;
+use App\Models\Village;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 

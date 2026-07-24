@@ -2,7 +2,7 @@
 
 namespace Database\Factories;
 
-use App\RepartitionCoutProjet;
+use App\Models\RepartitionCoutProjet;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 class RepartitionCoutProjetFactory extends Factory

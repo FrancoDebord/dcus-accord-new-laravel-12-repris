@@ -2,7 +2,7 @@
 
 namespace Database\Factories;
 
-use App\Pays;
+use App\Models\Pays;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 class PaysFactory extends Factory

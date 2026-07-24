@@ -2,7 +2,7 @@
 
 namespace Database\Seeders;
 
-use App\Projet;
+use App\Models\Projet;
 use Illuminate\Database\Seeder;
 
 class ProjetSeeder extends Seeder

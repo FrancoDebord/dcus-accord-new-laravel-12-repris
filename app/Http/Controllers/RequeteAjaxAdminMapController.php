@@ -2,9 +2,9 @@
 
 namespace App\Http\Controllers;
 
-use App\AccordCooperation;
-use App\AccordCooperationPartenaireRelationship;
-use App\Partenaire;
+use App\Models\AccordCooperation;
+use App\Models\AccordCooperationPartenaireRelationship;
+use App\Models\Partenaire;
 use Illuminate\Http\Request;
 
 class RequeteAjaxAdminMapController extends Controller

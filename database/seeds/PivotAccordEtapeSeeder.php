@@ -2,7 +2,7 @@
 
 namespace Database\Seeders;
 
-use App\PivotAccordEtape;
+use App\Models\PivotAccordEtape;
 use Illuminate\Database\Seeder;
 
 class PivotAccordEtapeSeeder extends Seeder

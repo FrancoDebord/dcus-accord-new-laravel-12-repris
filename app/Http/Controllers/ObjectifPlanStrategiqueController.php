@@ -2,7 +2,7 @@
 
 namespace App\Http\Controllers;
 
-use App\ObjectifPlanStrategiqueStructure;
+use App\Models\ObjectifPlanStrategiqueStructure;
 use Illuminate\Http\Request;
 
 class ObjectifPlanStrategiqueController extends Controller

@@ -2,7 +2,7 @@
 
 namespace App\Http\Controllers;
 
-use App\ArrimagePnd;
+use App\Models\ArrimagePnd;
 use Illuminate\Http\Request;
 
 class PNDController extends Controller

@@ -2,7 +2,7 @@
 
 namespace Database\Seeders;
 
-use App\Besoin;
+use App\Models\Besoin;
 use Illuminate\Database\Seeder;
 
 class BesoinSeeder extends Seeder

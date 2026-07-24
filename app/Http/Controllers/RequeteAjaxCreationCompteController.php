@@ -2,8 +2,8 @@
 
 namespace App\Http\Controllers;
 
-use App\Partenaire;
-use App\StructureAffilieePartenaire;
+use App\Models\Partenaire;
+use App\Models\StructureAffilieePartenaire;
 use Illuminate\Http\Request;
 
 class RequeteAjaxCreationCompteController extends Controller

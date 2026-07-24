@@ -2,7 +2,7 @@
 
 namespace Database\Seeders;
 
-use App\RolePermission;
+use App\Models\RolePermission;
 use Illuminate\Database\Seeder;
 
 class RolePermissionSeeder extends Seeder

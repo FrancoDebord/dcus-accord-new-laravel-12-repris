@@ -3,7 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Http\Requests\EnregistrerActualiteRequest;
-use App\Actualite;
+use App\Models\Actualite;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Str;
@@ -121,7 +121,7 @@ class ActualiteController extends Controller
     /**
      * Display the specified resource.
      *
-     * @param  \App\Actualite  $actualite
+     * @param  \App\Models\Actualite  $actualite
      * @return \Illuminate\Http\Response
      */
     public function show($id)
@@ -141,7 +141,7 @@ class ActualiteController extends Controller
     /**
      * Show the form for editing the specified resource.
      *
-     * @param  \App\Actualite  $actualite
+     * @param  \App\Models\Actualite  $actualite
      * @return \Illuminate\Http\Response
      */
     public function edit($id)
@@ -159,7 +159,7 @@ class ActualiteController extends Controller
      * Update the specified resource in storage.
      *
      * @param  \Illuminate\Http\Request  $request
-     * @param  \App\Actualite  $actualite
+     * @param  \App\Models\Actualite  $actualite
      * @return \Illuminate\Http\Response
      */
     public function update(Request $request, $id )
@@ -232,7 +232,7 @@ class ActualiteController extends Controller
     /**
      * Remove the specified resource from storage.
      *
-     * @param  \App\Actualite  $actualite
+     * @param  \App\Models\Actualite  $actualite
      * @return \Illuminate\Http\Response
      */
     public function destroy(Actualite $actualite)

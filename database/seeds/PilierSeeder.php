@@ -2,7 +2,7 @@
 
 namespace Database\Seeders;
 
-use App\Pilier;
+use App\Models\Pilier;
 use Illuminate\Database\Seeder;
 
 class PilierSeeder extends Seeder
