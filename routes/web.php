@@ -80,180 +80,180 @@ Route::match(["get","post"],'/ajax/incrementer-nb-download',
 
 
 Route::group(['prefix' => 'admin'], function () {
-    // Route::get('/dashboard', ["AdminPanelController@index")->name('dashboard');
-    // Route::post('/univ/store', ["AdminPanelController@store")->name('univ_store');
-    Route::middleware(['auth', 'verified'])->get('/dashboard', "AdminPanelController@index")->name('dashboard');
-    Route::middleware(['auth', 'verified'])->post('/univ/store', "AdminPanelController@store")->name('univ_store');
+    // Route::get('/dashboard', ["Admin\AdminPanelController@index")->name('dashboard');
+    // Route::post('/univ/store', ["Admin\AdminPanelController@store")->name('univ_store');
+    Route::middleware(['auth', 'verified'])->get('/dashboard', "Admin\AdminPanelController@index")->name('dashboard');
+    Route::middleware(['auth', 'verified'])->post('/univ/store', "Admin\AdminPanelController@store")->name('univ_store');
 
 
-    Route::post("/ajax/deletePartenaire","RequeteAjaxAdminController@softDeletePartenaire")->name("deletePartenaire");
+    Route::post("/ajax/deletePartenaire","Admin\RequeteAjaxAdminController@softDeletePartenaire")->name("deletePartenaire");
 
 
     Route::post("/ajax/deleteStructureAffiliee",
-    "RequeteAjaxAdminController@softDeleteStructureAffiliee")->name("softDeleteStructureAffiliee");
-    Route::post("/ajax/slugify","RequeteAjaxAdminController@slugify")->name("slugify");
+    "Admin\RequeteAjaxAdminController@softDeleteStructureAffiliee")->name("softDeleteStructureAffiliee");
+    Route::post("/ajax/slugify","Admin\RequeteAjaxAdminController@slugify")->name("slugify");
     Route::get("/ajax/list-etablissement-partenaire",
-    "RequeteAjaxAdminController@getListEtablissementByPartenaireId")->name("getListEtablissementByPartenaireId");
+    "Admin\RequeteAjaxAdminController@getListEtablissementByPartenaireId")->name("getListEtablissementByPartenaireId");
    
     Route::get("/ajax/list-etablissement-partenaire-index-accord",
-    "RequeteAjaxAdminController@getListEtablissementByPartenaireIdIndexAccord")->name("getListEtablissementByPartenaireIdIndexAccord");
+    "Admin\RequeteAjaxAdminController@getListEtablissementByPartenaireIdIndexAccord")->name("getListEtablissementByPartenaireIdIndexAccord");
    
    
-    // Route::get("/ajax/list-etablissement-partenaire","RequeteAjaxAdminController@getListEtablissementByPartenaireId")->name("getListEtablissementByPartenaireId");
+    // Route::get("/ajax/list-etablissement-partenaire","Admin\RequeteAjaxAdminController@getListEtablissementByPartenaireId")->name("getListEtablissementByPartenaireId");
    
     Route::get("/ajax/saveListePartenairesAccord",
-    "RequeteAjaxAdminController@saveListePartenairesAccord")->name("saveListePartenairesAccord");
+    "Admin\RequeteAjaxAdminController@saveListePartenairesAccord")->name("saveListePartenairesAccord");
     Route::post("/ajax/deletePartenaireAccord",
-    "RequeteAjaxAdminController@deletePartenaireAccord")->name("deletePartenaireAccord");
+    "Admin\RequeteAjaxAdminController@deletePartenaireAccord")->name("deletePartenaireAccord");
     Route::post("/ajax/saveListeEtablissementsCibleAccord",
-    "RequeteAjaxAdminController@saveListeEtablissementsCibleAccord")->name("saveListeEtablissementsCibleAccord");
+    "Admin\RequeteAjaxAdminController@saveListeEtablissementsCibleAccord")->name("saveListeEtablissementsCibleAccord");
     Route::post("/ajax/deleteEtablissementCibleAccord",
-    "RequeteAjaxAdminController@deleteEtablissementCibleAccord")->name("deleteEtablissementCibleAccord");
+    "Admin\RequeteAjaxAdminController@deleteEtablissementCibleAccord")->name("deleteEtablissementCibleAccord");
     Route::get("/ajax/getEtapeAccordById",
-    "RequeteAjaxAdminController@getEtapeAccordById")->name("getEtapeAccordById");
+    "Admin\RequeteAjaxAdminController@getEtapeAccordById")->name("getEtapeAccordById");
     Route::get("/ajax/getListPartenairesAccordsUL",
-    "RequeteAjaxAdminController@getListPartenairesAccordsUL")->name("getListPartenairesAccordsUL");
+    "Admin\RequeteAjaxAdminController@getListPartenairesAccordsUL")->name("getListPartenairesAccordsUL");
     Route::get("/ajax/getListEtablissementsCiblesAccordsUL",
-    "RequeteAjaxAdminController@getListEtablissementsCiblesAccordsUL")->name("getListEtablissementsCiblesAccordsUL");
+    "Admin\RequeteAjaxAdminController@getListEtablissementsCiblesAccordsUL")->name("getListEtablissementsCiblesAccordsUL");
 
     Route::get("/ajax/getListePartenairesAccordsOptionsPourEtablissementsCiblesModal",
-    "RequeteAjaxAdminController@getListePartenairesAccordsOptionsPourEtablissementsCiblesModal")
+    "Admin\RequeteAjaxAdminController@getListePartenairesAccordsOptionsPourEtablissementsCiblesModal")
     ->name("getListePartenairesAccordsOptionsPourEtablissementsCiblesModal");
     Route::get("/ajax/getListePartenairesAccordsOptionsPourEtablissementsCiblesModalAddBDD",
-    "RequeteAjaxAdmin3Controller@getListePartenairesAccordsOptionsPourEtablissementsCiblesModalAddBDD")
+    "Admin\RequeteAjaxAdmin3Controller@getListePartenairesAccordsOptionsPourEtablissementsCiblesModalAddBDD")
     ->name("getListePartenairesAccordsOptionsPourEtablissementsCiblesModalAddBDD");
 
-    Route::get("/ajax/getListEtablissementOptions","RequeteAjaxAdminController@getListEtablissementOptions")
+    Route::get("/ajax/getListEtablissementOptions","Admin\RequeteAjaxAdminController@getListEtablissementOptions")
     ->name("getListEtablissementOptions");
-    Route::get("/ajax/getListEtablissementOptionsBDD","RequeteAjaxAdmin3Controller@getListEtablissementOptionsBDD")
+    Route::get("/ajax/getListEtablissementOptionsBDD","Admin\RequeteAjaxAdmin3Controller@getListEtablissementOptionsBDD")
     ->name("getListEtablissementOptionsBDD");
 
     Route::post("/ajax/mettreEnSessionPartenaireBeninois",
-    "RequeteAjaxAdminController@mettreEnSessionPartenaireBeninois")
+    "Admin\RequeteAjaxAdminController@mettreEnSessionPartenaireBeninois")
     ->name("mettreEnSessionPartenaireBeninois");
 
 
     Route::post("/ajax/mettreEnSessionPartenaireBeneficiaire",
-    "RequeteAjaxAdminController@mettreEnSessionPartenaireBeneficiaire")
+    "Admin\RequeteAjaxAdminController@mettreEnSessionPartenaireBeneficiaire")
     ->name("mettreEnSessionPartenaireBeneficiaire");
 
 
     Route::get("/ajax/getListePartenairesAccordsOptionsPartenairesModal",
-    "RequeteAjaxAdminController@getListePartenairesAccordsOptionsPartenairesModal")
+    "Admin\RequeteAjaxAdminController@getListePartenairesAccordsOptionsPartenairesModal")
     ->name("getListePartenairesAccordsOptionsPartenairesModal");
-    Route::post("/ajax/supprimerAccordCooperation","RequeteAjaxAdminController@supprimerAccordCooperation")
+    Route::post("/ajax/supprimerAccordCooperation","Admin\RequeteAjaxAdminController@supprimerAccordCooperation")
     ->name("supprimerAccordCooperation");
 
     Route::get("/ajax/verifierPartenairesAccordsEnregistres",
-    "RequeteAjaxAdmin3Controller@verifierPartenairesAccordsEnregistres")
+    "Admin\RequeteAjaxAdmin3Controller@verifierPartenairesAccordsEnregistres")
     ->name("verifierPartenairesAccordsEnregistres");
-    Route::post("/ajax/effacerSessionPartenairesAccords","RequeteAjaxAdmin3Controller@effacerSessionPartenairesAccords")
+    Route::post("/ajax/effacerSessionPartenairesAccords","Admin\RequeteAjaxAdmin3Controller@effacerSessionPartenairesAccords")
     ->name("effacerSessionPartenairesAccords");
 
     Route::get("/ajax/verifierEtablissementsEnregistres",
-    "RequeteAjaxAdmin3Controller@verifierEtablissementsEnregistres")
+    "Admin\RequeteAjaxAdmin3Controller@verifierEtablissementsEnregistres")
     ->name("verifierEtablissementsEnregistres");
-    Route::post("/ajax/effacerSessionEtablissements","RequeteAjaxAdmin3Controller@effacerSessionEtablissements")
+    Route::post("/ajax/effacerSessionEtablissements","Admin\RequeteAjaxAdmin3Controller@effacerSessionEtablissements")
     ->name("effacerSessionEtablissements");
-    Route::post("/ajax/saveEtablissementsCiblesBDD","RequeteAjaxAdmin3Controller@saveEtablissementsCiblesBDD")
+    Route::post("/ajax/saveEtablissementsCiblesBDD","Admin\RequeteAjaxAdmin3Controller@saveEtablissementsCiblesBDD")
     ->name("saveEtablissementsCiblesBDD");
     Route::post("/ajax/deleteEtablissementCibleFromAccordCooperation",
-    "RequeteAjaxAdmin3Controller@deleteEtablissementCibleFromAccordCooperation")
+    "Admin\RequeteAjaxAdmin3Controller@deleteEtablissementCibleFromAccordCooperation")
     ->name("deletePartenaireFromAccordCooperation");
 
 
-    Route::post("/ajax/savePartenairesAccord","RequeteAjaxAdmin3Controller@savePartenairesAccord")
+    Route::post("/ajax/savePartenairesAccord","Admin\RequeteAjaxAdmin3Controller@savePartenairesAccord")
     ->name("savePartenairesAccord");
     Route::post("/ajax/deletePartenaireFromAccordCooperation",
-    "RequeteAjaxAdmin3Controller@deletePartenaireFromAccordCooperation")->name("deletePartenaireFromAccordCooperation");
+    "Admin\RequeteAjaxAdmin3Controller@deletePartenaireFromAccordCooperation")->name("deletePartenaireFromAccordCooperation");
 
 
     Route::post("/ajax/mettreEnSessionObjectifSpecifique",
-    "RequeteAjaxAdminController@mettreEnSessionObjectifSpecifique")
+    "Admin\RequeteAjaxAdminController@mettreEnSessionObjectifSpecifique")
     ->name("mettreEnSessionObjectifSpecifique");
     Route::get("/ajax/getListObjectifsSpecifiquesUL",
-    "RequeteAjaxAdminController@getListObjectifsSpecifiquesUL")
+    "Admin\RequeteAjaxAdminController@getListObjectifsSpecifiquesUL")
     ->name("getListObjectifsSpecifiquesUL");
     Route::post("/ajax/deleteObjectifSpecifique",
-    "RequeteAjaxAdminController@deleteObjectifSpecifique")
+    "Admin\RequeteAjaxAdminController@deleteObjectifSpecifique")
     ->name("deleteObjectifSpecifique");
-    Route::post("/ajax/supprimerProjet","RequeteAjaxAdminController@supprimerProjet")
+    Route::post("/ajax/supprimerProjet","Admin\RequeteAjaxAdminController@supprimerProjet")
     ->name("supprimerProjet");
 
     
-    Route::get("/ajax/getListePartenairesAccord","RequeteAjaxAdminController@getListPartenairesAccord")
+    Route::get("/ajax/getListePartenairesAccord","Admin\RequeteAjaxAdminController@getListPartenairesAccord")
     ->name("getListPartenairesAccord");
 
-    Route::post("/ajax/mettreEnSessionResultatAttendu","RequeteAjaxAdminController@mettreEnSessionResultatAttendu")
+    Route::post("/ajax/mettreEnSessionResultatAttendu","Admin\RequeteAjaxAdminController@mettreEnSessionResultatAttendu")
     ->name("mettreEnSessionResultatAttendu");
-    Route::get("/ajax/getListResultatsAttendusUL","RequeteAjaxAdminController@getListResultatsAttendusUL")
+    Route::get("/ajax/getListResultatsAttendusUL","Admin\RequeteAjaxAdminController@getListResultatsAttendusUL")
     ->name("getListResultatsAttendusUL");
-    Route::post("/ajax/deleteResultatAttendu","RequeteAjaxAdminController@deleteResultatAttendu")
+    Route::post("/ajax/deleteResultatAttendu","Admin\RequeteAjaxAdminController@deleteResultatAttendu")
     ->name("deleteResultatAttendu");
 
 
     //ajax pour actions de projet
     Route::get("/ajax/getListObjectifsSpecifiquesProjet",
-    "RequeteAjaxAdminController@getListObjectifsSpecifiquesProjet")
+    "Admin\RequeteAjaxAdminController@getListObjectifsSpecifiquesProjet")
     ->name("getListObjectifsSpecifiquesProjet");
 
 
-    Route::post("/ajax/mettreEnSessionAction","RequeteAjaxAdminController@mettreEnSessionAction")
+    Route::post("/ajax/mettreEnSessionAction","Admin\RequeteAjaxAdminController@mettreEnSessionAction")
     ->name("mettreEnSessionAction");
-    Route::get("/ajax/getListActionsUL","RequeteAjaxAdminController@getListActionsUL")
+    Route::get("/ajax/getListActionsUL","Admin\RequeteAjaxAdminController@getListActionsUL")
     ->name("getListActionsUL");
-    Route::post("/ajax/deleteAction","RequeteAjaxAdminController@deleteAction")
+    Route::post("/ajax/deleteAction","Admin\RequeteAjaxAdminController@deleteAction")
     ->name("deleteAction");
     Route::get("/ajax/verifierSiActionsEnregistrees",
-    "RequeteAjaxAdminController@verifierSiActionsEnregistrees")
+    "Admin\RequeteAjaxAdminController@verifierSiActionsEnregistrees")
     ->name("verifierSiActionsEnregistrees");
 
     Route::post("/ajax/enregistrerActionsObjectifSpecifique",
-    "RequeteAjaxAdminController@enregistrerActionsObjectifSpecifique")
+    "Admin\RequeteAjaxAdminController@enregistrerActionsObjectifSpecifique")
     ->name("enregistrerActionsObjectifSpecifique");
-    Route::post("/ajax/effacerSessionActions","RequeteAjaxAdminController@effacerSessionActions")
+    Route::post("/ajax/effacerSessionActions","Admin\RequeteAjaxAdminController@effacerSessionActions")
     ->name("effacerSessionActions");
-    Route::post("/ajax/supprimerActionFromBaseDeDonnees","RequeteAjaxAdminController@supprimerActionFromBaseDeDonnees")
+    Route::post("/ajax/supprimerActionFromBaseDeDonnees","Admin\RequeteAjaxAdminController@supprimerActionFromBaseDeDonnees")
     ->name("supprimerActionFromBaseDeDonnees");
     Route::post("/ajax/supprimerObjectifSpecifiqueFromBaseDeDonnees",
-    "RequeteAjaxAdminController@supprimerObjectifSpecifiqueFromBaseDeDonnees")
+    "Admin\RequeteAjaxAdminController@supprimerObjectifSpecifiqueFromBaseDeDonnees")
     ->name("supprimerObjectifSpecifiqueFromBaseDeDonnees");
 
 
     //ajout objectif spécifique et resultat attendu directement dans la base de données
     Route::post("/ajax/mettreEnSessionObjectifsSpecifiquesBDD",
-    "RequeteAjaxAdminController@mettreEnSessionObjectifsSpecifiquesBDD")
+    "Admin\RequeteAjaxAdminController@mettreEnSessionObjectifsSpecifiquesBDD")
     ->name("mettreEnSessionObjectifsSpecifiquesBDD");
     Route::post("/ajax/mettreEnSessionResultatsAttendusBDD",
-    "RequeteAjaxAdminController@mettreEnSessionResultatsAttendusBDD")->name("mettreEnSessionResultatsAttendusBDD");
+    "Admin\RequeteAjaxAdminController@mettreEnSessionResultatsAttendusBDD")->name("mettreEnSessionResultatsAttendusBDD");
     Route::post("/ajax/effacerSessionObjectifsSpecifiques",
-    "RequeteAjaxAdminController@effacerSessionObjectifsSpecifiques")->name("effacerSessionObjectifsSpecifiques");
+    "Admin\RequeteAjaxAdminController@effacerSessionObjectifsSpecifiques")->name("effacerSessionObjectifsSpecifiques");
     Route::post("/ajax/effacerSessionResultatsAttendus",
-    "RequeteAjaxAdminController@effacerSessionResultatsAttendus")->name("effacerSessionResultatsAttendus");
+    "Admin\RequeteAjaxAdminController@effacerSessionResultatsAttendus")->name("effacerSessionResultatsAttendus");
 
     Route::get("/ajax/verifierSiObjectifsSpecifiquesEnregistres",
-    "RequeteAjaxAdminController@verifierSiObjectifsSpecifiquesEnregistres")
+    "Admin\RequeteAjaxAdminController@verifierSiObjectifsSpecifiquesEnregistres")
     ->name("verifierSiObjectifsSpecifiquesEnregistres");
     Route::get("/ajax/verifierSiResultatsAttendusEnregistres",
-    "RequeteAjaxAdminController@verifierSiResultatsAttendusEnregistres")
+    "Admin\RequeteAjaxAdminController@verifierSiResultatsAttendusEnregistres")
     ->name("verifierSiResultatsAttendusEnregistres");
 
     Route::post("/ajax/deleteObjectifSpecifiqueDialog",
-    "RequeteAjaxAdminController@deleteObjectifSpecifiqueDialog")
+    "Admin\RequeteAjaxAdminController@deleteObjectifSpecifiqueDialog")
     ->name("deleteObjectifSpecifiqueDialog");
     Route::post("/ajax/deleteResultatAttenduDialog",
-    "RequeteAjaxAdminController@deleteResultatAttenduDialog")
+    "Admin\RequeteAjaxAdminController@deleteResultatAttenduDialog")
     ->name("deleteResultatAttenduDialog");
 
     Route::post("/ajax/enregistrerObjectifsSpecifiquesProjet",
-    "RequeteAjaxAdminController@enregistrerObjectifsSpecifiquesProjet")->name("enregistrerObjectifsSpecifiquesProjet");
+    "Admin\RequeteAjaxAdminController@enregistrerObjectifsSpecifiquesProjet")->name("enregistrerObjectifsSpecifiquesProjet");
     Route::post("/ajax/enregistrerResultatsAttendusProjet",
-    "RequeteAjaxAdminController@enregistrerResultatsAttendusProjet")->name("enregistrerResultatsAttendusProjet");
+    "Admin\RequeteAjaxAdminController@enregistrerResultatsAttendusProjet")->name("enregistrerResultatsAttendusProjet");
 
     Route::post("/ajax/editerIntituleObjectif",
-    "RequeteAjaxAdminController@editerIntituleObjectif")->name("editerIntituleObjectif");
+    "Admin\RequeteAjaxAdminController@editerIntituleObjectif")->name("editerIntituleObjectif");
     Route::post("/ajax/editerIntituleAction",
-    "RequeteAjaxAdminController@editerIntituleAction")->name("editerIntituleAction");
+    "Admin\RequeteAjaxAdminController@editerIntituleAction")->name("editerIntituleAction");
 
 
 
@@ -269,30 +269,30 @@ Route::group(['prefix' => 'admin'], function () {
      * ####################################################################################*/
 
     Route::get("/ajax/getListObjectifSpecifiquesProjet",
-    "RequeteAjaxAdmin2Controller@getListObjectifSpecifiquesProjet")
+    "Admin\RequeteAjaxAdmin2Controller@getListObjectifSpecifiquesProjet")
     ->name("getListObjectifSpecifiquesProjet");
     Route::get("/ajax/getListActionsObjectifSpecifique",
-    "RequeteAjaxAdmin2Controller@getListActionsObjectifSpecifique")
+    "Admin\RequeteAjaxAdmin2Controller@getListActionsObjectifSpecifique")
     ->name("getListActionsObjectifSpecifique");
     Route::get("/ajax/verifierSiActivitesEnregistrees",
-    "RequeteAjaxAdmin2Controller@verifierSiActivitesEnregistrees")
+    "Admin\RequeteAjaxAdmin2Controller@verifierSiActivitesEnregistrees")
     ->name("verifierSiActivitesEnregistrees");
     Route::post("/ajax/effacerSessionActivites",
-    "RequeteAjaxAdmin2Controller@effacerSessionActivites")
+    "Admin\RequeteAjaxAdmin2Controller@effacerSessionActivites")
     ->name("effacerSessionActivites");
     Route::post("/ajax/mettreEnSessionActivite",
-    "RequeteAjaxAdmin2Controller@mettreEnSessionActivite")
+    "Admin\RequeteAjaxAdmin2Controller@mettreEnSessionActivite")
     ->name("mettreEnSessionActivite");
     Route::post("/ajax/deleteActiviteDialog",
-    "RequeteAjaxAdmin2Controller@deleteActiviteDialog")
+    "Admin\RequeteAjaxAdmin2Controller@deleteActiviteDialog")
     ->name("deleteActiviteDialog");
     Route::post("/ajax/enregistrerActivitesAction",
-    "RequeteAjaxAdmin2Controller@enregistrerActivitesAction")
+    "Admin\RequeteAjaxAdmin2Controller@enregistrerActivitesAction")
     ->name("enregistrerActivitesAction");
     Route::post("/ajax/supprimerActiviteFromBaseDeDonnees",
-    "RequeteAjaxAdmin2Controller@supprimerActiviteFromBaseDeDonnees")
+    "Admin\RequeteAjaxAdmin2Controller@supprimerActiviteFromBaseDeDonnees")
     ->name("supprimerActiviteFromBaseDeDonnees");
-    Route::post("/ajax/editerIntituleActivite","RequeteAjaxAdmin2Controller@editerIntituleActivite")
+    Route::post("/ajax/editerIntituleActivite","Admin\RequeteAjaxAdmin2Controller@editerIntituleActivite")
     ->name("editerIntituleActivite");
 
 
@@ -303,25 +303,25 @@ Route::group(['prefix' => 'admin'], function () {
      *
      * ###############################################################################################*/
 
-    Route::get("/ajax/getProjetListParAccordId","RequeteAjaxAdminTacheController@getProjetListParAccordId")
+    Route::get("/ajax/getProjetListParAccordId","Admin\RequeteAjaxAdminTacheController@getProjetListParAccordId")
     ->name("getProjetListParAccordId");
     Route::get("/ajax/getListActionsObjectifSpecifiqueTache",
-    "RequeteAjaxAdminTacheController@getListActionsObjectifSpecifiqueTache")
+    "Admin\RequeteAjaxAdminTacheController@getListActionsObjectifSpecifiqueTache")
     ->name("getListActionsObjectifSpecifiqueTache");
-    Route::get("/ajax/getListActivitesAction","RequeteAjaxAdminTacheController@getListActivitesAction")
+    Route::get("/ajax/getListActivitesAction","Admin\RequeteAjaxAdminTacheController@getListActivitesAction")
     ->name("getListActivitesAction");
     Route::get("/ajax/getListTachesActivite",
-    "RequeteAjaxAdminTacheController@getListTachesActivite")
+    "Admin\RequeteAjaxAdminTacheController@getListTachesActivite")
     ->name("getListTachesActivite");
     Route::post("/ajax/mettreEnSessionActiviteSelectionnee",
-    "RequeteAjaxAdminTacheController@mettreEnSessionActiviteSelectionnee")
+    "Admin\RequeteAjaxAdminTacheController@mettreEnSessionActiviteSelectionnee")
     ->name("mettreEnSessionActiviteSelectionnee");
-    Route::post("/ajax/supprimerTacheBaseDeDonnees","RequeteAjaxAdminTacheController@supprimerTacheBaseDeDonnees")
+    Route::post("/ajax/supprimerTacheBaseDeDonnees","Admin\RequeteAjaxAdminTacheController@supprimerTacheBaseDeDonnees")
     ->name("supprimerTacheBaseDeDonnees");
-    Route::post("/ajax/editerIntituleATache","RequeteAjaxAdminTacheController@editerIntituleATache")
+    Route::post("/ajax/editerIntituleATache","Admin\RequeteAjaxAdminTacheController@editerIntituleATache")
     ->name("editerIntituleATache");
     Route::post("/ajax/modifierPourcentageExecutionTache",
-    "RequeteAjaxAdminTacheController@modifierPourcentageExecutionTache")
+    "Admin\RequeteAjaxAdminTacheController@modifierPourcentageExecutionTache")
     ->name("modifierPourcentageExecutionTache");
 
 
@@ -330,23 +330,23 @@ Route::group(['prefix' => 'admin'], function () {
      *
      * AUTRES REQUETES SUR REQUETEAJAXADMIN3CONTROLLER
      *########################################################################## */
-    Route::get("/ajax/getListPartenairesAccord","RequeteAjaxAdmin3Controller@getListPartenairesAccord")
+    Route::get("/ajax/getListPartenairesAccord","Admin\RequeteAjaxAdmin3Controller@getListPartenairesAccord")
     ->name("getListPartenairesAccord");
 
 
 
     // route plus
-    Route::post("/ajax/deleteActivite","RequeteAjaxPlusController@softDeleteAciviteHP")->name("deleteActivite");
-    Route::post("/ajax/deleteEtudiant","RequeteAjaxPlusController@softDeleteEtudiant")->name("deleteEtudiant");
-    Route::post("/ajax/softDeleteEnseignant","RequeteAjaxPlusController@softDeleteEnseignant")
+    Route::post("/ajax/deleteActivite","Admin\RequeteAjaxPlusController@softDeleteAciviteHP")->name("deleteActivite");
+    Route::post("/ajax/deleteEtudiant","Admin\RequeteAjaxPlusController@softDeleteEtudiant")->name("deleteEtudiant");
+    Route::post("/ajax/softDeleteEnseignant","Admin\RequeteAjaxPlusController@softDeleteEnseignant")
     ->name("softDeleteEnseignant");
-    Route::post("/ajax/deleteParticipant","RequeteAjaxPlusController@softDeleteParticipant")->name("deleteParticipant");
-    Route::post("/ajax/deleteNews","RequeteAjaxAdmin3Controller@deleteNews")->name("deleteNews");
-    Route::post("/ajax/deleteBourse","RequeteAjaxAdmin3Controller@deleteBourse")->name("deleteBourse");
+    Route::post("/ajax/deleteParticipant","Admin\RequeteAjaxPlusController@softDeleteParticipant")->name("deleteParticipant");
+    Route::post("/ajax/deleteNews","Admin\RequeteAjaxAdmin3Controller@deleteNews")->name("deleteNews");
+    Route::post("/ajax/deleteBourse","Admin\RequeteAjaxAdmin3Controller@deleteBourse")->name("deleteBourse");
 
 
     Route::get("/ajax/getInfosTotalAccordsLineChartAccueil",
-    "RequeteAjaxAdminController@getInfosTotalAccordsLineChartAccueil")
+    "Admin\RequeteAjaxAdminController@getInfosTotalAccordsLineChartAccueil")
     ->name("getInfosTotalAccordsLineChartAccueil");
 
 
@@ -355,7 +355,7 @@ Route::group(['prefix' => 'admin'], function () {
      * #################################################################################################*/
 
     Route::get("/ajax/getStructuresAffilieesDemandeurBesoin",
-    "RequeteAjaxBesoinUniversiteController@getStructuresAffilieesDemandeurBesoin")
+    "Admin\RequeteAjaxBesoinUniversiteController@getStructuresAffilieesDemandeurBesoin")
     ->name("getStructuresAffilieesDemandeurBesoin");
 
 
@@ -366,83 +366,83 @@ Route::group(['prefix' => 'admin'], function () {
      *############################################################################################ */
 
     Route::match(["post","get"], "/ajax/create-or-update-etape-accord",
-    "ParametrageStoreController@createOrUpdateEtapeAccord")
+    "Admin\ParametrageStoreController@createOrUpdateEtapeAccord")
     ->name("createOrUpdateEtapeAccord");
     Route::match(["post","get"], "/ajax/activer-or-desactiver-etape-accord",
-    "ParametrageStoreController@activerDesactiverEtapeAccord")
+    "Admin\ParametrageStoreController@activerDesactiverEtapeAccord")
     ->name("activerDesactiverEtapeAccord");
-    Route::match(["post","get"], "/ajax/supprimer-etape-accord","ParametrageStoreController@supprimerEtapeAccord")
+    Route::match(["post","get"], "/ajax/supprimer-etape-accord","Admin\ParametrageStoreController@supprimerEtapeAccord")
     ->name("supprimerEtapeAccord");
 
     Route::match(["post","get"], "/ajax/create-or-update-nature-accord",
-    "NatureAccordController@createOrUpdateNatureAccord")
+    "Admin\NatureAccordController@createOrUpdateNatureAccord")
     ->name("createOrUpdateNatureAccord");
     Route::match(["post","get"], "/ajax/activer-or-desactiver-nature-accord",
-    "NatureAccordController@activerDesactiverNatureAccord")
+    "Admin\NatureAccordController@activerDesactiverNatureAccord")
     ->name("activerDesactiverNatureAccord");
-    Route::match(["post","get"], "/ajax/supprimer-nature-accord","NatureAccordController@supprimerNatureAccord")
+    Route::match(["post","get"], "/ajax/supprimer-nature-accord","Admin\NatureAccordController@supprimerNatureAccord")
     ->name("supprimerNatureAccord");
 
     Route::match(["post","get"], "/ajax/create-or-update-obj-plan",
-    "ObjectifPlanStrategiqueController@createOrUpdateObjectifPlanStrategique")
+    "Admin\ObjectifPlanStrategiqueController@createOrUpdateObjectifPlanStrategique")
     ->name("createOrUpdateObjectifPlanStrategique");
     Route::match(["post","get"], "/ajax/activer-or-desactiver-obj-plan",
-    "ObjectifPlanStrategiqueController@activerDesactiverObjectifPlanStrategique")
+    "Admin\ObjectifPlanStrategiqueController@activerDesactiverObjectifPlanStrategique")
     ->name("activerDesactiverObjectifPlanStrategique");
     Route::match(["post","get"], "/ajax/supprimer-obj-plan",
-    "ObjectifPlanStrategiqueController@supprimerObjectifPlanStrategique")
+    "Admin\ObjectifPlanStrategiqueController@supprimerObjectifPlanStrategique")
     ->name("supprimerObjectifPlanStrategique");
 
     Route::match(["post","get"], "/ajax/create-or-update-organe-tutelle",
-    "OrganeTutelleController@createOrUpdateOrganeTutelle")
+    "Admin\OrganeTutelleController@createOrUpdateOrganeTutelle")
     ->name("createOrUpdateOrganeTutelle");
     Route::match(["post","get"], "/ajax/activer-or-desactiver-organe-tutelle",
-    "OrganeTutelleController@activerDesactiverOrganeTutelle")
+    "Admin\OrganeTutelleController@activerDesactiverOrganeTutelle")
     ->name("activerDesactiverOrganeTutelle");
-    Route::match(["post","get"], "/ajax/supprimer-organe-tutelle","OrganeTutelleController@supprimerOrganeTutelle")
+    Route::match(["post","get"], "/ajax/supprimer-organe-tutelle","Admin\OrganeTutelleController@supprimerOrganeTutelle")
     ->name("supprimerOrganeTutelle");
 
-    Route::match(["post","get"], "/ajax/create-or-update-pilier","PilierController@createOrUpdatePilier")
+    Route::match(["post","get"], "/ajax/create-or-update-pilier","Admin\PilierController@createOrUpdatePilier")
     ->name("createOrUpdatePilier");
-    Route::match(["post","get"], "/ajax/activer-or-desactiver-pilier","PilierController@activerDesactiverPilier")
+    Route::match(["post","get"], "/ajax/activer-or-desactiver-pilier","Admin\PilierController@activerDesactiverPilier")
     ->name("activerDesactiverPilier");
-    Route::match(["post","get"], "/ajax/supprimer-pilier","PilierController@supprimerPilier")->name("supprimerPilier");
+    Route::match(["post","get"], "/ajax/supprimer-pilier","Admin\PilierController@supprimerPilier")->name("supprimerPilier");
 
-    Route::match(["post","get"], "/ajax/create-or-update-axe","AxeController@createOrUpdateAxe")
+    Route::match(["post","get"], "/ajax/create-or-update-axe","Admin\AxeController@createOrUpdateAxe")
     ->name("createOrUpdateAxe");
-    Route::match(["post","get"], "/ajax/activer-or-desactiver-axe","AxeController@activerDesactiverAxe")
+    Route::match(["post","get"], "/ajax/activer-or-desactiver-axe","Admin\AxeController@activerDesactiverAxe")
     ->name("activerDesactiverAxe");
-    Route::match(["post","get"], "/ajax/supprimer-axe","AxeController@supprimerAxe")
+    Route::match(["post","get"], "/ajax/supprimer-axe","Admin\AxeController@supprimerAxe")
     ->name("supprimerAxe");
 
-    Route::match(["post","get"], "/ajax/create-or-update-odd","ODDController@createOrUpdateOdd")
+    Route::match(["post","get"], "/ajax/create-or-update-odd","Admin\ODDController@createOrUpdateOdd")
     ->name("createOrUpdateOdd");
-    Route::match(["post","get"], "/ajax/activer-or-desactiver-odd","ODDController@activerDesactiverOdd")
+    Route::match(["post","get"], "/ajax/activer-or-desactiver-odd","Admin\ODDController@activerDesactiverOdd")
     ->name("activerDesactiverOdd");
-    Route::match(["post","get"], "/ajax/supprimer-odd","ODDController@supprimerOdd")
+    Route::match(["post","get"], "/ajax/supprimer-odd","Admin\ODDController@supprimerOdd")
     ->name("supprimerOdd");
 
-    Route::match(["post","get"], "/ajax/create-or-update-pnd","PNDController@createOrUpdatePnd")
+    Route::match(["post","get"], "/ajax/create-or-update-pnd","Admin\PNDController@createOrUpdatePnd")
     ->name("createOrUpdatePnd");
-    Route::match(["post","get"], "/ajax/activer-or-desactiver-pnd","PNDController@activerDesactiverPnd")
+    Route::match(["post","get"], "/ajax/activer-or-desactiver-pnd","Admin\PNDController@activerDesactiverPnd")
     ->name("activerDesactiverPnd");
-    Route::match(["post","get"], "/ajax/supprimer-pnd","PNDController@supprimerPnd")
+    Route::match(["post","get"], "/ajax/supprimer-pnd","Admin\PNDController@supprimerPnd")
     ->name("supprimerPnd");
 
-    Route::match(["post","get"], "/ajax/create-or-update-secteur","SecteurActiviteController@createOrUpdateSecteur")
+    Route::match(["post","get"], "/ajax/create-or-update-secteur","Admin\SecteurActiviteController@createOrUpdateSecteur")
     ->name("createOrUpdateSecteur");
     Route::match(["post","get"], "/ajax/activer-or-desactiver-secteur",
-    "SecteurActiviteController@activerDesactiverSecteur")
+    "Admin\SecteurActiviteController@activerDesactiverSecteur")
     ->name("activerDesactiverSecteur");
-    Route::match(["post","get"], "/ajax/supprimer-secteur","SecteurActiviteController@supprimerSecteur")
+    Route::match(["post","get"], "/ajax/supprimer-secteur","Admin\SecteurActiviteController@supprimerSecteur")
     ->name("supprimerSecteur");
 
-    Route::match(["post","get"], "/ajax/create-or-update-type-besoin","TypeBesoinController@createOrUpdateTypeBesoin")
+    Route::match(["post","get"], "/ajax/create-or-update-type-besoin","Admin\TypeBesoinController@createOrUpdateTypeBesoin")
     ->name("createOrUpdateTypeBesoin");
     Route::match(["post","get"], "/ajax/activer-or-desactiver-type-besoin",
-    "TypeBesoinController@activerDesactiverTypeBesoin")
+    "Admin\TypeBesoinController@activerDesactiverTypeBesoin")
     ->name("activerDesactiverTypeBesoin");
-    Route::match(["post","get"], "/ajax/supprimer-type-besoin","TypeBesoinController@supprimerTypeBesoin")
+    Route::match(["post","get"], "/ajax/supprimer-type-besoin","Admin\TypeBesoinController@supprimerTypeBesoin")
     ->name("supprimerTypeBesoin");
 
     /**##############################################################################################
@@ -451,21 +451,21 @@ Route::group(['prefix' => 'admin'], function () {
      *
      * ###############################################################################################*/
     Route::post("/ajax/Partenaireparregion",
-    "RequeteAjaxAdminBesoinsUnivController@getlistpartenairepotregion")
+    "Admin\RequeteAjaxAdminBesoinsUnivController@getlistpartenairepotregion")
     ->name("getlistpartenairepotregion");
     Route::post("/ajax/mettreSessionPartenairePotentiel",
-    "RequeteAjaxAdminBesoinsUnivController@mettreSessionPartenairePotentiel")
+    "Admin\RequeteAjaxAdminBesoinsUnivController@mettreSessionPartenairePotentiel")
     ->name("mettreSessionPartenairePotentiel");
     Route::post("/ajax/mettreSessionListBesoin",
-    "RequeteAjaxAdminBesoinsUnivController@mettreSessionListBesoin")
+    "Admin\RequeteAjaxAdminBesoinsUnivController@mettreSessionListBesoin")
     ->name("mettreSessionListBesoin");
     Route::post("/ajax/supprimerPartenairePotentiel",
-    "RequeteAjaxAdminBesoinsUnivController@supprimerPartenairePotentiel")
+    "Admin\RequeteAjaxAdminBesoinsUnivController@supprimerPartenairePotentiel")
     ->name("supprimerPartenairePotentiel");
     Route::get("/ajax/getListPartenairesPotentielsOL",
-    "RequeteAjaxAdminBesoinsUnivController@getListPartenairesPotentielsOL")
+    "Admin\RequeteAjaxAdminBesoinsUnivController@getListPartenairesPotentielsOL")
     ->name("getListPartenairesPotentielsOL");
-    Route::get("/ajax/getListBesoinOL","RequeteAjaxAdminBesoinsUnivController@getListBesoinOL")
+    Route::get("/ajax/getListBesoinOL","Admin\RequeteAjaxAdminBesoinsUnivController@getListBesoinOL")
     ->name("getListBesoinOL");
 
 
@@ -473,25 +473,25 @@ Route::group(['prefix' => 'admin'], function () {
     Route::resources(
 
         [
-            "partenaire"=>"PartenaireController",
-            "structure-partenaire"=>"StructureAffilieePartenaireController",
-            "activitehorsprojet"=>"ActiviteHorsProjetController",
-            "accord-cooperation"=>"AccordCooperationController",
-            "accord-cadre"=>"AccordCadreController",
-            "projet"=>"ProjetController",
-            "news"=>"ActualiteController",
-            "bourse"=>"BourseController",
-            "objectif-specifique"=>"ObjectifSepcifiqueController",
-            "actions"=>"ActionProjetController",
-            "activites"=>"ActiviteActionProjetController",
-            "taches-activites"=>"TacheActiviteController",
+            "partenaire"=>"Admin\PartenaireController",
+            "structure-partenaire"=>"Admin\StructureAffilieePartenaireController",
+            "activitehorsprojet"=>"Admin\ActiviteHorsProjetController",
+            "accord-cooperation"=>"Admin\AccordCooperationController",
+            "accord-cadre"=>"Admin\AccordCadreController",
+            "projet"=>"Admin\ProjetController",
+            "news"=>"Admin\ActualiteController",
+            "bourse"=>"Admin\BourseController",
+            "objectif-specifique"=>"Admin\ObjectifSepcifiqueController",
+            "actions"=>"Admin\ActionProjetController",
+            "activites"=>"Admin\ActiviteActionProjetController",
+            "taches-activites"=>"Admin\TacheActiviteController",
 
 
-            "participant"=>"ParticipantsController",
-            "etudiant"=>"EtudiantsInternationauxController",
-            "enseignant"=>"EnseignantsInternationauxController",
-            "besoinUniv"=>"BesoinUniversiteController",
-            "besoin"=>"BesoinController"
+            "participant"=>"Admin\ParticipantsController",
+            "etudiant"=>"Admin\EtudiantsInternationauxController",
+            "enseignant"=>"Admin\EnseignantsInternationauxController",
+            "besoinUniv"=>"Admin\BesoinUniversiteController",
+            "besoin"=>"Admin\BesoinController"
             ]
     );
 
@@ -500,29 +500,29 @@ Route::group(['prefix' => 'admin'], function () {
      * GESTION DES UTILISATEURS AVEC LES DROITS
      *##################################################### */
     Route::get("/parametrages/gerer-droits-utilisateur",
-    "GererUtilisateurController@index")->name("index_gerer_utilisateur");
+    "Admin\GererUtilisateurController@index")->name("index_gerer_utilisateur");
     Route::match(["get","post"],"/parametrages/gerer-utilisateur/create-user-role",
-    "GererUtilisateurController@createUserRightsForm")->name("createUserRightsForm");
+    "Admin\GererUtilisateurController@createUserRightsForm")->name("createUserRightsForm");
     Route::match(["get","post"],"/parametrages/gerer-utilisateur/save-rights",
-    "GererUtilisateurController@sauvegarderDroitsUtilisateur")->name("sauvegarderDroitsUtilisateur");
+    "Admin\GererUtilisateurController@sauvegarderDroitsUtilisateur")->name("sauvegarderDroitsUtilisateur");
     Route::match(["get","post"],"/parametrages/gerer-utilisateur/mettre-en-session-droit-clique",
-    "GererUtilisateurController@mettreEnSessionDroitClique")->name("mettreEnSessionDroitClique");
+    "Admin\GererUtilisateurController@mettreEnSessionDroitClique")->name("mettreEnSessionDroitClique");
     Route::match(["get","post"],"/parametrages/gerer-utilisateur/detruire-session-droits",
-    "GererUtilisateurController@reinitialiserDroits")->name("reinitialiserDroits");
-    Route::get("/parametrages/gerer-utilisateur","GererUtilisateurController@listUtilisateur")->name("listUtilisateur");
-    Route::post("/ajax/parametrages/attribuer-droit","GererUtilisateurController@attribuerDroitUtilisateur")
+    "Admin\GererUtilisateurController@reinitialiserDroits")->name("reinitialiserDroits");
+    Route::get("/parametrages/gerer-utilisateur","Admin\GererUtilisateurController@listUtilisateur")->name("listUtilisateur");
+    Route::post("/ajax/parametrages/attribuer-droit","Admin\GererUtilisateurController@attribuerDroitUtilisateur")
     ->name("attribuerDroitUtilisateur");
-    Route::post("/ajax/parametrages/retirer-role","GererUtilisateurController@retirerRoleUtilisateur")
+    Route::post("/ajax/parametrages/retirer-role","Admin\GererUtilisateurController@retirerRoleUtilisateur")
     ->name("retirerRoleUtilisateur");
-    Route::post("/ajax/parametrages/modifier-nom","GererUtilisateurController@modifierNomUtilisateur")
+    Route::post("/ajax/parametrages/modifier-nom","Admin\GererUtilisateurController@modifierNomUtilisateur")
     ->name("modifierNomUtilisateur");
     Route::post("/ajax/parametrages/activer-desactiver-compte",
-    "GererUtilisateurController@desactiverOuActiverCompteUtilisateur")
+    "Admin\GererUtilisateurController@desactiverOuActiverCompteUtilisateur")
     ->name("desactiverOuActiverCompteUtilisateur");
-    Route::post("/ajax/parametrages/supprimer-compte","GererUtilisateurController@supprimerCompteUtilisateur")
+    Route::post("/ajax/parametrages/supprimer-compte","Admin\GererUtilisateurController@supprimerCompteUtilisateur")
     ->name("supprimerCompteUtilisateur");
 
-    Route::post("/ajax/type-besoin/create","TypeBesoinController@sauvegarderTypeBesoinsParDefaut")
+    Route::post("/ajax/type-besoin/create","Admin\TypeBesoinController@sauvegarderTypeBesoinsParDefaut")
     ->name("sauvegarderTypeBesoinsParDefaut");
 
 
@@ -530,79 +530,79 @@ Route::group(['prefix' => 'admin'], function () {
     /**
      * Paramétrage : Niveau Général
      */
-    Route::get("/parametrages/list-pays","ParametrageController@getListPays")->name("getListPays");
-    Route::get("/parametrages/list-departements","ParametrageController@getListDepartement")
+    Route::get("/parametrages/list-pays","Admin\ParametrageController@getListPays")->name("getListPays");
+    Route::get("/parametrages/list-departements","Admin\ParametrageController@getListDepartement")
     ->name("getListDepartement");
-    Route::get("/parametrages/list-communes","ParametrageController@getListCommunes")
+    Route::get("/parametrages/list-communes","Admin\ParametrageController@getListCommunes")
     ->name("getListCommunes");
-    Route::get("/parametrages/list-arrondissements","ParametrageController@getListArrondissemnts")
+    Route::get("/parametrages/list-arrondissements","Admin\ParametrageController@getListArrondissemnts")
     ->name("getListArrondissemnts");
-    Route::get("/parametrages/list-villages","ParametrageController@getListVillages")->name("getListVillages");
-    Route::get("/parametrages/list-etapes-accords","ParametrageController@getListEtapeAccord")
+    Route::get("/parametrages/list-villages","Admin\ParametrageController@getListVillages")->name("getListVillages");
+    Route::get("/parametrages/list-etapes-accords","Admin\ParametrageController@getListEtapeAccord")
     ->name("getListEtapeAccord");
-    Route::get("/parametrages/list-nature-accords","ParametrageController@getListNatureAccord")
+    Route::get("/parametrages/list-nature-accords","Admin\ParametrageController@getListNatureAccord")
     ->name("getListNatureAccord");
-    Route::get("/parametrages/list-objectif-plan-strategique","ParametrageController@getListObjectifPlanStrategique")
+    Route::get("/parametrages/list-objectif-plan-strategique","Admin\ParametrageController@getListObjectifPlanStrategique")
     ->name("getListObjectifPlanStrategique");
-    Route::get("/parametrages/list-organes-tutelle","ParametrageController@getListOrganesTutelle")
+    Route::get("/parametrages/list-organes-tutelle","Admin\ParametrageController@getListOrganesTutelle")
     ->name("getListOrganesTutelle");
-    Route::get("/parametrages/list-piliers","ParametrageController@getListPiliers")->name("getListPiliers");
-    Route::get("/parametrages/list-axes","ParametrageController@getListAxes")->name("getListAxes");
-    Route::get("/parametrages/list-odd","ParametrageController@getListODD")->name("getListODD");
-    Route::get("/parametrages/list-pnd","ParametrageController@getListPND")->name("getListPND");
-    Route::get("/parametrages/list-secteur-activite","ParametrageController@getListSecteurActivite")
+    Route::get("/parametrages/list-piliers","Admin\ParametrageController@getListPiliers")->name("getListPiliers");
+    Route::get("/parametrages/list-axes","Admin\ParametrageController@getListAxes")->name("getListAxes");
+    Route::get("/parametrages/list-odd","Admin\ParametrageController@getListODD")->name("getListODD");
+    Route::get("/parametrages/list-pnd","Admin\ParametrageController@getListPND")->name("getListPND");
+    Route::get("/parametrages/list-secteur-activite","Admin\ParametrageController@getListSecteurActivite")
     ->name("getListSecteurActivite");
-    Route::get("/parametrages/list-type-besoin","ParametrageController@getListTypeBesoins")->name("getListTypeBesoins");
+    Route::get("/parametrages/list-type-besoin","Admin\ParametrageController@getListTypeBesoins")->name("getListTypeBesoins");
 
     /**#############################################################################
      * ROUTE POUR LES STATISTIQUES
     ###############################################################################*/
 
-    Route::get("/accord-cooperation/{id_accord}/detail-projets","DetailInfoAccordController@detailListProjetsAccords")
+    Route::get("/accord-cooperation/{id_accord}/detail-projets","Admin\DetailInfoAccordController@detailListProjetsAccords")
     ->name("detailListProjetsAccords");
-    Route::get("/detail-objectifs-specifiques","DetailInfoAccordController@detailObjectifsSpecifiquesProjetAccord")
+    Route::get("/detail-objectifs-specifiques","Admin\DetailInfoAccordController@detailObjectifsSpecifiquesProjetAccord")
     ->name("detailObjectifsSpecifiquesProjetAccord");
-    Route::get("/detail-actions","DetailInfoAccordController@detailActionsObjectifSpecifiqueProjetAccord")
+    Route::get("/detail-actions","Admin\DetailInfoAccordController@detailActionsObjectifSpecifiqueProjetAccord")
     ->name("detailActionsObjectifSpecifiqueProjetAccord");
-    Route::get("/detail-activites","DetailInfoAccordController@detailActivitesActionsObjectifSpecifiqueProjetAccord")
+    Route::get("/detail-activites","Admin\DetailInfoAccordController@detailActivitesActionsObjectifSpecifiqueProjetAccord")
     ->name("detailActivitesActionsObjectifSpecifiqueProjetAccord");
-    Route::get("/detail-taches","DetailInfoAccordController@detailTachesActivitesActionsObjectifSpecifiqueProjetAccord")
+    Route::get("/detail-taches","Admin\DetailInfoAccordController@detailTachesActivitesActionsObjectifSpecifiqueProjetAccord")
     ->name("detailTachesActivitesActionsObjectifSpecifiqueProjetAccord");
     
     
-    Route::get("/accords-operationnels","ProjetAccordOperationnelController@index")
+    Route::get("/accords-operationnels","Admin\ProjetAccordOperationnelController@index")
     ->name("projets_accords_operationnels");
 
 
-    Route::get("interrogation-accord","InterrogationAccordController@index")->name("interrogation-accord.index");
+    Route::get("interrogation-accord","Admin\InterrogationAccordController@index")->name("interrogation-accord.index");
 
 
     Route::get("/ajax/getPartenairesAccordCadre",
-    "RequeteAjaxAccordCadreController@getListePartenairesMultilateralOrPays")
+    "Admin\RequeteAjaxAccordCadreController@getListePartenairesMultilateralOrPays")
     ->name("getListePartenairesMultilateralOrPays");
-    Route::post("/ajax/supprimerAccordCadre","RequeteAjaxAccordCadreController@supprimerAccordCadre")
+    Route::post("/ajax/supprimerAccordCadre","Admin\RequeteAjaxAccordCadreController@supprimerAccordCadre")
     ->name("supprimerAccordCadre");
 
     Route::get("/ajax/getElementsCriteriaForPartenaireAndRegion",
-    "RequeteAjaxInterrogationAccordController@getElementsCriteriaForPartenaireAndRegion")
+    "Admin\RequeteAjaxInterrogationAccordController@getElementsCriteriaForPartenaireAndRegion")
     ->name("getElementsCriteriaForPartenaireAndRegion");
 
 
     Route::get("/ajax/rechercherAccordByCriteria",
-    "InterrogationAccordController@rechercherAccordByCriteria")->name("rechercherAccordByCriteria");
+    "Admin\InterrogationAccordController@rechercherAccordByCriteria")->name("rechercherAccordByCriteria");
 
     Route::post("/ajax/mettreEnSessionTypeAccordChoisi",
-    "RequeteAjaxInterrogationAccordController@mettreEnSessionTypeAccordChoisi")
+    "Admin\RequeteAjaxInterrogationAccordController@mettreEnSessionTypeAccordChoisi")
     ->name("mettreEnSessionTypeAccordChoisi");
     
     Route::get("/ajax/getInformationsStatistiquesBar",
-    "RequeteAjaxInterrogationAccordController@getInformationsStatistiquesBar")
+    "Admin\RequeteAjaxInterrogationAccordController@getInformationsStatistiquesBar")
     ->name("getInformationsStatistiquesBar");
     Route::get("/ajax/getInformationsStatistiquesPie",
-    "RequeteAjaxInterrogationAccordController@getInformationsStatistiquesPie")
+    "Admin\RequeteAjaxInterrogationAccordController@getInformationsStatistiquesPie")
     ->name("getInformationsStatistiquesPie");
     Route::get("/ajax/getInformationsStatistiquesLine",
-    "RequeteAjaxInterrogationAccordController@getInformationsStatistiquesLine")
+    "Admin\RequeteAjaxInterrogationAccordController@getInformationsStatistiquesLine")
     ->name("getInformationsStatistiquesLine");
 });
 
@@ -613,17 +613,17 @@ Route::group(['prefix' => 'admin'], function () {
  * GESTION DES PDF ET DES ETATS
  */
 
-Route::get("/admin/pdf-test","GenerateurPDFController@genererPDFTest")->name("genererPDFTest");
-Route::get("/admin/genererPDFAccord","GenerateurPDFController@genererPDFAccord")->name("genererPDFAccord");
-Route::get("/admin/genererPDFProjet","GenerateurPDFController@genererPDFProjet")->name("genererPDFProjet");
+Route::get("/admin/pdf-test","Admin\GenerateurPDFController@genererPDFTest")->name("genererPDFTest");
+Route::get("/admin/genererPDFAccord","Admin\GenerateurPDFController@genererPDFAccord")->name("genererPDFAccord");
+Route::get("/admin/genererPDFProjet","Admin\GenerateurPDFController@genererPDFProjet")->name("genererPDFProjet");
 
-Route::get("/admin/inserer-pays","MigrationDataDCUSController@insererPays")->name("insererPays");
-Route::get("/admin/inserer-partenaire","MigrationDataDCUSController@insererPartenaire")->name("insererPartenaire");
-Route::get("/admin/inserer-partenaire3","MigrationDataDCUSController@insererPartenaireVersion3")
+Route::get("/admin/inserer-pays","Admin\MigrationDataDCUSController@insererPays")->name("insererPays");
+Route::get("/admin/inserer-partenaire","Admin\MigrationDataDCUSController@insererPartenaire")->name("insererPartenaire");
+Route::get("/admin/inserer-partenaire3","Admin\MigrationDataDCUSController@insererPartenaireVersion3")
 ->name("insererPartenaireVersion3");
-Route::get("/admin/inserer-etablissement","MigrationDataDCUSController@insererEtablissementCSV")
+Route::get("/admin/inserer-etablissement","Admin\MigrationDataDCUSController@insererEtablissementCSV")
 ->name("insererEtablissementCSV");
-Route::get("/admin/inserer-accord","MigrationDataDCUSController@InsererAccordCooperationCSV")
+Route::get("/admin/inserer-accord","Admin\MigrationDataDCUSController@InsererAccordCooperationCSV")
 ->name("InsererAccordCooperationCSV");
 
 
@@ -631,10 +631,10 @@ Route::get("/admin/inserer-accord","MigrationDataDCUSController@InsererAccordCoo
  * Insertion des communes, arrondissements et villages
  */
 
-Route::get("/admin/inserer-communes","MigrationLocalitesBeninController@insererCommune")->name("insererCommune");
-Route::get("/admin/inserer-arrondissements","MigrationLocalitesBeninController@insererArrondissements")
+Route::get("/admin/inserer-communes","Admin\MigrationLocalitesBeninController@insererCommune")->name("insererCommune");
+Route::get("/admin/inserer-arrondissements","Admin\MigrationLocalitesBeninController@insererArrondissements")
 ->name("insererArrondissements");
-Route::get("/admin/inserer-pays-ou-update-gps","MigrationLocalitesBeninController@updatePaysWithCoordonneesGPS")
+Route::get("/admin/inserer-pays-ou-update-gps","Admin\MigrationLocalitesBeninController@updatePaysWithCoordonneesGPS")
 ->name("updatePaysWithCoordonneesGPS");
 
 
@@ -642,23 +642,23 @@ Route::get("/admin/inserer-pays-ou-update-gps","MigrationLocalitesBeninControlle
  * Rechercher partenaire
  */
 
- Route::get("/admin/rechercher-partenaire","RechercherPartenaireController@rechercherPartenaire")
+ Route::get("/admin/rechercher-partenaire","Admin\RechercherPartenaireController@rechercherPartenaire")
  ->name("rechercherPartenaire");
- Route::get("/admin/recueil-accord","RecueilAccordController@recueilAccord")
+ Route::get("/admin/recueil-accord","Admin\RecueilAccordController@recueilAccord")
  ->name("recueilAccord");
- Route::get("/admin/recueil-accord/imprimer-accord-cadre","RecueilAccordController@imprimerRecueilAccordCadre")
+ Route::get("/admin/recueil-accord/imprimer-accord-cadre","Admin\RecueilAccordController@imprimerRecueilAccordCadre")
  ->name("imprimerRecueilAccordCadre");
 
 
  /**
   * Mettre à jour la table Pays
   */
- Route::get("/admin/mettre-a-jour-pays","MigrationLocalitesBeninController@MettreAjourTablePays")
+ Route::get("/admin/mettre-a-jour-pays","Admin\MigrationLocalitesBeninController@MettreAjourTablePays")
  ->name("MettreAjourTablePays");
- Route::get("/admin/ajax/creation-compte","RequeteAjaxCreationCompteController@getListStructuresAffiliees")
+ Route::get("/admin/ajax/creation-compte","Admin\RequeteAjaxCreationCompteController@getListStructuresAffiliees")
  ->name("getListStructuresAffiliees");
 
- Route::get("/admin/contact-message","ContactMessageController@index")->name("ContactMessageController");
+ Route::get("/admin/contact-message","Admin\ContactMessageController@index")->name("ContactMessageController");
 
 
  require __DIR__."/routes_supplementaires.php";
