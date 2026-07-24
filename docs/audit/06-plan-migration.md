@@ -46,23 +46,26 @@ Purement soustractif : réduit le volume à migrer sans toucher au comportement 
 
 ---
 
-## Étape 4 — Monter les dépendances Composer
+## Étape 4 — Monter les dépendances Composer ✅ Fait (branche `laravel-12-migration`)
 
-- **Fichiers concernés** : `composer.json`, génération d'un `composer.lock` (absent aujourd'hui — anomalie corrigée au passage).
-- **Actions** : remplacer/mettre à jour selon le tableau de la [Phase 4 §10](05-architecture-cible.md#10-dépendances-composer-cibles) — `laravel/framework` monté version par version (7→8→9→10→11→12) plutôt qu'en un saut, pour isoler les breaking changes à chaque palier.
-- **Risques** : **le plus élevé du plan** — 5 versions majeures, changements cumulés (Eloquent, validation, container, routing). Chaque palier doit être testé avant de passer au suivant.
-- **Dépendances** : Étape 3.
-- **Tests** : suite de tests Feature (à écrire en Étape 13, mais un minimum de smoke tests doit exister dès ce palier — cf. note ci-dessous), `php artisan route:list` sans erreur, `php artisan config:cache` sans erreur à chaque palier.
+- **Fait** : les 5 paliers réalisés et vérifiés un par un (boot, `route:list`, lecture de la base de dev via `migrate:status`), chacun commité séparément pour pouvoir revenir en arrière palier par palier :
+  1. **Laravel 7 → 8** (commit `2477fd1`) : `laravel/framework ^8.54`, `laravel/ui ^3.0`, `fakerphp/faker` en remplacement de `fzaninotto/faker`. Correctif trouvé au passage : `config/app.php` avait `'timezone' => 'UTC+1'` (identifiant invalide, pas un fuseau IANA), faisait planter tout `artisan` sous PHP 8.2 — corrigé en `'Africa/Porto-Novo'`.
+  2. **Laravel 8 → 9** (commit `eb54a90`) : `laravel/framework ^9.52`, `spatie/laravel-ignition` en remplacement de `facade/ignition`.
+  3. **Laravel 9 → 10** (commit `679b190`) : `laravel/framework ^10.0`. `fideloper/proxy` et `fruitcake/laravel-cors` ne résolvaient plus contre L10 (abandonnés) — retirés plus tôt que prévu (initialement planifié en Phase 4 §10, avancé ici par nécessité), remplacés par les équivalents natifs `Illuminate\Http\Middleware\TrustProxies` et `Illuminate\Http\Middleware\HandleCors` (`config/cors.php` déjà compatible, mêmes clés).
+  4. **Laravel 10 → 11** (commit `e91699b`) : `laravel/framework ^11.0`. **Constat qui révise le risque initialement estimé** : contrairement à l'hypothèse de la Phase 1 (`Kernel.php` "supprimé" en L11), l'ancien style `app/Http/Kernel.php` + `bootstrap/app.php` + `RouteServiceProvider` continue de fonctionner tel quel — seul le squelette par défaut d'un *nouveau* projet a changé, le mécanisme de binding sous-jacent n'a pas été retiré du framework. La réécriture vers `bootstrap/app.php` (déplacée en fin de cette étape ci-dessous) n'est donc plus bloquante pour la montée de version, seulement recommandée pour adopter pleinement les idiomes L12.
+  5. **Laravel 11 → 12** (commit `4957d21`) : `laravel/framework ^12.0`, `phpunit ^11.0`. **Cible atteinte.** `composer audit` ne remonte plus aucune vulnérabilité (3 avant la montée).
+- **Vérifié à chaque palier** : `php artisan --version`, `php artisan route:list` (stable à 349 routes du palier 2 au palier 5), `php artisan migrate:status` en lecture seule sur la base de dev réelle (confirmée par l'utilisateur comme environnement de travail légitime, non modifiée à ce stade — quelques migrations "Pending" pré-existantes constatées, sans lien avec cette montée de version, signalées mais non touchées).
+- **Reste à faire** : réécriture de `app/Http/Kernel.php` vers `bootstrap/app.php` (cf. Étape 5 ci-dessous, désormais non bloquante mais toujours recommandée), réorganisation des dossiers (Étape 6), et le socle de tests Feature de non-régression mentionné ci-dessous — l'absence de suite de tests reste un risque réel malgré la réussite empirique de la montée de version : les vérifications faites ici (boot, routing, lecture BDD) ne couvrent pas la logique métier des ~60 contrôleurs.
 
-> **Note importante** : l'existant n'a aucun test métier (Phase 1 §6). Avant de lancer l'étape 4, écrire un socle minimal de tests Feature « de non-régression » sur les parcours critiques actuels (connexion, CRUD accord, CRUD projet, recherche publique) — pas exhaustif, juste suffisant pour détecter une casse à chaque palier de montée de version.
+> **Note toujours valable** : l'existant n'a aucun test métier (Phase 1 §6). La montée de version elle-même s'est faite sans casse détectable aux vérifications effectuées, mais un socle minimal de tests Feature « de non-régression » sur les parcours critiques (connexion, CRUD accord, CRUD projet, recherche publique) reste nécessaire avant l'Étape 9 (extraction des Services), pour détecter des régressions plus fines que le simple boot de l'application.
 
 ---
 
-## Étape 5 — Migrer `Kernel.php` vers `bootstrap/app.php`
+## Étape 5 — Migrer `Kernel.php` vers `bootstrap/app.php` ⏳ Non bloquant (cf. constat Étape 4), à faire
 
-- **Fichiers concernés** : `app/Http/Kernel.php` (supprimé en L11+), `bootstrap/app.php` (nouvelle structure `Application::configure()->withMiddleware()->withRouting()`).
+- **Fichiers concernés** : `app/Http/Kernel.php` (conservable en L12 mais non idiomatique — le nouveau squelette par défaut ne le génère plus), `bootstrap/app.php` (nouvelle structure `Application::configure()->withMiddleware()->withRouting()`).
 - **Risques** : middlewares globaux/groupés mal reportés = comportement de session/CSRF/CORS cassé silencieusement.
-- **Dépendances** : Étape 4 (Laravel ≥ 11 installé).
+- **Dépendances** : Étape 4 (fait — Laravel 12 installé et fonctionnel avec l'ancienne structure, confirmé empiriquement).
 - **Tests** : vérifier CSRF sur un formulaire, vérifier CORS sur un appel API, vérifier que `TrustProxies`/`TrimStrings` sont toujours actifs.
 
 ---

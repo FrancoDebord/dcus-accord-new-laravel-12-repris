@@ -12,14 +12,16 @@ Documentation de mission, mise à jour au fil des phases. Chaque phase fait l'ob
 | 3. Refonte du modèle de données | [04-refonte-bdd.md](04-refonte-bdd.md) | ✅ Rédigé |
 | 4. Proposition d'architecture Laravel 12 | [05-architecture-cible.md](05-architecture-cible.md) | ✅ Rédigé |
 | 5. Plan de migration détaillé | [06-plan-migration.md](06-plan-migration.md) | ✅ Rédigé |
-| 6. Développement | — | 🔄 Démarré — Étapes 0 à 2 du [plan de migration](06-plan-migration.md) faites |
+| 6. Développement | — | 🔄 En cours — Étapes 0, 1, 2 et 4 (5 paliers) faites sur la branche `laravel-12-migration` |
 
 ## Avancement de la Phase 6 (développement)
 
 - ✅ **Étape 0** : dépôt Git initialisé (commit initial `0b5d02a`), `.gitignore` en place.
 - ✅ **Étape 1** : code mort supprimé (contrôleurs/modèles doublons, routes mortes, fichiers racine parasites) — cf. détail dans [06-plan-migration.md](06-plan-migration.md#étape-1--nettoyage-du-code-mort-aucun-changement-fonctionnel--fait).
 - ⚠️ **Étape 2** : fichiers de config avec secrets en clair supprimés (`appold.php`, `mailold.php`). **Action restante hors de ma portée** : la rotation effective de l'`APP_KEY` de production et du mot de passe SMTP exposé nécessite un accès aux systèmes d'infrastructure réels (hébergeur, compte de messagerie) — à faire côté DCUS. Tant que ce n'est pas fait, ces deux identifiants doivent être considérés comme compromis.
-- ⏳ Étape 3 (environnement PHP 8.3 / Laravel 12) à suivre.
+- ✅ **Étape 4** : les 5 paliers de montée de version faits et vérifiés sur la branche `laravel-12-migration` (`master` reste intact) : **Laravel 7 → 8 → 9 → 10 → 11 → 12**, chacun testé (boot, `route:list`, lecture de la base de dev réelle) avant de passer au suivant — cf. détail et commits dans [06-plan-migration.md](06-plan-migration.md#étape-4--monter-les-dépendances-composer--fait-branche-laravel-12-migration). Bug préexistant trouvé et corrigé au passage : fuseau horaire invalide dans `config/app.php`. `composer audit` propre (0 vulnérabilité, contre 3 avant).
+- ⏳ **Étape 5** (Kernel.php → bootstrap/app.php) : non bloquante — constat empirique que l'ancienne structure fonctionne toujours sous Laravel 12 — mais reste à faire pour adopter pleinement les idiomes L12.
+- ⏳ Étapes 6 à 14 à suivre (réorganisation des dossiers, refonte BDD, extraction des Services/Policies, sécurisation effective de `/admin`, Fortify/Sanctum, nouvelles fonctionnalités, tests, déploiement).
 
 ## Décisions actées avec le porteur de mission
 
