@@ -20,7 +20,6 @@ class EtudiantsInternationauxController extends Controller
 {
     public function __construct(private IndividuMobiliteService $individuMobiliteService)
     {
-        $this->middleware('auth');
     }
 
     /**

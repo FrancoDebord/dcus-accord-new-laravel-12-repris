@@ -29,13 +29,6 @@ use PhpParser\Node\Stmt\TryCatch;
 
 class RequeteAjaxAdminController extends Controller
 {
-    //
-
-    public function __construct()
-    {
-        $this->middleware("auth");
-    }
-
     public function softDeletePartenaire(Request $request){
 
         $partenaire = Partenaire::find($request->id_partenaire);

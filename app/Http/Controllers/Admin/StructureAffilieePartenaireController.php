@@ -18,7 +18,6 @@ class StructureAffilieePartenaireController extends Controller
 {
     public function __construct(private PartenaireService $partenaireService)
     {
-        $this->middleware('auth');
     }
 
     /**

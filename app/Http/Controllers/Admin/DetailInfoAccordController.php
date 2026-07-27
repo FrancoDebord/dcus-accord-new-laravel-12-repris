@@ -21,7 +21,7 @@ class DetailInfoAccordController extends Controller
     function detailListProjetsAccords(Request $request)
     {
 
-        if (!Auth::user()->isAuthorized("projet","read")){
+        if (!Auth::user()->hasPermission("projet","read")){
 
             abort(403);
         }
@@ -137,7 +137,7 @@ class DetailInfoAccordController extends Controller
     {
 
 
-        if (!Auth::user()->isAuthorized("objectif_specifique","read")){
+        if (!Auth::user()->hasPermission("objectif_specifique","read")){
 
             abort(403);
         }
@@ -254,7 +254,7 @@ class DetailInfoAccordController extends Controller
     function detailActionsObjectifSpecifiqueProjetAccord(Request $request)
     {
         
-        if (!Auth::user()->isAuthorized("actions","read")){
+        if (!Auth::user()->hasPermission("actions","read")){
 
             abort(403);
         }
@@ -394,7 +394,7 @@ class DetailInfoAccordController extends Controller
     function detailActivitesActionsObjectifSpecifiqueProjetAccord(Request $request)
     {
         
-        if (!Auth::user()->isAuthorized("activites","read")){
+        if (!Auth::user()->hasPermission("activites","read")){
 
             abort(403);
         }
@@ -530,7 +530,7 @@ class DetailInfoAccordController extends Controller
     function detailTachesActivitesActionsObjectifSpecifiqueProjetAccord(Request $request)
     {
         
-        if (!Auth::user()->isAuthorized("tache","read")){
+        if (!Auth::user()->hasPermission("tache","read")){
 
             abort(403);
         }

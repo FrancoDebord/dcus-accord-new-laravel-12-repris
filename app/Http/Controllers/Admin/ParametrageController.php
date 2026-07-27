@@ -24,17 +24,10 @@ use Illuminate\Support\Facades\Auth;
 
 class ParametrageController extends Controller
 {
-    //
-
-    public function __construct()
-    {
-        $this->middleware("auth");
-    }
-
     function getListPays(){
 
 
-        if(!Auth::user()->isAuthorized("admin","read")){
+        if(!Auth::user()->hasPermission("admin","read")){
 
             abort(403);
         }
@@ -49,7 +42,7 @@ class ParametrageController extends Controller
     function getListDepartement(){
 
 
-        if(!Auth::user()->isAuthorized("admin","read")){
+        if(!Auth::user()->hasPermission("admin","read")){
 
             abort(403);
         }
@@ -64,7 +57,7 @@ class ParametrageController extends Controller
     function getListCommunes(){
 
 
-        if(!Auth::user()->isAuthorized("admin","read")){
+        if(!Auth::user()->hasPermission("admin","read")){
 
             abort(403);
         }
@@ -83,7 +76,7 @@ class ParametrageController extends Controller
     function getListArrondissemnts(){
 
 
-        if(!Auth::user()->isAuthorized("admin","read")){
+        if(!Auth::user()->hasPermission("admin","read")){
 
             abort(403);
         }
@@ -105,7 +98,7 @@ class ParametrageController extends Controller
     function getListVillages(){
 
 
-        if(!Auth::user()->isAuthorized("admin","read")){
+        if(!Auth::user()->hasPermission("admin","read")){
 
             abort(403);
         }
@@ -126,7 +119,7 @@ class ParametrageController extends Controller
 
     function getListEtapeAccord(){
 
-        if(!Auth::user()->isAuthorized("admin","read")){
+        if(!Auth::user()->hasPermission("admin","read")){
 
             abort(403);
         }
@@ -141,7 +134,7 @@ class ParametrageController extends Controller
 
     function getListNatureAccord(){
 
-        if(!Auth::user()->isAuthorized("admin","read")){
+        if(!Auth::user()->hasPermission("admin","read")){
 
             abort(403);
         }
@@ -154,7 +147,7 @@ class ParametrageController extends Controller
 
     function getListObjectifPlanStrategique(){
 
-        if(!Auth::user()->isAuthorized("admin","read")){
+        if(!Auth::user()->hasPermission("admin","read")){
 
             abort(403);
         }
@@ -167,7 +160,7 @@ class ParametrageController extends Controller
 
     function getListOrganesTutelle(){
 
-        if(!Auth::user()->isAuthorized("admin","read")){
+        if(!Auth::user()->hasPermission("admin","read")){
 
             abort(403);
         }
@@ -180,7 +173,7 @@ class ParametrageController extends Controller
 
     function getListPiliers(){
 
-        if(!Auth::user()->isAuthorized("admin","read")){
+        if(!Auth::user()->hasPermission("admin","read")){
 
             abort(403);
         }
@@ -194,7 +187,7 @@ class ParametrageController extends Controller
 
     function getListAxes(){
 
-        if(!Auth::user()->isAuthorized("admin","read")){
+        if(!Auth::user()->hasPermission("admin","read")){
 
             abort(403);
         }
@@ -207,7 +200,7 @@ class ParametrageController extends Controller
 
     function getListODD(){
 
-        if(!Auth::user()->isAuthorized("admin","read")){
+        if(!Auth::user()->hasPermission("admin","read")){
 
             abort(403);
         }
@@ -220,7 +213,7 @@ class ParametrageController extends Controller
 
     function getListPND(){
 
-        if(!Auth::user()->isAuthorized("admin","read")){
+        if(!Auth::user()->hasPermission("admin","read")){
 
             abort(403);
         }
@@ -233,7 +226,7 @@ class ParametrageController extends Controller
 
     function getListSecteurActivite(){
 
-        if(!Auth::user()->isAuthorized("admin","read")){
+        if(!Auth::user()->hasPermission("admin","read")){
 
             abort(403);
         }
@@ -247,7 +240,7 @@ class ParametrageController extends Controller
 
     function getListTypeBesoins(){
 
-        if(!Auth::user()->isAuthorized("admin","read")){
+        if(!Auth::user()->hasPermission("admin","read")){
 
             abort(403);
         }

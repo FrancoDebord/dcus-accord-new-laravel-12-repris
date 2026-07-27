@@ -13,12 +13,6 @@ use Illuminate\Http\Request;
 
 class MigrationLocalitesBeninController extends Controller
 {
-    //
-
-    function __construct()
-    {
-        $this->middleware("auth");
-    }
 
     function insererCommune(){
 

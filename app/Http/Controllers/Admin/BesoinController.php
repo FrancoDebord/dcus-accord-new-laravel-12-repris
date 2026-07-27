@@ -16,10 +16,6 @@ use Illuminate\Support\Facades\DB;
 
 class BesoinController extends Controller
 {
-    public function __construct()
-    {
-        $this->middleware("auth");
-    }
     /**
      * Display a listing of the resource.
      *
@@ -27,7 +23,7 @@ class BesoinController extends Controller
      */
     public function index()
     {
-        if (!Auth::user()->isAuthorized("admin","read")){
+        if (!Auth::user()->hasPermission("admin","read")){
 
             abort(403);
         }
@@ -40,7 +36,7 @@ class BesoinController extends Controller
      */
     public function create()
     {
-        if (!Auth::user()->isAuthorized("besoin_universite","create")){
+        if (!Auth::user()->hasPermission("besoin_universite","create")){
 
             abort(403);
         }
@@ -73,7 +69,7 @@ class BesoinController extends Controller
     public function store(EnregistrerBesoinRequest $request)
     {
 
-        if (!Auth::user()->isAuthorized("besoin_universite","create")){
+        if (!Auth::user()->hasPermission("besoin_universite","create")){
 
             abort(403);
         }

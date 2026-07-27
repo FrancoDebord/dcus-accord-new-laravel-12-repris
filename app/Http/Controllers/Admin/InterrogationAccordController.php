@@ -16,16 +16,9 @@ use Illuminate\Support\Facades\DB;
 
 class InterrogationAccordController extends Controller
 {
-    //
-
-    function __construct()
-    {
-        $this->middleware("auth");
-    }
-
     function index(){
 
-        if (!Auth::user()->isAuthorized("admin","read")){
+        if (!Auth::user()->hasPermission("admin","read")){
 
             abort(403);
         }
@@ -58,7 +51,7 @@ class InterrogationAccordController extends Controller
      */
     function rechercherAccordByCriteria(Request $request){
 
-        if (!Auth::user()->isAuthorized("admin","create")){
+        if (!Auth::user()->hasPermission("admin","create")){
 
             abort(403);
         }
@@ -85,7 +78,7 @@ class InterrogationAccordController extends Controller
     // function getAccordCadre(Request $request){
 
 
-    //     if (!Auth::user()->isAuthorized("admin","read")){
+    //     if (!Auth::user()->hasPermission("admin","read")){
 
     //         abort(403);
     //     }
@@ -197,7 +190,7 @@ class InterrogationAccordController extends Controller
 
     function getAccordCooperation(Request $request){
 
-        if (!Auth::user()->isAuthorized("admin","read")){
+        if (!Auth::user()->hasPermission("admin","read")){
 
             abort(403);
         }

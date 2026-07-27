@@ -79,11 +79,14 @@ Route::match(["get","post"],'/ajax/incrementer-nb-download',
 
 
 
-Route::group(['prefix' => 'admin'], function () {
-    // Route::get('/dashboard', ["Admin\AdminPanelController@index")->name('dashboard');
-    // Route::post('/univ/store', ["Admin\AdminPanelController@store")->name('univ_store');
-    Route::middleware(['auth', 'verified'])->get('/dashboard', "Admin\AdminPanelController@index")->name('dashboard');
-    Route::middleware(['auth', 'verified'])->post('/univ/store', "Admin\AdminPanelController@store")->name('univ_store');
+/**
+ * Étape 10 : le groupe /admin n'appliquait aucune authentification -- chaque contrôleur devait
+ * ajouter lui-même son middleware (fait au fil de l'Étape 9, oublié partout ailleurs). Middleware
+ * appliqué une fois ici pour couvrir tout le groupe, y compris les contrôleurs jamais reconvertis.
+ */
+Route::group(['prefix' => 'admin', 'middleware' => ['auth', 'verified']], function () {
+    Route::get('/dashboard', "Admin\AdminPanelController@index")->name('dashboard');
+    Route::post('/univ/store', "Admin\AdminPanelController@store")->name('univ_store');
 
 
     Route::post("/ajax/deletePartenaire","Admin\RequeteAjaxAdminController@softDeletePartenaire")->name("deletePartenaire");
@@ -454,6 +457,14 @@ Route::group(['prefix' => 'admin'], function () {
 
 
 /**
+ * Étape 10 : ce bloc de routes /admin/* (PDF, imports CSV ponctuels, recherche, recueil, message de
+ * contact) est défini hors du groupe ['prefix' => 'admin'] ci-dessus -- donc pas couvert par son
+ * middleware. Enveloppé séparément pour la même raison (les scripts d'import CSV en particulier
+ * seraient dangereux à laisser ré-exécutables par n'importe quel visiteur anonyme).
+ */
+Route::middleware(['auth', 'verified'])->group(function () {
+
+/**
  * GESTION DES PDF ET DES ETATS
  */
 
@@ -504,5 +515,12 @@ Route::get("/admin/inserer-pays-ou-update-gps","Admin\MigrationLocalitesBeninCon
 
  Route::get("/admin/contact-message","Admin\ContactMessageController@index")->name("ContactMessageController");
 
+});
 
- require __DIR__."/routes_supplementaires.php";
+/**
+ * Étape 10 : routes_supplementaires.php contient également des routes Admin\* (dont deux sans même
+ * le préfixe /admin dans l'URI) -- même raisonnement, même middleware.
+ */
+Route::middleware(['auth', 'verified'])->group(function () {
+    require __DIR__."/routes_supplementaires.php";
+});

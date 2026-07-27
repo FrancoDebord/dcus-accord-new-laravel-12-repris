@@ -22,7 +22,6 @@ class AccordCadreController extends Controller
 {
     public function __construct(private AccordService $accordService)
     {
-        $this->middleware('auth');
     }
 
     /**

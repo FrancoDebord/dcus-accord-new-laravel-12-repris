@@ -18,7 +18,7 @@ class BourseController extends Controller
      */
     public function index()
     {
-        if (!Auth::user()->isAuthorized("admin","read")){
+        if (!Auth::user()->hasPermission("admin","read")){
 
             abort(403);
         }
@@ -35,7 +35,7 @@ class BourseController extends Controller
      */
     public function create()
     {
-        if (!Auth::user()->isAuthorized("bourses","create")){
+        if (!Auth::user()->hasPermission("bourses","create")){
 
             abort(403);
         }
@@ -55,7 +55,7 @@ class BourseController extends Controller
     {
         //
 
-        if (!Auth::user()->isAuthorized("bourses","create")){
+        if (!Auth::user()->hasPermission("bourses","create")){
 
             abort(403);
         }
@@ -74,7 +74,7 @@ class BourseController extends Controller
      */
     public function show($id)
     {
-        if (!Auth::user()->isAuthorized("bourses","read")){
+        if (!Auth::user()->hasPermission("bourses","read")){
 
             abort(403);
         }
@@ -93,7 +93,7 @@ class BourseController extends Controller
      */
     public function edit($id)
     {
-        if (!Auth::user()->isAuthorized("bourses","edit")){
+        if (!Auth::user()->hasPermission("bourses","edit")){
 
             abort(403);
         }
@@ -112,7 +112,7 @@ class BourseController extends Controller
      */
     public function update(EnregistrerBourseRequest $request, $id)
     {
-        if (!Auth::user()->isAuthorized("bourses","edit")){
+        if (!Auth::user()->hasPermission("bourses","edit")){
 
             abort(403);
         }

@@ -23,7 +23,6 @@ class GererUtilisateurController extends Controller
 {
     public function __construct(private GererUtilisateurService $gererUtilisateurService)
     {
-        $this->middleware('auth');
     }
 
     /**

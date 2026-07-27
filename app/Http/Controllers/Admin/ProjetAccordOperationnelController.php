@@ -13,16 +13,9 @@ use Illuminate\Support\Facades\DB;
 
 class ProjetAccordOperationnelController extends Controller
 {
-    //
-
-    function __construct()
-    {
-        $this->middleware("auth");
-    }
-
     function index(Request $request){
 
-        if (!Auth::user()->isAuthorized("admin","read")){
+        if (!Auth::user()->hasPermission("admin","read")){
 
             abort(403);
         }

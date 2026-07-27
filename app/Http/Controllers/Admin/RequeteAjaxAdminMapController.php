@@ -11,12 +11,6 @@ use Illuminate\Http\Request;
 
 class RequeteAjaxAdminMapController extends Controller
 {
-    //
-    public function __construct()
-    {
-        $this->middleware("auth");
-    }
-
     function getPartenairesBeninois(Request $request){
 
         $all_partenaires_beninois = Partenaire::with("accordsCooperations")

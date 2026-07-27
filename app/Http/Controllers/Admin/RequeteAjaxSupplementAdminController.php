@@ -10,13 +10,6 @@ use Illuminate\Http\Request;
 
 class RequeteAjaxSupplementAdminController extends Controller
 {
-    //
-
-    function __construct()
-    {
-        $this->middleware("auth");
-    }
-
     function getAccordsEntreDeuxPartenaires(Request $request){
 
 

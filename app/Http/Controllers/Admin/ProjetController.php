@@ -24,7 +24,6 @@ class ProjetController extends Controller
 {
     public function __construct(private ProjetService $projetService)
     {
-        $this->middleware('auth');
     }
 
     /**

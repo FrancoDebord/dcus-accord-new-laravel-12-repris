@@ -19,13 +19,6 @@ use Database\Seeders\AccordCooperationPartenaireRelationshipSeeder;
 
 class MigrationDataDCUSController extends Controller
 {
-    //
-
-    function __construct()
-    {
-        $this->middleware("auth");
-    }
-
     function insererPays(){
 
         set_time_limit( 0 );

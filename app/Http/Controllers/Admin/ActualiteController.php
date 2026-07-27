@@ -13,10 +13,6 @@ use Illuminate\Support\Str;
 class ActualiteController extends Controller
 {
 
-    function __construct(){
-
-        $this->middleware("auth");
-    }
     /**
      * Display a listing of the resource.
      *
@@ -25,7 +21,7 @@ class ActualiteController extends Controller
     public function index()
     {
         //
-        if (!Auth::user()->isAuthorized("admin","read")){
+        if (!Auth::user()->hasPermission("admin","read")){
 
             abort(403);
         }
@@ -42,7 +38,7 @@ class ActualiteController extends Controller
      */
     public function create()
     {
-        if (!Auth::user()->isAuthorized("actualite","create")){
+        if (!Auth::user()->hasPermission("actualite","create")){
 
             abort(403);
         }
@@ -60,7 +56,7 @@ class ActualiteController extends Controller
      */
     public function store(EnregistrerActualiteRequest $request)
     {
-        if (!Auth::user()->isAuthorized("actualite","create")){
+        if (!Auth::user()->hasPermission("actualite","create")){
 
             abort(403);
         }
@@ -129,7 +125,7 @@ class ActualiteController extends Controller
     public function show($id)
     {
 
-        if (!Auth::user()->isAuthorized("actualite","read")){
+        if (!Auth::user()->hasPermission("actualite","read")){
 
             abort(403);
         }
@@ -148,7 +144,7 @@ class ActualiteController extends Controller
      */
     public function edit($id)
     {
-        if (!Auth::user()->isAuthorized("actualite","edit")){
+        if (!Auth::user()->hasPermission("actualite","edit")){
 
             abort(403);
         }
@@ -166,7 +162,7 @@ class ActualiteController extends Controller
      */
     public function update(Request $request, $id )
     {
-        if (!Auth::user()->isAuthorized("actualite","edit")){
+        if (!Auth::user()->hasPermission("actualite","edit")){
 
             abort(403);
         }

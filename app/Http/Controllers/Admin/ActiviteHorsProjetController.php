@@ -14,7 +14,6 @@ class ActiviteHorsProjetController extends Controller
 {
     public function __construct(private ActiviteHorsProjetService $activiteHorsProjetService)
     {
-        $this->middleware('auth');
     }
 
     /**

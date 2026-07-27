@@ -17,16 +17,11 @@ use Illuminate\Support\Facades\DB;
 class AdminPanelController extends Controller
 {
 
-    public function __construct()
-    {
-        $this->middleware("auth");
-    }
-
     public function index(){
 
 
 
-        if (!Auth::user()->isAuthorized("admin","read")){
+        if (!Auth::user()->hasPermission("admin","read")){
 
             abort(403);
         }
