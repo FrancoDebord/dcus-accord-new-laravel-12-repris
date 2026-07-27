@@ -13,7 +13,7 @@
 
             <div class="col-12 ">
 
-                @if (Auth::user()->isAuthorized('gerer-utilisateur', 'create'))
+                @if (Auth::user()->hasPermission('gerer-utilisateur', 'create'))
 
                     <a href="#" class="btn btn-primary float-right" id="create-role">
 

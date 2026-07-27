@@ -54,7 +54,7 @@
 
                         <div class="row p-3">
 
-                            <form action="{{ route('sauvegarderDroitsUtilisateur') }}" method="GET" class="col-12"
+                            <form action="{{ route('sauvegarderDroitsUtilisateur') }}" method="POST" class="col-12"
                                 id="form-user-rights">
 
                                 @csrf
@@ -67,8 +67,8 @@
                                             <option value="">--Sélectionner un rôle--</option>
 
                                             @forelse ($all_roles as $role)
-                                                <option value="{{ ucfirst($role->name) }}"
-                                                    {{ ucfirst($role->name) == $user_role_name ? 'selected' : '' }}>
+                                                <option value="{{ $role->name }}"
+                                                    {{ $role->name == $user_role_name ? 'selected' : '' }}>
                                                     {{ ucfirst($role->name) }}
                                                 </option>
                                             @empty
@@ -117,18 +117,6 @@
                                                     @endphp
                                                     <tr>
                                                         <td>{{ $tab_obj_et_definition[1] }}</td>
-                                                        {{-- <input type="hidden" name="object[]" value="{{ $tab_obj_et_definition[0] }}">
-                                                        <input type="hidden" name="permission_id[]" value="{{ $permission->id }}"> --}}
-
-                                                        @php
-
-                                                            $operations_permissions_session = [];
-
-                                                            if (session()->has('tab_rights_role') && array_key_exists($tab_obj_et_definition[0], session()->get('tab_rights_role'))) {
-                                                                $operations_permissions_session = session()->get('tab_rights_role')[$tab_obj_et_definition[0]];
-                                                            }
-
-                                                        @endphp
 
                                                         <td class="text-center">
                                                             <input type="checkbox" class="right-checkbox lecture-checkbox"
@@ -136,7 +124,7 @@
                                                                 data-object-definition="{{ $tab_obj_et_definition[1] }}"
                                                                 name="{{ $tab_obj_et_definition[0] }}#read"
                                                                 data-object="{{ $tab_obj_et_definition[0] }}"
-                                                                {{ in_array('read', $tab_operations) ? 'checked' : (in_array('read', $operations_permissions_session) ? 'checked' : '') }}>
+                                                                {{ in_array('read', $tab_operations) ? 'checked' : '' }}>
                                                         </td>
                                                         <td class="text-center">
                                                             <input type="checkbox" class="right-checkbox creation-checkbox"
@@ -144,7 +132,7 @@
                                                                 data-object-definition="{{ $tab_obj_et_definition[1] }}"
                                                                 name="{{ $tab_obj_et_definition[0] }}#create"
                                                                 data-object="{{ $tab_obj_et_definition[0] }}"
-                                                                {{ in_array('create', $tab_operations) ? 'checked' : (in_array('create', $operations_permissions_session) ? 'checked' : '') }}>
+                                                                {{ in_array('create', $tab_operations) ? 'checked' : '' }}>
                                                         </td>
                                                         <td class="text-center">
                                                             <input type="checkbox" class="right-checkbox edition-checkbox"
@@ -152,7 +140,7 @@
                                                                 data-object-definition="{{ $tab_obj_et_definition[1] }}"
                                                                 name="{{ $tab_obj_et_definition[0] }}#edit"
                                                                 data-object="{{ $tab_obj_et_definition[0] }}"
-                                                                {{ in_array('edit', $tab_operations) ? 'checked' : (in_array('edit', $operations_permissions_session) ? 'checked' : '') }}>
+                                                                {{ in_array('edit', $tab_operations) ? 'checked' : '' }}>
                                                         </td>
                                                         <td class="text-center">
                                                             <input type="checkbox"
@@ -161,7 +149,7 @@
                                                                 data-object-definition="{{ $tab_obj_et_definition[1] }}"
                                                                 data-object="{{ $tab_obj_et_definition[0] }}"
                                                                 name="{{ $tab_obj_et_definition[0] }}#delete"
-                                                                {{ in_array('delete', $tab_operations) ? 'checked' : (in_array('delete', $operations_permissions_session) ? 'checked' : '') }}>
+                                                                {{ in_array('delete', $tab_operations) ? 'checked' : '' }}>
                                                         </td>
                                                     </tr>
                                                 @empty

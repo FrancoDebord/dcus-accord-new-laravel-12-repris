@@ -357,8 +357,6 @@ Route::group(['prefix' => 'admin'], function () {
     "Admin\GererUtilisateurController@createUserRightsForm")->name("createUserRightsForm");
     Route::match(["get","post"],"/parametrages/gerer-utilisateur/save-rights",
     "Admin\GererUtilisateurController@sauvegarderDroitsUtilisateur")->name("sauvegarderDroitsUtilisateur");
-    Route::match(["get","post"],"/parametrages/gerer-utilisateur/mettre-en-session-droit-clique",
-    "Admin\GererUtilisateurController@mettreEnSessionDroitClique")->name("mettreEnSessionDroitClique");
     Route::match(["get","post"],"/parametrages/gerer-utilisateur/detruire-session-droits",
     "Admin\GererUtilisateurController@reinitialiserDroits")->name("reinitialiserDroits");
     Route::get("/parametrages/gerer-utilisateur","Admin\GererUtilisateurController@listUtilisateur")->name("listUtilisateur");

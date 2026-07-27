@@ -3,537 +3,225 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
-
+use App\Http\Requests\Admin\Utilisateurs\SauvegarderDroitsRoleRequest;
+use App\Models\Permission;
 use App\Models\Role;
-use App\Models\RolePermission;
 use App\Models\User;
-use App\Models\UserRole;
+use App\Services\GererUtilisateurService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
-use Illuminate\Support\Facades\DB;
 
+/**
+ * RBAC (rôles, permissions, comptes utilisateurs) - Étape 9 module 5.
+ * L'objet RBAC "gerer-utilisateur" couvre à la fois la configuration des
+ * droits d'un rôle et la gestion des comptes (renommer/activer/supprimer),
+ * exactement comme en legacy : un seul objet de permission pour tout le
+ * domaine, pas de Policy par modèle ici (Role et User sont tous les deux
+ * concernés, sans distinction de portée dans les données RBAC réelles).
+ */
 class GererUtilisateurController extends Controller
 {
-    //
-    public function __construct()
+    public function __construct(private GererUtilisateurService $gererUtilisateurService)
     {
-        $this->middleware("auth");
+        $this->middleware('auth');
     }
 
-    function index(){
-
-
-        if(!Auth::user()->isAuthorized("gerer-utilisateur","read")){
-
+    /**
+     * Matrice de lecture : objets x rôles.
+     */
+    public function index()
+    {
+        if (! Auth::user()->hasPermission('gerer-utilisateur', 'read')) {
             abort(403);
         }
 
-        $all_ressources = RolePermission::distinct()
-        ->select("object","definition_object")
-        ->get();
-
-
-
-        $all_roles = Role::all();
+        $all_roles = Role::orderBy('name')->get();
+        $catalogue = $this->objectsCatalog();
 
         $tab_roles_permissions = [];
 
-        foreach ($all_ressources as $key => $ressource) {
-
-            foreach ($all_roles as $key => $role) {
-
-                $operations = RolePermission::where("object",$ressource->object)
-                ->where("role_id",$role->id)
-                ->select("operation")
-                ->get();
-
-                $list_operations = [];
-
-                foreach ($operations as $key => $op) {
-
-                    $list_operations[] = $op->operation;
-                }
-
-                $tab_roles_permissions[$ressource->definition_object] [$role->name ]= implode(",",$list_operations);
-
+        foreach ($catalogue as $object => $infos) {
+            foreach ($all_roles as $role) {
+                $operations = $role->permissions()->where('object', $object)->pluck('operation');
+                $tab_roles_permissions[$infos['definition_object']][$role->name] = $operations->implode(',');
             }
         }
 
-
-
-        return view("admin.gerer-utilisateur.index-gerer-utilisateur",
-        compact("all_ressources","all_roles","tab_roles_permissions"));
-
+        return view('admin.gerer-utilisateur.index-gerer-utilisateur', compact('all_roles', 'tab_roles_permissions'));
     }
 
-
-    function createUserRightsForm(Request $request){
-
-        
-
-        if(!Auth::user()->isAuthorized("gerer-utilisateur","create")){
-
+    /**
+     * Formulaire de configuration des droits d'un rôle (création si le nom
+     * n'existe pas encore).
+     */
+    public function createUserRightsForm(Request $request)
+    {
+        if (! Auth::user()->hasPermission('gerer-utilisateur', 'create')) {
             abort(403);
         }
 
-        $all_ressources = RolePermission::distinct()
-        ->select("object","definition_object")
-        ->get();
+        $user_role_name = $request->input('intitule_role');
+        $role = null;
 
-
-        $user_role_name = $request->intitule_role;
-
-
-        $role = Role::where("name",$user_role_name)->first();
-
-        
-        if(!$role && !empty($user_role_name)){
-
-            $role = Role::create([
-                "name"=>$user_role_name
-            ]);
-
-
-            if(!$role){
-
-                abort(503);
-            }
-
-                //attribution des droits par defaut, le read sur tout
-
-                foreach ($all_ressources as $key => $resource) {
-
-                    // $res = RolePermission::where("object", $resource->object)->first();
-
-                    $permission = RolePermission::create([
-                        "object"=>$resource->object,
-                        "definition_object"=>$resource->definition_object,
-                        "operation"=>"read",
-                        "role_id"=>$role->id
-                    ]);
-                }
-
-
-
-
+        if ($user_role_name) {
+            $role = $this->gererUtilisateurService->createOrGetRole($user_role_name);
         }
 
-
-
-
+        $catalogue = $this->objectsCatalog();
         $permissions_role = [];
 
-        if($role){
+        if ($role) {
+            $operationsByObject = $role->permissions()->get()->groupBy('object');
 
-            foreach ($all_ressources as $key => $resource) {
-    
-                $permissions_sur_ressource =RolePermission::where("object",$resource->object)
-                ->where("role_id", $role->id)->get();
-    
-                $operations = [];
-    
-                foreach ($permissions_sur_ressource as $key => $perm) {
-                    $operations[] = $perm->operation;
-                }
-    
-                $permissions_role[$resource->object."#".$resource->definition_object] = $operations;
-
+            foreach ($catalogue as $object => $infos) {
+                $permissions_role["{$object}#{$infos['definition_object']}"] = $operationsByObject
+                    ->get($object, collect())
+                    ->pluck('operation')
+                    ->all();
             }
-
         }
 
-        $all_roles = Role::all();
+        $all_roles = Role::orderBy('name')->get();
 
-
-        return view("admin.gerer-utilisateur.create-user-rights",
-        compact("all_ressources","all_roles","user_role_name","permissions_role"));
-
+        return view('admin.gerer-utilisateur.create-user-rights', compact('all_roles', 'user_role_name', 'permissions_role'));
     }
 
+    /**
+     * Enregistre l'ensemble des droits d'un rôle (remplacement complet à
+     * partir des cases cochées, comme en legacy) - corrige au passage la
+     * vérification de permission (legacy ne vérifiait que "read" sur une
+     * action d'écriture, cf. la découverte "edit" du module 1).
+     */
+    public function sauvegarderDroitsUtilisateur(SauvegarderDroitsRoleRequest $request)
+    {
+        $role = Role::where('name', $request->validated('intitule_role'))->firstOrFail();
 
+        $this->gererUtilisateurService->syncRolePermissions($role, $request->objectOperationPairs());
 
-/**
- * Renvoie Reponse Json Ajax
- */
-    function mettreEnSessionDroitClique(Request $request){
-
-        $role_name = $request->role_name;
-        $object = $request->object;
-        $object_definition = $request->object_definition;
-        $right = $request->right;
-        $etat_clique = $request->etat_clique;
-
-        $bouton_coche = ($etat_clique =="true")?true:false;
-        
-        
-        $tab_rights_role = []; //tableau qui contient la liste des droits pour ce rôle
-        
-        if(session()->has("tab_rights_role")){
-            
-            $tab_rights_role = session()->get("tab_rights_role");
-        }
-        else{
-
-            // dd("jesuisi ici");
-        }
-
-
-        if(array_key_exists($object, $tab_rights_role)){
-
-            $old_rights = $tab_rights_role[$object];
-
-            if($bouton_coche){ //le bouton est donc coché
-
-                if(!in_array($right, $old_rights)){
-
-                    $old_rights[] = $right;
-                }
-            }
-            else{
-                if (($key = array_search($right, $old_rights)) !== false) {
-                    unset($old_rights[$key]);
-                }
-            }
-
-            $tab_rights_role[$object] = $old_rights;
-        }
-        else
-        {
-            $tab_rights_role[$object]=[$right];
-        }
-
-
-        session()->put("tab_rights_role",$tab_rights_role);
-
-
-      
-
-        return response()->json([
-            "message"=>"ok",
-            "tab_rights_role"=>session()->get("tab_rights_role",$tab_rights_role)
-
+        return redirect()->route('createUserRightsForm', ['intitule_role' => $role->name])->with([
+            'message' => 'Profil bien configuré',
+            'code_erreur' => 0,
         ]);
     }
 
-
-
-    function reinitialiserDroits(Request $request){
-
-        session()->forget("tab_rights_role");
-
-        return 1;
+    /**
+     * Le mécanisme de pré-visualisation en session des cases cochées était
+     * déjà désactivé côté JS (gestionnaire commenté) avant cette réécriture -
+     * conservé comme simple action bouton "Réinitialiser" (recharge la page
+     * sans rien sauvegarder), pour ne pas casser ce bouton.
+     */
+    public function reinitialiserDroits(Request $request)
+    {
+        return response()->json(['message' => 'ok']);
     }
 
-
-    // /**
-    //  *
-    //  */
-    // function sauvegarderDroitsUtilisateur(Request $request){
-
-
-    //     if(!Auth::user()->isAuthorized("gerer-utilisateur","read")){
-
-    //         abort(403);
-    //     }
-
-      
-    //     // dd( session()->get("tab_rights_role"));
-    //     // $tab_rights_role = $request->except(["intitule_role",'_token']);
-    //     // dd($tab_rights_role);
-
-    //     if(!session()->has("tab_rights_role")){
-            
-
-    //         return redirect()->route("createUserRightsForm")->with([
-    //             "message"=>"Veuillez définir d'abord les droits avant de chercher à enregistrer",
-    //             "code_erreur"=>1
-    //         ]);
-    //     }
-    //     else{
-
-    //         $role = $request->intitule_role;
-
-
-    //         if(!$role || $role == ""){
-
-
-    //             return redirect()->route("createUserRightsForm")->with([
-    //                 "message"=>"Veuillez choisir d'abord le profil à configurer dans la liste des rôles",
-    //                 "code_erreur"=>1
-    //             ]);
-
-    //         }
-
-    //         $rol_bdd = Role::where("name",$role)->first();
-
-    //         //on va d'abord supprimer les anciens droits sauf les read pour ce rôle avant d'enregistrer les nouveaux
-
-    //         DB::table('role_permissions')
-    //         ->where("role_id",$rol_bdd->id)
-    //         ->whereIn("operation",["create,edit, delete"])
-    //         ->delete();
-
-
-    //         // $tab_rights_role = session()->get("tab_rights_role");
-
-    //         $tab_rights_role = $request->except(["intitule_role",'_token']);
-
-    //         foreach ($tab_rights_role as $object => $tab_rights) {
-
-
-
-    //             $object_bdd = RolePermission::where("object", $object)->first();
-
-
-    //             foreach ($tab_rights as $key => $right) {
-
-    //                 RolePermission::create([
-    //                         "object"=>$object,
-    //                         "definition_object"=>$object_bdd->definition_object,
-    //                         "operation"=>$right,
-    //                         "role_id"=>$rol_bdd->id
-    //                 ]);
-    //             }
-
-    //         }
-
-    //     }
-
-    //     session()->forget("tab_rights_role");
-
-    //     return redirect()->route("createUserRightsForm",["intitule_role"=>ucfirst($rol_bdd->name)])->with([
-    //         "message"=>"Profil bien configuré",
-    //         "code_erreur"=>0
-    //     ]);
-    // }
-
-    /**
-     *
-     */
-    function sauvegarderDroitsUtilisateur(Request $request){
-
-
-        if(!Auth::user()->isAuthorized("gerer-utilisateur","read")){
-
+    public function listUtilisateur()
+    {
+        if (! Auth::user()->hasPermission('gerer-utilisateur', 'read')) {
             abort(403);
         }
 
-      
-        // dd( session()->get("tab_rights_role"));
-        $tab_rights_role = $request->except(["intitule_role",'_token']);
-        // dd($tab_rights_role);
+        $all_users = User::with('roles')->orderBy('name')->get();
 
-       
-
-
-        if(!$tab_rights_role){
-            
-
-            return redirect()->route("createUserRightsForm")->with([
-                "message"=>"Veuillez définir d'abord les droits avant de chercher à enregistrer",
-                "code_erreur"=>1
-            ]);
-        }
-        else{
-
-            $role = $request->intitule_role;
-
-
-
-            if(!$role || $role == ""){
-
-
-                return redirect()->route("createUserRightsForm")->with([
-                    "message"=>"Veuillez choisir d'abord le profil à configurer dans la liste des rôles",
-                    "code_erreur"=>1
-                ]);
-
-            }
-
-            $rol_bdd = Role::where("name",$role)->first();
-
-
-            //on va d'abord supprimer les anciens droits sauf les read pour ce rôle avant d'enregistrer les nouveaux
-
-            // $suppr = DB::table('role_permissions')
-            // ->where("role_id",$rol_bdd->id)
-            // ->whereIn("operation",["create,edit, delete"])
-            // ->delete();
-
-            $suppr = RolePermission::where("role_id",$rol_bdd->id)->delete();
-
-
-
-            // $tab_rights_role = session()->get("tab_rights_role");
-
-            // $tab_rights_role = $request->except(["intitule_role",'_token']);
-
-            foreach ($tab_rights_role as $object_operation => $on) {
-
-                $tab_object_operation = explode("#",$object_operation);
-
-                $object = $tab_object_operation[0];
-                $right = $tab_object_operation[1];
-
-
-                $object_bdd = RolePermission::where("object", $object)->first();
-
-                
-                RolePermission::create([
-                    "object"=>$object,
-                    "definition_object"=>$object_bdd->definition_object,
-                    "operation"=>$right,
-                    "role_id"=>$rol_bdd->id
-            ]);
-
-
-                // foreach ($tab_rights as $key => $right) {
-
-                //     RolePermission::create([
-                //             "object"=>$object,
-                //             "definition_object"=>$object_bdd->definition_object,
-                //             "operation"=>$right,
-                //             "role_id"=>$rol_bdd->id
-                //     ]);
-                // }
-
-            }
-
-        }
-
-        session()->forget("tab_rights_role");
-
-        return redirect()->route("createUserRightsForm",["intitule_role"=>ucfirst($rol_bdd->name)])->with([
-            "message"=>"Profil bien configuré",
-            "code_erreur"=>0
-        ]);
+        return view('admin.gerer-utilisateur.list-utilisateur', compact('all_users'));
     }
 
-
-
-
-    function listUtilisateur(){
-
-        if(!Auth::user()->isAuthorized("gerer-utilisateur","read")){
-
-            abort(403);
+    public function attribuerDroitUtilisateur(Request $request)
+    {
+        if (! Auth::user()->hasPermission('gerer-utilisateur', 'edit')) {
+            return response()->json(['message' => 'non_ok'], 403);
         }
 
-        $all_users = User::with([
-            "roles"
-        ])
-        ->where('archive',"non")
-        ->get();
+        $user = User::find($request->input('user_id'));
 
-        return view("admin.gerer-utilisateur.list-utilisateur", compact("all_users"));
+        if (! $user) {
+            return response()->json(['message' => 'non_ok'], 404);
+        }
+
+        $this->gererUtilisateurService->assignRole($user, (int) $request->input('role_id'));
+
+        return response()->json(['message' => 'ok']);
+    }
+
+    public function retirerRoleUtilisateur(Request $request)
+    {
+        if (! Auth::user()->hasPermission('gerer-utilisateur', 'edit')) {
+            return response()->json(['message' => 'non_ok'], 403);
+        }
+
+        $user = User::find($request->input('user_id'));
+
+        if (! $user) {
+            return response()->json(['message' => 'non_ok'], 404);
+        }
+
+        $this->gererUtilisateurService->removeRole($user, (int) $request->input('role_id'));
+
+        return response()->json(['message' => 'ok']);
+    }
+
+    public function modifierNomUtilisateur(Request $request)
+    {
+        if (! Auth::user()->hasPermission('gerer-utilisateur', 'edit')) {
+            return response()->json(['message' => 'non_ok'], 403);
+        }
+
+        $user = User::find($request->input('user_id'));
+
+        if (! $user) {
+            return response()->json(['message' => 'non_ok'], 404);
+        }
+
+        $this->gererUtilisateurService->renameUser($user, (string) $request->input('user_name'));
+
+        return response()->json(['message' => 'ok']);
     }
 
     /**
-     * Attribuer un droit à un utilisateur
+     * Un utilisateur ne peut pas désactiver son propre compte via ce
+     * panneau - garde-fou absent en legacy, mais un blocage accidentel de
+     * tous les comptes admin serait difficile à rattraper sans accès direct
+     * à la base.
      */
-
-    function attribuerDroitUtilisateur(Request $request){
-
-        $user_id = $request->user_id;
-        $role_id = $request->role_id;
-
-        $user_role = UserRole::updateOrCreate([
-            "user_id"=>$user_id,
-            "role_id"=>$role_id
-        ]);
-
-        return response()->json([
-            "message"=>"ok"
-        ]);
-    }
-
-
-    /**
-     * retirer un rôle à un utilisateur
-     */
-
-    function retirerRoleUtilisateur(Request $request){
-
-        $user_id = $request->user_id;
-        $role_id = $request->role_id;
-
-        $user_role_deleted = DB::table('user_roles')
-        ->where("role_id",$role_id)
-        ->where("user_id",$user_id)
-        ->delete();
-
-        return response()->json([
-            "message"=> $user_role_deleted> 0 ?"ok":"non_ok"
-        ]);
-    }
-
-
-    /**
-     * Modifier le ,om d'un utilisateur
-     */
-
-    function modifierNomUtilisateur(Request $request){
-
-        $user_id = $request->user_id;
-        $user_name = $request->user_name;
-
-        $user = User::find($user_id);
-
-        if($user){
-
-            $user->name = $user_name;
-            $user->save();
+    public function desactiverOuActiverCompteUtilisateur(Request $request)
+    {
+        if (! Auth::user()->hasPermission('gerer-utilisateur', 'edit')) {
+            return response()->json(['message' => 'non_ok'], 403);
         }
 
-        return response()->json([
-            "message"=> "ok"
-        ]);
-    }
+        $user = User::find($request->input('user_id'));
 
-
-    /**
-     * Désactiver ou activer le compte d'un utilisateur
-     */
-
-    function desactiverOuActiverCompteUtilisateur(Request $request){
-
-        $user_id = $request->user_id;
-
-        $user = User::find($user_id);
-
-        if($user){
-
-            $etat_actuel = $user->active;
-
-            $user->active = ($etat_actuel=="oui")?"non":"oui";
-            $user->save();
+        if (! $user || $user->id === Auth::id()) {
+            return response()->json(['message' => 'non_ok'], $user ? 422 : 404);
         }
 
-        return response()->json([
-            "message"=> "ok"
-        ]);
+        $this->gererUtilisateurService->toggleActive($user);
+
+        return response()->json(['message' => 'ok']);
     }
 
-
-    /**
-     * Supprimer le compte d'un utilisateur
-     */
-
-    function supprimerCompteUtilisateur(Request $request){
-
-        $user_id = $request->user_id;
-
-        $user = User::find($user_id);
-
-        if($user){
-
-            $user->archive = "oui";
-
-            $user->save();
+    public function supprimerCompteUtilisateur(Request $request)
+    {
+        if (! Auth::user()->hasPermission('gerer-utilisateur', 'delete')) {
+            return response()->json(['message' => 'non_ok'], 403);
         }
 
-        return response()->json([
-            "message"=> "ok"
+        $user = User::find($request->input('user_id'));
+
+        if (! $user || $user->id === Auth::id()) {
+            return response()->json(['message' => 'non_ok'], $user ? 422 : 404);
+        }
+
+        $this->gererUtilisateurService->deleteAccount($user);
+
+        return response()->json(['message' => 'ok']);
+    }
+
+    private function objectsCatalog(): \Illuminate\Support\Collection
+    {
+        return Permission::orderBy('object')->get()->groupBy('object')->map(fn ($rows) => [
+            'definition_object' => $rows->first()->definition_object,
+            'operations' => $rows->pluck('operation')->all(),
         ]);
     }
 }

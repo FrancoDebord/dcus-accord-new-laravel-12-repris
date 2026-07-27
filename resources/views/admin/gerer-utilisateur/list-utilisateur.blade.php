@@ -13,7 +13,7 @@
 
             <div class="col-12 ">
 
-                @if (Auth::user()->isAuthorized('gerer-utilisateur', 'create'))
+                @if (Auth::user()->hasPermission('gerer-utilisateur', 'create'))
 
                     {{-- <a href="{{ route("register") }}" class="btn btn-primary float-right" >
 
@@ -61,7 +61,7 @@
                                             <tr>
 
                                                 <td>
-                                                    <i class="fa {{ $user->active=="oui"?"fa-check bg-green":"fa-times bg-danger text-white" }}"></i>
+                                                    <i class="fa {{ $user->active ? "fa-check bg-green" : "fa-times bg-danger text-white" }}"></i>
                                                 </td>
                                                 <td>
 
@@ -75,7 +75,7 @@
                                                         </div>
 
 
-                                                            @if(Auth::user()->isAuthorized("gerer-utilisateur","edit"))
+                                                            @if(Auth::user()->hasPermission("gerer-utilisateur","edit"))
 
                                                             <div class="col-3">
                                                                 <a href="#" class="btn btn-outline-success pull-right btn-sm btn-modifier-user-name" data-toggle="tooltip" title="Modifier le nom de cet utilisateur" data-user="{{ $user->id }}" data-user-name="{{ $user->name }}" style="font-size: 0.8em"  >
@@ -103,13 +103,13 @@
 
                                                                         <div class="col-9">
 
-                                                                            <a href="{{ route("createUserRightsForm",["intitule_role"=> ucfirst($role->name)]) }}">
+                                                                            <a href="{{ route("createUserRightsForm",["intitule_role"=> $role->name]) }}">
                                                                                 {{ ucfirst($role->name) }}
                                                                             </a>
                                                                         </div>
 
 
-                                                                            @if(Auth::user()->isAuthorized("gerer-utilisateur","edit"))
+                                                                            @if(Auth::user()->hasPermission("gerer-utilisateur","edit"))
 
                                                                             <div class="col-3">
                                                                                 <a href="#" class="btn btn-outline-danger pull-right btn-sm btn-retirer-droit" data-user="{{ $user->id }}" data-user-name="{{ $user->name }}" data-role="{{ $role->id }}" data-role-name="{{ ucfirst($role->name) }}" style="font-size: 0.8em"  >
@@ -127,7 +127,7 @@
 
                                                 </td>
                                                 <td>
-                                                    @if(Auth::user()->isAuthorized("gerer-utilisateur","edit"))
+                                                    @if(Auth::user()->hasPermission("gerer-utilisateur","edit"))
 
                                                         <a href="#" class="btn btn-outline-primary mt-2 pull-right btn-attribuer-role btn-sm" data-user="{{ $user->id }}" data-user-name="{{ $user->name }}" style="font-size: 0.8em">
                                                             <i class="fa fa-plus-circle">&nbsp;</i>
@@ -137,11 +137,11 @@
 
                                                 <td>
 
-                                                    @if(Auth::user()->isAuthorized("gerer-utilisateur","delete"))
+                                                    @if(Auth::user()->hasPermission("gerer-utilisateur","delete"))
 
                                                         <a href="#" class="btn btn-outline-warning mt-2  btn-activer-desactiver-compte btn-sm" data-user="{{ $user->id }}" data-user-name="{{ $user->name }}" style="font-size: 0.8em">
                                                             <i class="fa fa-edit">&nbsp;</i>
-                                                            {{ $user->active == "oui"?"Désactver":"Activer" }}
+                                                            {{ $user->active ? "Désactiver" : "Activer" }}
                                                         </a>
 
                                                         &nbsp;
