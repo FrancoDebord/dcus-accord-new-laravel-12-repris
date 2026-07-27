@@ -3,19 +3,17 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
-
+use App\Http\Requests\Admin\Projets\ParticipantRequest;
 use App\Models\Participants;
-use Illuminate\Http\Request;
-use App\Http\Requests\EnregistrerParticipantRequest;
-use App\Http\Requests\ModifierParticipantRequest;
 use Illuminate\Support\Facades\Auth;
 
 class ParticipantsController extends Controller
 {
     public function __construct()
     {
-        $this->middleware("auth");
+        $this->middleware('auth');
     }
+
     /**
      * Display a listing of the resource.
      *
@@ -23,16 +21,13 @@ class ParticipantsController extends Controller
      */
     public function index()
     {
-        if (!Auth::user()->isAuthorized("admin","read")){
-
+        if (! Auth::user()->hasPermission('admin', 'read')) {
             abort(403);
         }
 
-        $list_participant =  Participants::all();
+        $list_participant = Participants::all();
 
-        // dd($list_participant);
-        return view("admin.participant.index-participant", compact("list_participant"));
-
+        return view('admin.participant.index-participant', compact('list_participant'));
     }
 
     /**
@@ -42,106 +37,86 @@ class ParticipantsController extends Controller
      */
     public function create()
     {
-        if (!Auth::user()->isAuthorized("participant","create")){
-
+        if (! Auth::user()->can('create', [Participants::class, Participants::class])) {
             abort(403);
         }
 
-        $participant = new Participants;
-        return view("admin.participant.create-participant", compact("participant"));
+        $participant = new Participants();
 
-
+        return view('admin.participant.create-participant', compact('participant'));
     }
 
     /**
      * Store a newly created resource in storage.
      *
-     * @param  \Illuminate\Http\Request  $request
+     * @param  \App\Http\Requests\Admin\Projets\ParticipantRequest  $request
      * @return \Illuminate\Http\Response
      */
-    public function store(EnregistrerParticipantRequest $request)
+    public function store(ParticipantRequest $request)
     {
+        Participants::create($request->validated());
 
-        if (!Auth::user()->isAuthorized("participant","create")){
-
-            abort(403);
-        }
-
-
-        $participant = Participants::create($request->all());
-
-
-        return redirect()->route("participant.create")->with("message","Participant bien enregistré...");
+        return redirect()->route('participant.create')->with('message', 'Participant bien enregistré...');
     }
 
     /**
      * Display the specified resource.
      *
-     * @param  \App\Models\Participants  $participants
+     * @param  \App\Models\Participants  $participant
      * @return \Illuminate\Http\Response
      */
-    public function show( $id)
+    public function show(Participants $participant)
     {
-        if (!Auth::user()->isAuthorized("participant","read")){
-
+        if (! Auth::user()->hasPermission('participant', 'read')) {
             abort(403);
         }
 
-
-        $participant = Participants::find($id);
-
-        return view("admin.participant.show-participant",compact("participant"));
+        return view('admin.participant.show-participant', compact('participant'));
     }
 
     /**
      * Show the form for editing the specified resource.
      *
-     * @param  \App\Models\Participants  $participants
+     * @param  \App\Models\Participants  $participant
      * @return \Illuminate\Http\Response
      */
-    public function edit($id)
+    public function edit(Participants $participant)
     {
-        if (!Auth::user()->isAuthorized("participant","edit")){
-
+        if (! Auth::user()->can('update', $participant)) {
             abort(403);
         }
 
-
-       $participant = Participants::find($id);
-        return view("admin.participant.create-participant", compact("participant"));
-
+        return view('admin.participant.create-participant', compact('participant'));
     }
 
     /**
      * Update the specified resource in storage.
      *
-     * @param  \Illuminate\Http\Request  $request
-     * @param  \App\Models\Participants  $participants
+     * @param  \App\Http\Requests\Admin\Projets\ParticipantRequest  $request
+     * @param  \App\Models\Participants  $participant
      * @return \Illuminate\Http\Response
      */
-    public function update(ModifierParticipantRequest $request,$id)
+    public function update(ParticipantRequest $request, Participants $participant)
     {
+        $participant->update($request->validated());
 
-        if (!Auth::user()->isAuthorized("participant","edit")){
-
-            abort(403);
-        }
-
-       $participant = Participants::find($id);
-       $participant = $participant->update($request->all());
-       return redirect()->route("participant.create")->with("message","Modification effectuée avec succès..");
-
-
+        return redirect()->route('participant.create')->with('message', 'Modification effectuée avec succès...');
     }
 
     /**
      * Remove the specified resource from storage.
      *
-     * @param  \App\Models\Participants  $participants
+     * @param  \App\Models\Participants  $participant
      * @return \Illuminate\Http\Response
      */
-    public function destroy(Participants $participants)
+    public function destroy(Participants $participant)
     {
-        //
+        if (! Auth::user()->can('delete', $participant)) {
+            abort(403);
+        }
+
+        $participant->delete();
+
+        return response()->json(['code_erreur' => 0]);
     }
 }

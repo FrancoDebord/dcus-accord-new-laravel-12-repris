@@ -15,13 +15,13 @@ Gestion des participants
 
             <div class="col-12 ">
 
-              @if (Auth::user()->isAuthorized('participant', 'create'))
+              @can('create', [App\Models\Participants::class, App\Models\Participants::class])
 
                   <a href="{{ route("participant.create") }}" class="btn btn-primary float-right">
 
                           <i class="fa fa-user-plus">&nbsp;</i> Ajouter un participant
                   </a>
-              @endif
+              @endcan
             </div>
         </div>
 
@@ -42,7 +42,6 @@ Gestion des participants
                 </thead>
                 <tbody>
 
-
                     @forelse ($list_participant as $unparticipant)
                     <tr class="ligne-tableau-participant" data-id-participant="{{ $unparticipant->id }}">
                         <th scope="row">{{ $unparticipant->id }}</th>
@@ -50,35 +49,33 @@ Gestion des participants
                         <td>{{ $unparticipant->civilite}}</td>
 
                          <td nowrap class="text-center" >
-                              
-                              @if (Auth::user()->isAuthorized('participant', 'edit'))
 
+                              @can('update', $unparticipant)
                                   <a href="{{ route("participant.edit",$unparticipant->id) }}" class="btn btn-sm bg-orange " data-toggle="tooltip" title="Modifier cet participant">
                                       <i class="fa fa-edit"></i>
                                   </a>
-                              @endif
-                              
-                              @if (Auth::user()->isAuthorized('participant', 'delete'))
+                              @endcan
 
-                                <a href="#" class="btn btn-sm bg-red btn-supprimer-participant" data-id-participant="{{ $unparticipant->id }}" data-toggle="tooltip" title="Supprimer cet participant">
+                              @can('delete', $unparticipant)
+                                <a href="#" class="btn btn-sm bg-red btn-supprimer-participant" data-id="{{ $unparticipant->id }}"
+                                    data-delete-url="{{ route('participant.destroy', $unparticipant->id) }}"
+                                    data-redirect="{{ route('participant.index') }}"
+                                    data-toggle="tooltip" title="Supprimer cet participant">
                                     <i class="fa fa-trash"></i>
                                 </a>
-                              @endif
-                              
-                              @if (Auth::user()->isAuthorized('participant', 'read'))
+                              @endcan
 
+                              @if (Auth::user()->hasPermission('participant', 'read'))
                                   <a href="{{ route("participant.show",$unparticipant->id) }}" class="btn btn-sm bg-green " data-toggle="tooltip" title="Visualiser le participant">
                                       <i class="fa fa-eye"></i>
                                   </a>
                               @endif
-                              
+
                          </td>
                       </tr>
                     @empty
 
-
                     @endforelse
-                    {{-- {{ $list_participant->links() }} --}}
                 </tbody>
 
                 <tfoot>
@@ -98,4 +95,3 @@ Gestion des participants
 </section>
 
 @endsection
-

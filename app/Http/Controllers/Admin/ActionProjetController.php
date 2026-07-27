@@ -3,24 +3,18 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
-
-use App\Models\AccordCooperation;
+use App\Http\Requests\Admin\Projets\ActionProjetRequest;
 use App\Models\ActionProjet;
 use App\Models\ObjectifSpecifique;
-use App\Models\Projet;
-use App\Models\TacheActivite;
-use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
-use Illuminate\Support\Facades\DB;
 
 class ActionProjetController extends Controller
 {
-
-
-    function __construct()
+    public function __construct()
     {
-        $this->middleware("auth");
+        $this->middleware('auth');
     }
+
     /**
      * Display a listing of the resource.
      *
@@ -28,164 +22,118 @@ class ActionProjetController extends Controller
      */
     public function index()
     {
-        if (!Auth::user()->isAuthorized("admin","read")){
-
+        if (! Auth::user()->hasPermission('admin', 'read')) {
             abort(403);
         }
 
+        $list_actions = ActionProjet::with(['objectifSpecifique.projet'])->orderBy('created_at', 'desc')->get();
 
-        $all_accords=[];
-        $all_projets=[];
-
-
-        if(Auth::user()->portee_vue == "universite" && Auth::user()->universite_id != 0){
-
-            $all_accords = AccordCooperation::
-            whereIn("partenaire_beninois_id", explode(",",Auth::user()->universite_id))
-            ->get();
-
-
-            $all_projets = Projet::
-            join("accord_cooperations","projets.accord_cooperation_id","=","accord_cooperations.id")
-            ->whereIn("accord_cooperations.partenaire_beninois_id",explode(",",Auth::user()->universite_id));
-
-        }
-        else{
-
-            $all_accords = AccordCooperation::all();
-            $all_projets = Projet::all();
-
-        }
-
-
-        if(session()->has("id_projet")){
-
-            $id_projet = session()->get("id_projet");
-
-            $list_objectifs_specifiques_actions = ObjectifSpecifique::with("listeActionsObjectifSpecifique")
-            ->where("projet_id",$id_projet)
-            ->get();
-
-            session()->put("list_objectifs_specifiques_actions",$list_objectifs_specifiques_actions);
-        }
-
-        $list_actions = [];
-        return view("admin.actions-projet.index-actions-projet",compact("all_projets","list_actions","all_accords"));
-
+        return view('admin.actions-projet.index-actions-projet', compact('list_actions'));
     }
 
     /**
      * Show the form for creating a new resource.
      *
+     * @param  \Illuminate\Http\Request  $request
      * @return \Illuminate\Http\Response
      */
-    public function create()
+    public function create(\Illuminate\Http\Request $request)
     {
-        //
+        if (! Auth::user()->can('create', [ActionProjet::class, ActionProjet::class])) {
+            abort(403);
+        }
+
+        $action = new ActionProjet();
+        $list_objectifs = ObjectifSpecifique::with('projet')->orderBy('intitule')->get();
+        $objectifSelectionne = $request->integer('objectif_specifique_id') ?: null;
+
+        return view('admin.actions-projet.create-actions-projet', compact('action', 'list_objectifs', 'objectifSelectionne'));
     }
 
     /**
      * Store a newly created resource in storage.
      *
-     * @param  \Illuminate\Http\Request  $request
+     * @param  \App\Http\Requests\Admin\Projets\ActionProjetRequest  $request
      * @return \Illuminate\Http\Response
      */
-    public function store(Request $request)
+    public function store(ActionProjetRequest $request)
     {
-        //
+        $action = ActionProjet::create($request->validated());
+
+        return redirect()->route('actions.show', $action->id)->with('message', 'Action bien enregistrée...');
     }
 
     /**
      * Display the specified resource.
      *
-     * @param  int  $id
+     * @param  \App\Models\ActionProjet  $action
      * @return \Illuminate\Http\Response
      */
-    public function show($id)
+    public function show(ActionProjet $action)
     {
-        if (!Auth::user()->isAuthorized("actions","read")){
-
+        if (! Auth::user()->hasPermission('actions', 'read')) {
             abort(403);
         }
 
+        $action->load(['objectifSpecifique.projet.accord', 'activites']);
 
-        $action = ActionProjet::with([
-
-            "objectifSpecifiqueConcerne", "objectifSpecifiqueConcerne.projetConcerne",
-            "objectifSpecifiqueConcerne.projetConcerne.accordConcerne","listeActivites"
-
-        ])->find($id);
-
-
-
-        $autres_actions_similaires = [];
-
-        if($action){
-
-            $autres_actions_similaires = ActionProjet::with(
-                [
-                    "objectifSpecifiqueConcerne", "objectifSpecifiqueConcerne.projetConcerne",
-                    "objectifSpecifiqueConcerne.projetConcerne.accordConcerne","listeActivites"
-                ]
-            )->where("objectif_specifique_id",$action->objectif_specifique_id)
-            ->where("id","<>", $action->id)
+        $autres_actions_similaires = ActionProjet::where('objectif_specifique_id', $action->objectif_specifique_id)
+            ->where('id', '!=', $action->id)
             ->get();
 
+        $taches = \App\Models\TacheActivite::whereHas('activite', fn ($q) => $q->where('action_obj_specifique_id', $action->id));
+        $pourcentage_execution = round($taches->avg('pourcentage_execution') ?? 0, 2);
+        $etat_execution = $pourcentage_execution < 100 ? 'En cours' : 'Terminé';
 
-            $pourcentage_execution = DB::table('tache_activites')
-            ->join("activite_relatives_actions","activite_relatives_actions.id","=","tache_activites.activite_obj_spec_id")
-            ->join("actions_obj_specifiques","actions_obj_specifiques.id","=","activite_relatives_actions.actions_obj_specifique_id")
-            ->where("actions_obj_specifique_id",$action->id)
-            ->avg("pourcentage_execution");
-
-
-            $etat_execution = $pourcentage_execution < 100 ? "En cours ":"Terminé";
-
-
-            $action->pourcentage_execution=round($pourcentage_execution,2);
-            $action->etat_execution=$etat_execution;
-
-
-            $action->objectifSpecifiqueConcerne = $action->objectifSpecifiqueConcerne()->get()[0];
-
-        }
-
-        return view("admin.actions-projet.show-actions-projet", compact("autres_actions_similaires","action"));
-
-
+        return view('admin.actions-projet.show-actions-projet', compact('action', 'autres_actions_similaires', 'pourcentage_execution', 'etat_execution'));
     }
 
     /**
      * Show the form for editing the specified resource.
      *
-     * @param  int  $id
+     * @param  \App\Models\ActionProjet  $action
      * @return \Illuminate\Http\Response
      */
-    public function edit($id)
+    public function edit(ActionProjet $action)
     {
-        //
+        if (! Auth::user()->can('update', $action)) {
+            abort(403);
+        }
+
+        $list_objectifs = ObjectifSpecifique::with('projet')->orderBy('intitule')->get();
+        $objectifSelectionne = $action->objectif_specifique_id;
+
+        return view('admin.actions-projet.create-actions-projet', ['action' => $action, 'list_objectifs' => $list_objectifs, 'objectifSelectionne' => $objectifSelectionne]);
     }
 
     /**
      * Update the specified resource in storage.
      *
-     * @param  \Illuminate\Http\Request  $request
-     * @param  int  $id
+     * @param  \App\Http\Requests\Admin\Projets\ActionProjetRequest  $request
+     * @param  \App\Models\ActionProjet  $action
      * @return \Illuminate\Http\Response
      */
-    public function update(Request $request, $id)
+    public function update(ActionProjetRequest $request, ActionProjet $action)
     {
-        //
+        $action->update($request->validated());
+
+        return redirect()->route('actions.show', $action->id)->with('message', 'Action bien mise à jour...');
     }
 
     /**
      * Remove the specified resource from storage.
      *
-     * @param  int  $id
+     * @param  \App\Models\ActionProjet  $action
      * @return \Illuminate\Http\Response
      */
-    public function destroy($id)
+    public function destroy(ActionProjet $action)
     {
-        //
+        if (! Auth::user()->can('delete', $action)) {
+            abort(403);
+        }
+
+        $action->delete();
+
+        return response()->json(['code_erreur' => 0]);
     }
 }

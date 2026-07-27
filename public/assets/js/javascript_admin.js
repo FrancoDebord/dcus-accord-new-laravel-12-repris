@@ -880,9 +880,9 @@ $(function(e) {
                 });
 
 
-                $.post(app_url + "admin/ajax/supprimerProjet", { id_projet }, function(data, status) {
+                $.post(app_url + "admin/projet/" + id_projet, { _method: "DELETE" }, function(data, status) {
 
-                    alertify.success(data.message)
+                    alertify.success("Projet supprimé...")
                     $(".ligne-tableau-projet[data-id-projet='" + id_projet + "']").hide(500);
                 }, "json");
 
@@ -1218,55 +1218,12 @@ $(function(e) {
 
 
     /**
-     * Supprimer objectif spécifique depuis la base de données
+     * Suppression d'un objectif spécifique : gérée par
+     * javascript_projets_v2.js (Étape 9 module 4) depuis que
+     * ObjectifSepcifiqueController::destroy() fait un vrai delete Policy-
+     * protégé - l'ancien point d'entrée AJAX ci-dessus a été retiré pour
+     * éviter un double gestionnaire sur le même bouton.
      */
-
-
-    $(document).on("click",".btn-supprimer-objectif-specifique",function(e){
-
-        e.preventDefault();
-
-        var objectif_specifique_id = $(this).data("id-objectif-specifique");
-
-        var parent_tr = $(this).parents("tr");
-
-        alertify.confirm('Confirmation', 'Êtes-vous sûr de vouloir supprimer cet objectif spécifique ? Il sera supprimé avec les actions qui vont avec..',
-
-                function() {
-
-                    $.ajaxSetup({
-                        headers: {
-                            'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
-                        }
-                    });
-
-                    $.post(app_url + "admin/ajax/supprimerObjectifSpecifiqueFromBaseDeDonnees", { objectif_specifique_id }, function(data, status) {
-
-
-                        if(data.code_erreur ==1){
-
-                            alertify.error(data.message);
-                        }
-                        else{
-
-                            alertify.success(data.message);
-
-                            parent_tr.hide(500);
-
-                        }
-                    },"json");
-
-                }
-
-                ,
-                function() {
-
-                    alertify.error("Suppression abandonnéee...");
-
-                });
-
-
-    });
 
 
 

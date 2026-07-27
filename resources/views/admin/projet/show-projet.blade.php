@@ -3,8 +3,6 @@
 @section('header-title')
     Informations sur le projet
 @endsection
-
-
 @section('title')
     Informations sur le projet
 @endsection
@@ -17,592 +15,208 @@
 
             <div class="row mb-2 mtop-20">
                 <div class="col-12">
-
-                  <a href="{{ route("projet.index") }}" class="btn btn-primary">Retour</a>
+                    <a href="{{ route('projet.index') }}" class="btn btn-primary">Retour</a>
                 </div>
             </div>
-
 
             <div class="row">
                 <div class="col-12">
                     <div class="card">
-
-                        
-
                         <div class="card-header d-flex align-items-center">
-                            <h3 class="h4">Détails des infos sur le projet  :
-                                <span class="badge-warning p-2">{{ $projet ? $projet->intitule_projet :" Projet inexistant"}} </span>
-                                &nbsp;
-
-                                @if (Auth::user()->isAuthorized('projet', 'edit'))
-
-                                    <a href="{{ route("projet.edit",$projet->id) }}" class="btn btn-outline-warning btn-sm btn-edit-intitule-projet "
-                                        data-id-projet="{{ $projet->id }}"
-                                        data-intitule-projet="{{ $projet->intitule_projet }}" data-toggle="tooltip"
-                                        title="modifier l'intitulé de ce projet">
-                                        <i class="fa fa-edit"></i>
-                                    </a>
-                                @endif
-
-
-                                @if (Auth::user()->isAuthorized('projet', 'read'))
-                                    &nbsp;
-                                    <a href="{{ route("genererPDFProjet",["id_projet"=>$projet->id]) }}" class="btn btn-outline-warning btn-sm  "
-                                        target="_blank"
-                                        data-id-projet="{{ $projet->id }}"
-                                        data-intitule-projet="{{ $projet->intitule_projet }}" data-toggle="tooltip"
-                                        title="Imprimer ce projet">
-                                        <i class="fa fa-print"></i>
-                                    </a>
-
-                                @endif
+                            <h3 class="h4">Détails du projet :
+                                <span class="badge-warning p-2">{{ $projet->intitule_projet }}</span>
                             </h3>
                         </div>
 
                         <div class="card-body">
-
                             <div class="row">
 
-                                <div class="col-12 col-sm-6">
-                                    Pourcentage d'exécution : <span class="badge badge-info p-2">{{ $projet ? $projet->pourcentage_execution:0.0 }}%</span>
+                                <div class="col-12 col-sm-6 col-md-4 mt-3">
+                                    <h4>Référence : </h4>
+                                    {{ $projet->reference_projet ?: '-' }}
                                 </div>
-                                <div class="col-12 col-sm-6">
-                                    Etat actuel de ce projet : <span class="badge badge-info p-2">{{ $projet? $projet->etat_execution : "Projet inexistant"}}</span>
+                                <div class="col-12 col-sm-6 col-md-4 mt-3">
+                                    <h4>Nature : </h4>
+                                    {{ $projet->nature_projet?->label() }}
                                 </div>
-
-                                <div class="col-12 text-center mt-3">
-
-                                    @if (Auth::user()->isAuthorized('tache', 'read'))
-
-                                        <a href="{{ route("detailTachesActivitesActionsObjectifSpecifiqueProjetAccord",["id_projet"=>$projet? $projet->id:0]) }}" class="">
-                                            Détails
-                                        </a>
+                                <div class="col-12 col-sm-6 col-md-4 mt-3">
+                                    <h4>Accord concerné : </h4>
+                                    @if ($projet->accord)
+                                        <a href="{{ route('accord-cooperation.show', $projet->accord->id) }}">{{ $projet->accord->intitule }}</a>
+                                    @else
+                                        Accord supprimé
                                     @endif
-                                    
-                                </div>
-
-                                <div class="progress w-100 mt-3" style="height: 35px">
-
-                                    @php
-                                        $class_bg = "bg-success";
-
-                                        if($projet){
-
-                                            if($projet->pourcentage_execution < 30){
-
-                                                $class_bg="bg-danger";
-                                            }
-                                            elseif($projet->pourcentage_execution < 60){
-
-                                                $class_bg="bg-warning";
-                                            }
-                                            else
-                                            {
-                                                $class_bg="bg-success";
-                                            }
-                                        }
-                                    @endphp
-                                    <div class="progress-bar progress-bar-striped   {{ $class_bg }}" role="progressbar" style="width: {{  $projet ? $projet->pourcentage_execution:0.0  }}%" aria-valuenow="{{  $projet ? $projet->pourcentage_execution:0.0  }}" aria-valuemin="0" aria-valuemax="100"> {{  $projet ? $projet->pourcentage_execution:0.0  }}% d'exécution</div>
-                                </div>
-
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-
-            <div class="row">
-                <div class="col-12">
-                    <div class="card">
-
-                        
-
-                        <div class="card-header d-flex align-items-center">
-                            <h3 class="h4">Informations du projet</h3>
-                        </div>
-
-                        <div class="card-body">
-
-                            <div class="row">
-
-
-                                <div class="col-12 col-sm-6 col-md-4 mt-3">
-                                    <h4>Intitulé du projet : </h4>  
-                                    {{ $projet->intitule_projet }}
-
                                 </div>
                                 <div class="col-12 col-sm-6 col-md-4 mt-3">
-                                    <h4>Référence du projet : </h4>  
-                                    {{ $projet->reference_projet }}
-
+                                    <h4>Pilier : </h4>
+                                    {{ $projet->pilier->intitule_pilier ?? '-' }}
                                 </div>
                                 <div class="col-12 col-sm-6 col-md-4 mt-3">
-                                    <h4>Nature du projet : </h4>  
-                                    {{ $projet->nature_projet }}
-
+                                    <h4>Axe : </h4>
+                                    {{ $projet->axe->intitule_axe ?? '-' }}
                                 </div>
                                 <div class="col-12 col-sm-6 col-md-4 mt-3">
-                                    <h4>Pilier : </h4>  
-                                    {{ $projet->pilier->intitule_pilier??"" }}
-
+                                    <h4>Secteur d'activité : </h4>
+                                    {{ $projet->secteurActiviteProjet->intitule_secteur ?? '-' }}
                                 </div>
                                 <div class="col-12 col-sm-6 col-md-4 mt-3">
-                                    <h4>Axe : </h4>  
-                                    {{ $projet->axe->intitule_axe??"" }}
-
+                                    <h4>Organe de tutelle : </h4>
+                                    {{ $projet->organeTutelle->intitule_organe ?? '-' }}
                                 </div>
                                 <div class="col-12 col-sm-6 col-md-4 mt-3">
-                                    <h4>Secteur d'activité : </h4>  
-                                    {{ ucfirst($projet->secteurActiviteProjet->intitule_secteur??"") }}
-
+                                    <h4>Arrimage ODD : </h4>
+                                    {{ $projet->arrimageOdd->intitule_objectif ?? '-' }}
                                 </div>
                                 <div class="col-12 col-sm-6 col-md-4 mt-3">
-                                    <h4>Organe de tutelle : </h4>  
-                                    {{ ucfirst($projet->organeTutelle->intitule_organe??"") }}
-
+                                    <h4>Arrimage PND : </h4>
+                                    {{ $projet->arrimagePnd->intitule_objectif ?? '-' }}
                                 </div>
                                 <div class="col-12 col-sm-6 col-md-4 mt-3">
-                                    <h4>Arrimage ODD : </h4>  
-                                    {{ ucfirst($projet->arrimageOdd->intitule_objectif??"") }}
-
-                                </div>
-
-                                <div class="col-12 col-sm-6 col-md-4 mt-3">
-                                    <h4>Arrimage PND : </h4>  
-                                    {{ ucfirst($projet->arrimagePnd->intitule_pnd??"") }}
-
+                                    <h4>Objectif du plan stratégique : </h4>
+                                    {{ $projet->objectifPlanStrategiqueStructure->intitule_objectif ?? '-' }}
                                 </div>
                                 <div class="col-12 col-sm-6 col-md-4 mt-3">
-                                    <h4>Objectif Plan stratégique : </h4>  
-                                    {{ ucfirst($projet->objectifPlanStrategiqueStructure->intitule??"") }}
-
+                                    <h4>Coût global : </h4>
+                                    {{ number_format((float) $projet->cout_global, 2, ',', ' ') }}
                                 </div>
-
-                                <div class="col-12 col-sm-6 col-md-4 mt-3">
-                                    <h4>Objectif global : </h4>  
-                                    {{ ucfirst($projet->objectif_global) }}
-
-                                </div>
-                              
-                                <div class="col-12 col-sm-6 col-md-4 mt-3">
-                                    <h4>Carte potentielle du projet : </h4>  
-                                    {{ ucfirst($projet->carte_potentiel_financement) }}
-
-                                </div>
-                                <div class="col-12 col-sm-6 col-md-4 mt-3">
-                                    <h4>Coût global du projet : </h4>  
-                                    {{ ucfirst($projet->cout_global) }}
-
-                                </div>
-
-                                <div class="col-12 mt-5">
-
-                                    <h3>Les zones d'intervention de ce projet</h3>
-                                </div>
-
-
-                                <div class="col-12 col-sm-6 mt-3">
-                                    <h4>Pays concernés : </h4>  
-                                
-                                    <ul class="ma-liste">
-
-                                    
-                                    @forelse ($projet->zone_pays_affichage as $pays)
-                                        
-                                        <li>
-                                            <a href="#">
-                                                {{ $pays->nom_pays }}
-                                            </a>
-                                        </li>
-                                    @empty
-                                     
-                                    <li>
-
-                                        <p class="alert alert-info text-center">
-                                            Aucun pays entier...
-                                        </p>
-                                    </li>
-                                    @endforelse
-                                </ul>
-
-                                </div>
-                                <div class="col-12 col-sm-6 mt-3">
-                                    <h4>Départements concernés : </h4>  
-                                
-                                    <ul class="ma-liste">
-
-                                    
-                                        @forelse ($projet->zone_departements_affichage as $departement)
-                                            
-                                            <li>
-                                                <a href="#">
-                                                    {{ $departement->nom_departement }}
-                                                </a>
-                                            </li>
-                                        @empty
-                                        
-                                        <li>
-
-                                            <p class="alert alert-info text-center">
-                                                Aucun département entier...
-                                            </p>
-                                        </li>
-                                        @endforelse
-                                    </ul>
-
-                                </div>
-
-
-
-                                <div class="col-12 col-sm-6  mt-3">
-                                    <h4>Communes concernées : </h4>  
-                                
-                                    <ul class="ma-liste">
-
-                                    
-                                    @forelse ($projet->zone_communes_affichage as $commune)
-                                        
-                                        <li>
-                                            <a href="#">
-                                                {{ $commune->nom_commune }}
-                                            </a>
-                                        </li>
-                                    @empty
-                                     
-                                    <li>
-
-                                        <p class="alert alert-info text-center">
-                                            Aucune commune entière...
-                                        </p>
-                                    </li>
-                                    @endforelse
-                                </ul>
-
-                                </div>
-
-
-
-                                <div class="col-12 col-sm-6  mt-3">
-                                    <h4>Arrondissements concernés : </h4>  
-                                
-                                    <ul class="ma-liste">
-
-                                    
-                                    @forelse ($projet->zone_arrondissements_affichage as $arrondissement)
-                                        
-                                        <li>
-                                            <a href="#">
-                                                {{ $arrondissement->nom_arrondissement }}
-                                            </a>
-                                        </li>
-                                    @empty
-                                     
-                                    <li>
-
-                                        <p class="alert alert-info text-center">
-                                            Aucun arrondissement entier...
-                                        </p>
-                                    </li>
-                                    @endforelse
-                                </ul>
-
-                                </div>
-                                
-                                
-                                
-                                <div class="col-12 col-sm-6 mt-3">
-                                    <h4>Villages ou quartiers de ville concernés : </h4>  
-                                
-                                    <ul class="ma-liste">
-
-                                    
-                                    @forelse ($projet->zone_villages_affichage as $village)
-                                        
-                                        <li>
-                                            <a href="#">
-                                                {{ $village->nom_village }}
-                                            </a>
-                                        </li>
-                                    @empty
-                                     
-                                    <li>
-
-                                        <p class="alert alert-info text-center">
-                                            Aucun village entier...
-                                        </p>
-                                    </li>
-                                    @endforelse
-                                </ul>
-
-                                </div>
-
-
-                                {{-- <div class="col-12 col-sm-6 mt-3">
-                                    <h4>Les objectifs spécifiques : </h4>  
-                                
-                                    <ul class="ma-liste">
-
-                                    
-                                    @forelse ($projet->list_objectifs_specifiques as $objectif_specifique)
-                                        
-                                        <li>
-                                            <a href="{{ route("objectif-specifique.show",$objectif_specifique->id) }}">
-                                                {{ $objectif_specifique->intitule }} ({{ $objectif_specifique->listeActionsObjectifSpecifique? count($objectif_specifique->listeActionsObjectifSpecifique):0 }} actions)
-                                            </a>
-                                        </li>
-                                    @empty
-                                    
-                                    <li>
-                                        <p class="alert alert-info text-center">
-                                            Aucun objectif spécifique...
-                                        </p>
-                                    </li>
-                                    @endforelse
-                                </ul>
-
-                                </div> --}}
 
                                 <div class="col-12 mt-3">
-                                    <h4>Description du projet : </h4>  
-                                    {{ ucfirst($projet->description_projet) }}
-
+                                    <h4>Objectif global : </h4>
+                                    {{ $projet->objectif_global ?: '-' }}
+                                </div>
+                                <div class="col-12 mt-3">
+                                    <h4>Description : </h4>
+                                    {!! nl2br(e($projet->description_projet ?: '-')) !!}
                                 </div>
 
-
                                 <div class="col-12 mt-3">
-
-
-                                    @if (Auth::user()->isAuthorized('projet', 'edit'))
-
-                                        <a href="{{ route("projet.edit",$projet->id) }}" class="btn btn-primary">
+                                    @can('update', $projet)
+                                        <a href="{{ route('projet.edit', $projet->id) }}" class="btn btn-primary">
                                             <i class="fa fa-edit">&nbsp;</i> Editer
                                         </a>
-                                    @endif
-
-
-                                    @if (Auth::user()->isAuthorized('projet', 'delete'))
-
+                                    @endcan
+                                    @can('delete', $projet)
                                         <a href="#" class="btn btn-danger btn-supprimer-projet" data-id-projet="{{ $projet->id }}">
                                             <i class="fa fa-trash">&nbsp;</i> Supprimer ce projet
                                         </a>
-                                    @endif
-
-
-                                    {{-- <a href="{{ route("projet.create") }}" class="btn btn-outline-info" data-id-projet="{{ $projet->id }}">
-                                        <i class="fa fa-plus-circle">&nbsp;</i> Ajouter une structure à ce projet
-                                    </a> --}}
-
-                                </div>
-                            </div>
-
-
-                        </div>
-                    </div>
-                </div>
-
-                    
-            </div>
-
-            <div class="row">
-                <div class="col-12">
-                    <div class="card">
-
-                        
-
-                        <div class="card-header d-flex align-items-center">
-                            <h3 class="h4"> Liste des objectifs spécifiques </h3>
-                        </div>
-
-                        <div class="card-body">
-
-                            <div class="row">
-
-                                <div class="col-12">
-                            
-                                    <ul class="ma-liste row">
-
-                                        @forelse ( $projet->list_objectifs_specifiques  as $objectif_specifique)
-                                            
-                                            @if (Auth::user()->isAuthorized('objectif_specifique', 'read'))
-                                                <li class="col-12 col-sm-6 mt-2">
-
-
-                                                    
-                                                    <a href="{{ route("objectif-specifique.show",$objectif_specifique->id) }}">
-                                                        {{ $objectif_specifique->intitule }} ({{ $objectif_specifique->listeActionsObjectifSpecifique? count($objectif_specifique->listeActionsObjectifSpecifique):0 }} actions)
-                                                    </a>
-                                                </li>
-                                            @endif
-                                        @empty
-                                            <li class="alert alert-warning col-12 text-center">
-                                                Aucun objectif spécifique
-                                            </li>
-                                        @endforelse                                
-                                    </ul>
-
-
-                                    @if (Auth::user()->isAuthorized('objectif_specifique', 'create'))
-
-                                        <a href="#" class="btn btn-outline-warning" id="add_nouvel_objectif_specifique" data-id-projet="{{ $projet->id }}">
-                                        
-                                            <i class="fa fa-plus-circle">&nbsp;</i> Ajouter un nouvel objectif spécifique
-                                        </a>
-                                    @endif
+                                    @endcan
                                 </div>
                             </div>
                         </div>
                     </div>
                 </div>
             </div>
-
-
-
-            <div class="row">
-                <div class="col-12">
-                    <div class="card">
-
-                       
-
-                        <div class="card-header d-flex align-items-center">
-                            <h3 class="h4"> Liste des résultats attendus </h3>
-                        </div>
-
-                        <div class="card-body">
-
-                            <div class="row">
-
-                                <div class="col-12">
-                            
-                                    <ul class="ma-liste row">
-
-                                        @forelse ( $projet->list_resultats_attendus  as $resultat_attendu)
-                                            <li class="col-12 col-sm-6 mt-2">
-                                                <a href="#">
-                                                    {{ $resultat_attendu->intitule }} 
-                                                </a>
-                                            </li>
-                                        @empty
-                                            <li class="alert alert-warning col-12 text-center">
-                                                Aucun résultat attendu pour le moment.
-                                            </li>
-                                        @endforelse                                
-                                    </ul>
-
-
-                                    @if (Auth::user()->isAuthorized('resultat_attendu', 'create'))
-                                        <a href="#" class="btn btn-outline-warning" id="add_nouveau_resultat_attendu" data-id-projet="{{ $projet->id }}">
-                                        
-                                            <i class="fa fa-plus-circle">&nbsp;</i> Ajouter un nouveau résultat attendu
-                                        </a>
-
-                                    @endif
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
 
             <section class="row dashboard-counts no-padding-bottom mtop-40">
                 <div class="container-fluid">
-                  <div class="row bg-white has-shadow">
-                    <!-- Item -->
-                    <div class="col-sm-6 col-lg-6">
-                      <div class="item d-flex align-items-center">
-                        <div class="icon bg-violet"><i class="fa fa-university"></i></div>
-                        <div class="title"><span>Nombre d'<br>objectifs spécifiques</span>
-                          <div class="progress">
-                            <div role="progressbar" style="width: 25%; height: 4px;" aria-valuenow="25" aria-valuemin="0" aria-valuemax="100" class="progress-bar bg-violet"></div>
-                          </div>
+                    <div class="row bg-white has-shadow">
+                        <div class="col-xl-4 col-sm-4">
+                            <div class="item d-flex align-items-center">
+                                <div class="icon bg-violet"><i class="fa fa-list"></i></div>
+                                <div class="title"><span>Actions</span></div>
+                                <div class="number"><strong>{{ $count_actions }}</strong></div>
+                            </div>
                         </div>
-                        <div class="number">
-                            <strong>{{ count($projet->list_objectifs_specifiques) }} </strong>
-                            &nbsp;
-                            @if (Auth::user()->isAuthorized('objectif_specifique', 'read'))
-
-                                <a href="{{ route("detailObjectifsSpecifiquesProjetAccord",["id_projet"=>$projet->id]) }}" class="xx-small badge btn-link ">
-                                    <i class="fa fa-more">&nbsp;</i> Détails
-                                </a>
-                            @endif
-                            
+                        <div class="col-xl-4 col-sm-4">
+                            <div class="item d-flex align-items-center">
+                                <div class="icon bg-red"><i class="fa fa-tasks"></i></div>
+                                <div class="title"><span>Activités</span></div>
+                                <div class="number"><strong>{{ $count_activites }}</strong></div>
+                            </div>
                         </div>
-                      </div>
+                        <div class="col-xl-4 col-sm-4">
+                            <div class="item d-flex align-items-center">
+                                <div class="icon bg-green"><i class="fa fa-check-square"></i></div>
+                                <div class="title"><span>Tâches</span></div>
+                                <div class="number"><strong>{{ $count_taches }}</strong></div>
+                            </div>
+                        </div>
                     </div>
-                    <!-- Item -->
-                    <div class="col-sm-6 col-lg-6">
-                      <div class="item d-flex align-items-center">
-                        <div class="icon bg-red"><i class="fa fa-university"></i></div>
-                        <div class="title"><span>Nombre <br>d'actions au total</span>
-                          <div class="progress">
-                            <div role="progressbar" style="width: 70%; height: 4px;" aria-valuenow="70" aria-valuemin="0" aria-valuemax="100" class="progress-bar bg-red"></div>
-                          </div>
-                        </div>
-                        <div class="number">
-                            <strong>{{ $count_actions}}</strong></div>
-                            &nbsp;
-
-                            @if (Auth::user()->isAuthorized('actions', 'read'))
-
-                                <a href="{{ route("detailActionsObjectifSpecifiqueProjetAccord",["id_projet"=>$projet->id]) }}" class="xx-small badge btn-link ">
-                                    <i class="fa fa-more">&nbsp;</i> Détails
-                                </a>
-                            @endif
-                      </div>
-                    </div>
-
-
-                    <!-- Item -->
-                    <div class="col-sm-6 col-lg-6">
-                      <div class="item d-flex align-items-center">
-                        <div class="icon bg-info"><i class="fa fa-bullseye"></i></div>
-                        <div class="title"><span>Nombre <br>d'activités au total</span>
-                          <div class="progress">
-                            <div role="progressbar" style="width: 70%; height: 4px;" aria-valuenow="70" aria-valuemin="0" aria-valuemax="100" class="progress-bar bg-red"></div>
-                          </div>
-                        </div>
-                        <div class="number">
-                            <strong>{{ $count_activites}}</strong>
-                            &nbsp;
-
-                            @if (Auth::user()->isAuthorized('activites', 'read'))
-
-                                <a href="{{ route("detailActivitesActionsObjectifSpecifiqueProjetAccord",["id_projet"=>$projet->id]) }}" class="xx-small badge btn-link ">
-                                    <i class="fa fa-more">&nbsp;</i> Détails
-                                </a>
-                            @endif
-                        </div>
-                      </div>
-                    </div>
-                    <!-- Item -->
-                    <div class="col-sm-6 col-lg-6">
-                      <div class="item d-flex align-items-center">
-                        <div class="icon bg-warning"><i class="fa fa-building"></i></div>
-                        <div class="title"><span>Nombre <br>de tâches au total</span>
-                          <div class="progress">
-                            <div role="progressbar" style="width: 70%; height: 4px;" aria-valuenow="70" aria-valuemin="0" aria-valuemax="100" class="progress-bar bg-red"></div>
-                          </div>
-                        </div>
-                        <div class="number">
-                            <strong>{{ $count_taches}}</strong>
-                            &nbsp;
-
-                            @if (Auth::user()->isAuthorized('tache', 'read'))
-
-                                <a href="{{ route("detailTachesActivitesActionsObjectifSpecifiqueProjetAccord",["id_projet"=>$projet->id]) }}" class="xx-small badge btn-link ">
-                                    <i class="fa fa-more">&nbsp;</i> Détails
-                                </a>
-                            @endif
-                        </div>
-                      </div>
-                    </div>
-                    
-                  </div>
                 </div>
-              </section>
+            </section>
 
+            <div class="row mt-4">
+                <div class="col-12 col-md-6">
+                    <div class="card">
+                        <div class="card-header d-flex align-items-center">
+                            <h3 class="h4">Objectifs spécifiques</h3>
+                        </div>
+                        <div class="card-body">
+                            <ul>
+                                @forelse ($projet->objectifsSpecifiques as $objectif)
+                                    <li>
+                                        @if (Auth::user()->hasPermission('objectif_specifique', 'read'))
+                                            <a href="{{ route('objectif-specifique.show', $objectif->id) }}">{{ $objectif->intitule }}</a>
+                                        @else
+                                            {{ $objectif->intitule }}
+                                        @endif
+                                    </li>
+                                @empty
+                                    <li>Aucun objectif spécifique</li>
+                                @endforelse
+                            </ul>
+                        </div>
+                    </div>
+                </div>
 
+                <div class="col-12 col-md-6">
+                    <div class="card">
+                        <div class="card-header d-flex align-items-center">
+                            <h3 class="h4">Résultats attendus</h3>
+                        </div>
+                        <div class="card-body">
+                            <ul>
+                                @forelse ($projet->resultatsAttendus as $resultat)
+                                    <li>{{ $resultat->intitule }}</li>
+                                @empty
+                                    <li>Aucun résultat attendu</li>
+                                @endforelse
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row mt-4">
+                <div class="col-12 col-md-6">
+                    <div class="card">
+                        <div class="card-header d-flex align-items-center">
+                            <h3 class="h4">Bénéficiaires</h3>
+                        </div>
+                        <div class="card-body">
+                            <ul>
+                                @forelse ($projet->beneficiaires as $beneficiaire)
+                                    <li><a href="{{ route('partenaire.show', $beneficiaire->id) }}">{{ $beneficiaire->intitule }}</a></li>
+                                @empty
+                                    <li>Aucun bénéficiaire renseigné</li>
+                                @endforelse
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-12 col-md-6">
+                    <div class="card">
+                        <div class="card-header d-flex align-items-center">
+                            <h3 class="h4">Répartition des coûts</h3>
+                        </div>
+                        <div class="card-body">
+                            <ul>
+                                @forelse ($projet->repartitionCouts as $repartition)
+                                    <li>
+                                        {{ $repartition->rubrique }} : {{ number_format((float) $repartition->valeur, 2, ',', ' ') }}
+                                        @if ($repartition->partenaire)
+                                            ({{ $repartition->partenaire->intitule }})
+                                        @endif
+                                    </li>
+                                @empty
+                                    <li>Aucune répartition renseignée</li>
+                                @endforelse
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
 
         </div>
     </section>

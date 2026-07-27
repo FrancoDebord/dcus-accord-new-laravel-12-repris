@@ -157,6 +157,7 @@
     <!-- Main File-->
     <script src="{{ asset("storage/vendor/js/front.js")}}"></script>
     <script src="{{ asset("storage/assets/js/javascript_admin.js")}}"></script>
+    <script src="{{ asset("storage/assets/js/javascript_projets_v2.js")}}"></script>
     <script src="{{ asset("storage/assets/js/javascript_admin2.js")}}"></script>
     <script src="{{ asset("storage/assets/js/javascript_tache.js")}}"></script>
     <script src="{{ asset("storage/assets/js/javascript_admin3.js")}}"></script>

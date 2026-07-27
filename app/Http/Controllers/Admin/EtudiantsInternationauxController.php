@@ -2,22 +2,27 @@
 
 namespace App\Http\Controllers\Admin;
 
+use App\Enums\TypeIndividuMobilite;
 use App\Http\Controllers\Controller;
-
-use App\Http\Requests\EnregistrerEtudiantInterRequest;
-use App\Http\Requests\ModierEtudiantInterRequest;
-use App\Models\EtudiantsInternationaux;
+use App\Http\Requests\Admin\Projets\EtudiantInterRequest;
+use App\Models\IndividuMobilite;
+use App\Models\Partenaire;
 use App\Models\Pays;
-use App\Models\StructureAffilieePartenaire;
-use Illuminate\Http\Request;
+use App\Services\IndividuMobiliteService;
 use Illuminate\Support\Facades\Auth;
 
+/**
+ * Même modèle fusionné IndividuMobilite qu'EnseignantsInternationauxController
+ * (Phase 3 §6, discriminant type_individu) - même Service/Policy, comme
+ * AccordCooperationController/AccordCadreController.
+ */
 class EtudiantsInternationauxController extends Controller
 {
-    public function __construct()
+    public function __construct(private IndividuMobiliteService $individuMobiliteService)
     {
-        $this->middleware("auth");
+        $this->middleware('auth');
     }
+
     /**
      * Display a listing of the resource.
      *
@@ -25,15 +30,15 @@ class EtudiantsInternationauxController extends Controller
      */
     public function index()
     {
-        if (!Auth::user()->isAuthorized("admin","read")){
-
+        if (! Auth::user()->hasPermission('admin', 'read')) {
             abort(403);
         }
 
+        $list_etudiants = IndividuMobilite::with(['pays', 'partenaire'])
+            ->where('type_individu', TypeIndividuMobilite::Etudiant)
+            ->get();
 
-        $list_etudiants = EtudiantsInternationaux::with("paysetu","structureaffilieetu")->get();
-
-        return view("admin.etudiant.index-etudiant",compact("list_etudiants"));
+        return view('admin.etudiant.index-etudiant', compact('list_etudiants'));
     }
 
     /**
@@ -43,106 +48,103 @@ class EtudiantsInternationauxController extends Controller
      */
     public function create()
     {
-        if (!Auth::user()->isAuthorized("etudiant_inter","create")){
-
+        if (! Auth::user()->can('create', [IndividuMobilite::class, TypeIndividuMobilite::Etudiant])) {
             abort(403);
         }
 
-        $etudiantsInternationaux = new EtudiantsInternationaux;
-        $all_pays = Pays::orderBy("nom_pays","asc")->get();
-        $list_structureaff = StructureAffilieePartenaire::orderBy("sigle","asc")->get();
-        return view("admin.etudiant.create-etudiant", compact("all_pays", "etudiantsInternationaux","list_structureaff"));
+        $etudiantsInternationaux = new IndividuMobilite();
+        $all_pays = Pays::orderBy('nom_pays', 'asc')->get();
+        $list_partenaires = Partenaire::orderBy('intitule')->get();
 
+        return view('admin.etudiant.create-etudiant', compact('all_pays', 'etudiantsInternationaux', 'list_partenaires'));
     }
 
     /**
      * Store a newly created resource in storage.
      *
-     * @param  \Illuminate\Http\Request  $request
+     * @param  \App\Http\Requests\Admin\Projets\EtudiantInterRequest  $request
      * @return \Illuminate\Http\Response
      */
-    public function store(EnregistrerEtudiantInterRequest $request)
+    public function store(EtudiantInterRequest $request)
     {
-        if (!Auth::user()->isAuthorized("etudiant_inter","create")){
+        $this->individuMobiliteService->create(TypeIndividuMobilite::Etudiant, $request->validated());
 
-            abort(403);
-        }
-
-        $etudiant = EtudiantsInternationaux::create($request->all());
-
-        return redirect()->route("etudiant.create")->with("message","Etudiant bien enregistré...");
+        return redirect()->route('etudiant.create')->with('message', 'Etudiant bien enregistré...');
     }
 
     /**
      * Display the specified resource.
      *
-     * @param  \App\Models\EtudiantsInternationaux  $etudiantsInternationaux
+     * @param  \App\Models\IndividuMobilite  $etudiant
      * @return \Illuminate\Http\Response
      */
-    public function show($id)
+    public function show(IndividuMobilite $etudiant)
     {
-        if (!Auth::user()->isAuthorized("etudiant_inter","read")){
+        abort_unless($etudiant->type_individu === TypeIndividuMobilite::Etudiant, 404);
 
+        if (! Auth::user()->hasPermission('etudiant_inter', 'read')) {
             abort(403);
         }
 
-        $etudiantsInternationaux =EtudiantsInternationaux::find($id);
-        $pays = $etudiantsInternationaux->paysetu()->get();
-        $ecole = $etudiantsInternationaux->structureaffilieetu()->get();
-       return view("admin.etudiant.show-etudiant", compact("etudiantsInternationaux","pays","ecole"));
+        $etudiant->load(['pays', 'partenaire']);
 
-
+        return view('admin.etudiant.show-etudiant', ['etudiantsInternationaux' => $etudiant]);
     }
 
     /**
      * Show the form for editing the specified resource.
      *
-     * @param  \App\Models\EtudiantsInternationaux  $etudiantsInternationaux
+     * @param  \App\Models\IndividuMobilite  $etudiant
      * @return \Illuminate\Http\Response
      */
-    public function edit($id)
+    public function edit(IndividuMobilite $etudiant)
     {
-        if (!Auth::user()->isAuthorized("etudiant_inter","edit")){
+        abort_unless($etudiant->type_individu === TypeIndividuMobilite::Etudiant, 404);
 
+        if (! Auth::user()->can('update', $etudiant)) {
             abort(403);
         }
 
-        $etudiantsInternationaux =EtudiantsInternationaux::find($id);
-        $all_pays = Pays::orderBy("nom_pays","desc")->get();
-       $list_structureaff = StructureAffilieePartenaire::orderBy("sigle","asc")->get();
-        return view("admin.etudiant.create-etudiant", compact("all_pays","etudiantsInternationaux","list_structureaff"));
+        $all_pays = Pays::orderBy('nom_pays', 'asc')->get();
+        $list_partenaires = Partenaire::orderBy('intitule')->get();
+
+        return view('admin.etudiant.create-etudiant', [
+            'etudiantsInternationaux' => $etudiant, 'all_pays' => $all_pays, 'list_partenaires' => $list_partenaires,
+        ]);
     }
 
     /**
      * Update the specified resource in storage.
      *
-     * @param  \Illuminate\Http\Request  $request
-     * @param  \App\Models\EtudiantsInternationaux  $etudiantsInternationaux
+     * @param  \App\Http\Requests\Admin\Projets\EtudiantInterRequest  $request
+     * @param  \App\Models\IndividuMobilite  $etudiant
      * @return \Illuminate\Http\Response
      */
-    public function update(ModierEtudiantInterRequest $request,$id)
+    public function update(EtudiantInterRequest $request, IndividuMobilite $etudiant)
     {
-        if (!Auth::user()->isAuthorized("etudiant_inter","edit")){
+        abort_unless($etudiant->type_individu === TypeIndividuMobilite::Etudiant, 404);
 
-            abort(403);
-        }
+        $this->individuMobiliteService->update($etudiant, $request->validated());
 
-        $etudiantsInternationaux = EtudiantsInternationaux::find($id);
-        $etudiantsInternationaux->update($request->all());
-        return redirect()->route("etudiant.create")->with("message","Etudiant bien mis à jour...");
-
-
-
+        return redirect()->route('etudiant.create')->with('message', 'Etudiant bien mis à jour...');
     }
 
     /**
      * Remove the specified resource from storage.
      *
-     * @param  \App\Models\EtudiantsInternationaux  $etudiantsInternationaux
+     * @param  \App\Models\IndividuMobilite  $etudiant
      * @return \Illuminate\Http\Response
      */
-    public function destroy(EtudiantsInternationaux $etudiantsInternationaux)
+    public function destroy(IndividuMobilite $etudiant)
     {
-        //
+        abort_unless($etudiant->type_individu === TypeIndividuMobilite::Etudiant, 404);
+
+        if (! Auth::user()->can('delete', $etudiant)) {
+            abort(403);
+        }
+
+        $this->individuMobiliteService->delete($etudiant);
+
+        return response()->json(['code_erreur' => 0]);
     }
 }

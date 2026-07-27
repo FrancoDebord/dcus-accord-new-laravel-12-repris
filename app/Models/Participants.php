@@ -26,6 +26,7 @@ class Participants extends Model
     public function activitesHorsProjet(): BelongsToMany
     {
         return $this->belongsToMany(ActiviteHorsProjet::class, 'activite_participants', 'participant_id', 'activite_id')
+            ->using(ActiviteParticipant::class)
             ->wherePivot('activite_type', 'hors_projet')
             ->withTimestamps();
     }
@@ -33,6 +34,7 @@ class Participants extends Model
     public function activitesProjet(): BelongsToMany
     {
         return $this->belongsToMany(ActiviteActionProjet::class, 'activite_participants', 'participant_id', 'activite_id')
+            ->using(ActiviteParticipant::class)
             ->wherePivot('activite_type', 'projet')
             ->withTimestamps();
     }

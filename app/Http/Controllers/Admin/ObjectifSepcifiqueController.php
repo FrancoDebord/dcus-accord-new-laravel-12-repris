@@ -3,20 +3,21 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
-
+use App\Http\Requests\Admin\Projets\ObjectifSpecifiqueRequest;
+use App\Models\ActionProjet;
 use App\Models\ObjectifSpecifique;
+use App\Models\Projet;
+use App\Models\TacheActivite;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
-use Illuminate\Support\Facades\DB;
 
 class ObjectifSepcifiqueController extends Controller
 {
-
-    function __construct()
+    public function __construct()
     {
-        $this->middleware("auth");
+        $this->middleware('auth');
     }
-    
+
     /**
      * Display a listing of the resource.
      *
@@ -24,148 +25,122 @@ class ObjectifSepcifiqueController extends Controller
      */
     public function index()
     {
-        //
+        if (! Auth::user()->hasPermission('admin', 'read')) {
+            abort(403);
+        }
+
+        $list_objectifs = ObjectifSpecifique::with('projet')->orderBy('created_at', 'desc')->get();
+
+        return view('admin.objectif-specifique.index-objectif-specifique', compact('list_objectifs'));
     }
 
     /**
      * Show the form for creating a new resource.
      *
+     * @param  \Illuminate\Http\Request  $request
      * @return \Illuminate\Http\Response
      */
-    public function create()
+    public function create(Request $request)
     {
-        //
+        if (! Auth::user()->can('create', [ObjectifSpecifique::class, ObjectifSpecifique::class])) {
+            abort(403);
+        }
+
+        $objectifSpecifique = new ObjectifSpecifique();
+        $list_projets = Projet::orderBy('intitule_projet')->get();
+        $projetSelectionne = $request->integer('projet_id') ?: null;
+
+        return view('admin.objectif-specifique.create-objectif-specifique', compact('objectifSpecifique', 'list_projets', 'projetSelectionne'));
     }
 
     /**
      * Store a newly created resource in storage.
      *
-     * @param  \Illuminate\Http\Request  $request
+     * @param  \App\Http\Requests\Admin\Projets\ObjectifSpecifiqueRequest  $request
      * @return \Illuminate\Http\Response
      */
-    public function store(Request $request)
+    public function store(ObjectifSpecifiqueRequest $request)
     {
-        //
+        $objectifSpecifique = ObjectifSpecifique::create($request->validated());
+
+        return redirect()->route('objectif-specifique.show', $objectifSpecifique->id)->with('message', 'Objectif spécifique bien enregistré...');
     }
 
     /**
      * Display the specified resource.
      *
-     * @param  int  $id
+     * @param  \App\Models\ObjectifSpecifique  $objectif_specifique
      * @return \Illuminate\Http\Response
      */
-    public function show($id)
+    public function show(ObjectifSpecifique $objectif_specifique)
     {
-        if (!Auth::user()->isAuthorized("objectif_specifique","read")){
-
+        if (! Auth::user()->hasPermission('objectif_specifique', 'read')) {
             abort(403);
         }
 
-        $objectif_specifique = ObjectifSpecifique::with([
+        $objectif_specifique->load(['projet.accord', 'actions']);
 
-            "projetConcerne",
-            "projetConcerne.accordConcerne","listeActionsObjectifSpecifique"
-
-        ])->find($id);
-
-        // dd($objectif_specifique);
-
-
-        $count_activites=0;
-        $count_taches=0;
-
-
-        $autres_objectif_specifiques_similaires = [];
-
-        
-
-        if($objectif_specifique){
-
-            $autres_objectif_specifiques_similaires = ObjectifSpecifique::with(
-                [   
-                    "projetConcerne",
-                    "projetConcerne.accordConcerne","listeActionsObjectifSpecifique"
-                ]
-            )->where("projet_id",$objectif_specifique->projet_id)
-            ->where("id","<>", $objectif_specifique->id)
+        $autres_objectif_specifiques_similaires = ObjectifSpecifique::where('projet_id', $objectif_specifique->projet_id)
+            ->where('id', '!=', $objectif_specifique->id)
             ->get();
 
+        $actionIds = $objectif_specifique->actions->pluck('id');
+        $count_activites = \App\Models\ActiviteActionProjet::whereIn('action_obj_specifique_id', $actionIds)->count();
+        $count_taches = TacheActivite::whereHas('activite', fn ($q) => $q->whereIn('action_obj_specifique_id', $actionIds))->count();
 
-
-
-            $pourcentage_execution = DB::table('tache_activites')
-            ->join("activite_relatives_actions","activite_relatives_actions.id","=","tache_activites.activite_obj_spec_id")
-            ->join("actions_obj_specifiques","actions_obj_specifiques.id","=","activite_relatives_actions.actions_obj_specifique_id")
-            ->join("objectif_specifiques","objectif_specifiques.id","=","actions_obj_specifiques.objectif_specifique_id")
-            ->where("objectif_specifique_id",$objectif_specifique->id)
-            ->avg("pourcentage_execution");
-
-            
-            $etat_execution = $pourcentage_execution < 100 ? "En cours ":"Terminé";
-
-
-            $objectif_specifique->pourcentage_execution=round($pourcentage_execution,2);
-            $objectif_specifique->etat_execution=$etat_execution;
-
-            $objectif_specifique->projetConcerne = $objectif_specifique->projetConcerne()->get()[0];
-
-
-            $count_activites = DB::table('activite_relatives_actions')
-            ->join("actions_obj_specifiques", "actions_obj_specifiques.id", "=", "activite_relatives_actions.actions_obj_specifique_id")
-            ->join("objectif_specifiques", "actions_obj_specifiques.objectif_specifique_id", "=", "objectif_specifiques.id")
-            ->where("objectif_specifiques.id", $objectif_specifique->id)
-            ->count();
-
-            
-            
-        $count_taches = DB::table('tache_activites')
-        ->join("activite_relatives_actions", "activite_relatives_actions.id", "=", "tache_activites.activite_obj_spec_id")
-            ->join("actions_obj_specifiques", "actions_obj_specifiques.id", "=", "activite_relatives_actions.actions_obj_specifique_id")
-            ->join("objectif_specifiques", "actions_obj_specifiques.objectif_specifique_id", "=", "objectif_specifiques.id")
-            ->where("objectif_specifiques.id", $objectif_specifique->id)
-            ->count();
-            
-            $objectif_specifique->count_activites = $count_activites;
-            $objectif_specifique->count_taches = $count_taches;
-        }
-
-
-        return view("admin.objectif-specifique.show-objectif-specifique", compact("count_taches", "count_activites", "autres_objectif_specifiques_similaires","objectif_specifique"));
-
-
+        return view('admin.objectif-specifique.show-objectif-specifique', compact(
+            'objectif_specifique', 'autres_objectif_specifiques_similaires', 'count_activites', 'count_taches'
+        ));
     }
 
     /**
      * Show the form for editing the specified resource.
      *
-     * @param  int  $id
+     * @param  \App\Models\ObjectifSpecifique  $objectif_specifique
      * @return \Illuminate\Http\Response
      */
-    public function edit($id)
+    public function edit(ObjectifSpecifique $objectif_specifique)
     {
-        //
+        if (! Auth::user()->can('update', $objectif_specifique)) {
+            abort(403);
+        }
+
+        $list_projets = Projet::orderBy('intitule_projet')->get();
+        $projetSelectionne = $objectif_specifique->projet_id;
+
+        return view('admin.objectif-specifique.create-objectif-specifique', [
+            'objectifSpecifique' => $objectif_specifique, 'list_projets' => $list_projets, 'projetSelectionne' => $projetSelectionne,
+        ]);
     }
 
     /**
      * Update the specified resource in storage.
      *
-     * @param  \Illuminate\Http\Request  $request
-     * @param  int  $id
+     * @param  \App\Http\Requests\Admin\Projets\ObjectifSpecifiqueRequest  $request
+     * @param  \App\Models\ObjectifSpecifique  $objectif_specifique
      * @return \Illuminate\Http\Response
      */
-    public function update(Request $request, $id)
+    public function update(ObjectifSpecifiqueRequest $request, ObjectifSpecifique $objectif_specifique)
     {
-        //
+        $objectif_specifique->update($request->validated());
+
+        return redirect()->route('objectif-specifique.show', $objectif_specifique->id)->with('message', 'Objectif spécifique bien mis à jour...');
     }
 
     /**
      * Remove the specified resource from storage.
      *
-     * @param  int  $id
+     * @param  \App\Models\ObjectifSpecifique  $objectif_specifique
      * @return \Illuminate\Http\Response
      */
-    public function destroy($id)
+    public function destroy(ObjectifSpecifique $objectif_specifique)
     {
-        //
+        if (! Auth::user()->can('delete', $objectif_specifique)) {
+            abort(403);
+        }
+
+        $objectif_specifique->delete();
+
+        return response()->json(['code_erreur' => 0]);
     }
 }

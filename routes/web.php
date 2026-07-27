@@ -101,92 +101,11 @@ Route::group(['prefix' => 'admin'], function () {
    
     // Route::get("/ajax/list-etablissement-partenaire","Admin\RequeteAjaxAdminController@getListEtablissementByPartenaireId")->name("getListEtablissementByPartenaireId");
    
-    Route::post("/ajax/mettreEnSessionObjectifSpecifique",
-    "Admin\RequeteAjaxAdminController@mettreEnSessionObjectifSpecifique")
-    ->name("mettreEnSessionObjectifSpecifique");
-    Route::get("/ajax/getListObjectifsSpecifiquesUL",
-    "Admin\RequeteAjaxAdminController@getListObjectifsSpecifiquesUL")
-    ->name("getListObjectifsSpecifiquesUL");
-    Route::post("/ajax/deleteObjectifSpecifique",
-    "Admin\RequeteAjaxAdminController@deleteObjectifSpecifique")
-    ->name("deleteObjectifSpecifique");
-    Route::post("/ajax/supprimerProjet","Admin\RequeteAjaxAdminController@supprimerProjet")
-    ->name("supprimerProjet");
-
-    
-    Route::get("/ajax/getListePartenairesAccord","Admin\RequeteAjaxAdminController@getListPartenairesAccord")
-    ->name("getListPartenairesAccord");
-
-    Route::post("/ajax/mettreEnSessionResultatAttendu","Admin\RequeteAjaxAdminController@mettreEnSessionResultatAttendu")
-    ->name("mettreEnSessionResultatAttendu");
-    Route::get("/ajax/getListResultatsAttendusUL","Admin\RequeteAjaxAdminController@getListResultatsAttendusUL")
-    ->name("getListResultatsAttendusUL");
-    Route::post("/ajax/deleteResultatAttendu","Admin\RequeteAjaxAdminController@deleteResultatAttendu")
-    ->name("deleteResultatAttendu");
-
-
-    //ajax pour actions de projet
-    Route::get("/ajax/getListObjectifsSpecifiquesProjet",
-    "Admin\RequeteAjaxAdminController@getListObjectifsSpecifiquesProjet")
-    ->name("getListObjectifsSpecifiquesProjet");
-
-
-    Route::post("/ajax/mettreEnSessionAction","Admin\RequeteAjaxAdminController@mettreEnSessionAction")
-    ->name("mettreEnSessionAction");
-    Route::get("/ajax/getListActionsUL","Admin\RequeteAjaxAdminController@getListActionsUL")
-    ->name("getListActionsUL");
-    Route::post("/ajax/deleteAction","Admin\RequeteAjaxAdminController@deleteAction")
-    ->name("deleteAction");
-    Route::get("/ajax/verifierSiActionsEnregistrees",
-    "Admin\RequeteAjaxAdminController@verifierSiActionsEnregistrees")
-    ->name("verifierSiActionsEnregistrees");
-
-    Route::post("/ajax/enregistrerActionsObjectifSpecifique",
-    "Admin\RequeteAjaxAdminController@enregistrerActionsObjectifSpecifique")
-    ->name("enregistrerActionsObjectifSpecifique");
-    Route::post("/ajax/effacerSessionActions","Admin\RequeteAjaxAdminController@effacerSessionActions")
-    ->name("effacerSessionActions");
-    Route::post("/ajax/supprimerActionFromBaseDeDonnees","Admin\RequeteAjaxAdminController@supprimerActionFromBaseDeDonnees")
-    ->name("supprimerActionFromBaseDeDonnees");
-    Route::post("/ajax/supprimerObjectifSpecifiqueFromBaseDeDonnees",
-    "Admin\RequeteAjaxAdminController@supprimerObjectifSpecifiqueFromBaseDeDonnees")
-    ->name("supprimerObjectifSpecifiqueFromBaseDeDonnees");
-
-
-    //ajout objectif spécifique et resultat attendu directement dans la base de données
-    Route::post("/ajax/mettreEnSessionObjectifsSpecifiquesBDD",
-    "Admin\RequeteAjaxAdminController@mettreEnSessionObjectifsSpecifiquesBDD")
-    ->name("mettreEnSessionObjectifsSpecifiquesBDD");
-    Route::post("/ajax/mettreEnSessionResultatsAttendusBDD",
-    "Admin\RequeteAjaxAdminController@mettreEnSessionResultatsAttendusBDD")->name("mettreEnSessionResultatsAttendusBDD");
-    Route::post("/ajax/effacerSessionObjectifsSpecifiques",
-    "Admin\RequeteAjaxAdminController@effacerSessionObjectifsSpecifiques")->name("effacerSessionObjectifsSpecifiques");
-    Route::post("/ajax/effacerSessionResultatsAttendus",
-    "Admin\RequeteAjaxAdminController@effacerSessionResultatsAttendus")->name("effacerSessionResultatsAttendus");
-
-    Route::get("/ajax/verifierSiObjectifsSpecifiquesEnregistres",
-    "Admin\RequeteAjaxAdminController@verifierSiObjectifsSpecifiquesEnregistres")
-    ->name("verifierSiObjectifsSpecifiquesEnregistres");
-    Route::get("/ajax/verifierSiResultatsAttendusEnregistres",
-    "Admin\RequeteAjaxAdminController@verifierSiResultatsAttendusEnregistres")
-    ->name("verifierSiResultatsAttendusEnregistres");
-
-    Route::post("/ajax/deleteObjectifSpecifiqueDialog",
-    "Admin\RequeteAjaxAdminController@deleteObjectifSpecifiqueDialog")
-    ->name("deleteObjectifSpecifiqueDialog");
-    Route::post("/ajax/deleteResultatAttenduDialog",
-    "Admin\RequeteAjaxAdminController@deleteResultatAttenduDialog")
-    ->name("deleteResultatAttenduDialog");
-
-    Route::post("/ajax/enregistrerObjectifsSpecifiquesProjet",
-    "Admin\RequeteAjaxAdminController@enregistrerObjectifsSpecifiquesProjet")->name("enregistrerObjectifsSpecifiquesProjet");
-    Route::post("/ajax/enregistrerResultatsAttendusProjet",
-    "Admin\RequeteAjaxAdminController@enregistrerResultatsAttendusProjet")->name("enregistrerResultatsAttendusProjet");
-
-    Route::post("/ajax/editerIntituleObjectif",
-    "Admin\RequeteAjaxAdminController@editerIntituleObjectif")->name("editerIntituleObjectif");
-    Route::post("/ajax/editerIntituleAction",
-    "Admin\RequeteAjaxAdminController@editerIntituleAction")->name("editerIntituleAction");
+    // Étape 9 module 4 : tout le staging session objectifs/actions/résultats
+    // (~25 routes AJAX ci-dessus, deux mécanismes concurrents A/B, aucune
+    // vérification de permission) remplacé par des ressources REST classiques
+    // (projet.*, objectif-specifique.*, actions.*, activites.*,
+    // taches-activites.*), chacune Policy-protégée.
 
 
 
