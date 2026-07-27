@@ -18,14 +18,14 @@
 
 
 @section('css')
-    <link rel="stylesheet" href="{{ asset('storage/assets/summernote/summernote.min.css') }}">
-    <link rel="stylesheet" href="{{ asset('storage/assets/fileinput/css/fileinput.min.css') }}">
+    <link rel="stylesheet" href="{{ asset('assets/summernote/summernote.min.css') }}">
+    <link rel="stylesheet" href="{{ asset('assets/fileinput/css/fileinput.min.css') }}">
 @endsection
 
 @section('js')
 
-    <script src="{{ asset('storage/assets/summernote/summernote.min.js') }}"></script>
-    <script src="{{ asset('storage/assets/fileinput/js/fileinput.min.js') }}"></script>
+    <script src="{{ asset('assets/summernote/summernote.min.js') }}"></script>
+    <script src="{{ asset('assets/fileinput/js/fileinput.min.js') }}"></script>
 
     <script>
         $(function(){

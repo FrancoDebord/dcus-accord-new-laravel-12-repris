@@ -11,21 +11,17 @@
     <meta name="csrf-token" content="{{ csrf_token() }}">
 
     <!-- Bootstrap CSS-->
-    <link rel="stylesheet" href="{{ asset("storage/vendor/bootstrap/css/bootstrap.min.css")}}">
-    <link rel="stylesheet" href="{{ asset("storage/assets/bootstrap_select/css/bootstrap-select.min.css")}}">
+    <link rel="stylesheet" href="{{ asset("assets/vendor/bootstrap/css/bootstrap.min.css")}}">
+    <link rel="stylesheet" href="{{ asset("assets/bootstrap_select/css/bootstrap-select.min.css")}}">
     <!-- Font Awesome CSS-->
-    <link rel="stylesheet" href="{{ asset("storage/vendor/font-awesome/css/font-awesome.min.css")}}">
-    <!-- Fontastic Custom icon font-->
-    <link rel="stylesheet" href="{{ asset("storage/vendor/css/fontastic.css")}}">
+    <link rel="stylesheet" href="{{ asset("assets/font-awesome/css/font-awesome.min.css")}}">
     <!-- Google fonts - Poppins -->
     <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Poppins:300,400,700">
     <link href='https://fonts.googleapis.com/css?family=Montserrat' rel='stylesheet'>
     <!-- theme stylesheet-->
-    <link rel="stylesheet" href="{{ asset("storage/vendor/css/style.default.css")}}" id="theme-stylesheet">
-    <!-- Custom stylesheet - for your changes-->
-    <link rel="stylesheet" href="{{ asset("storage/vendor/css/custom.css")}}">
+    <link rel="stylesheet" href="{{ asset("assets/css/auth-theme.css")}}" id="theme-stylesheet">
     <!-- Favicon-->
-    <link rel="shortcut icon" href="{{ asset("storage/vendor/img/favicon.ico")}}">
+    <link rel="shortcut icon" href="{{ asset("assets/img/logocus.png")}}">
     <!-- Tweaks for older IEs--><!--[if lt IE 9]>
         <script src="https://oss.maxcdn.com/html5shiv/3.7.3/html5shiv.min.js"></script>
         <script src="https://oss.maxcdn.com/respond/1.4.2/respond.min.js"></script><![endif]-->
@@ -181,17 +177,10 @@
       
     </div>
     <!-- JavaScript files-->
-    <script src="{{ asset("storage/vendor/jquery/jquery.min.js")}}"></script>
-    <script src="{{ asset("storage/vendor/popper.js/umd/popper.min.js")}}"> </script>
-    <script src="{{ asset("storage/vendor/bootstrap/js/bootstrap.min.js")}}"></script>
-    <script src="{{ asset("storage/assets/bootstrap_select/js/bootstrap-select.min.js")}}"></script>
-    <script src="{{ asset("storage/assets/bootstrap_select/js/i18n/defaults-fr_FR.min.js")}}"></script>
-    <script src="{{ asset("storage/vendor/jquery.cookie/jquery.cookie.js")}}"> </script>
-    <script src="{{ asset("storage/vendor/chart.js/Chart.min.js")}}"></script>
-    <script src="{{ asset("storage/vendor/jquery-validation/jquery.validate.min.js")}}"></script>
-    <script src="{{ asset("storage/assets/js/javascript_creation_compte.js")}}"></script>
-
-    <!-- Main File-->
-    <script src="{{ asset("storage/vendor/js/front.js")}}"></script>
+    <script src="{{ asset("assets/vendor/jquery/jquery.min.js")}}"></script>
+    <script src="{{ asset("assets/vendor/bootstrap/js/bootstrap.bundle.min.js")}}"></script>
+    <script src="{{ asset("assets/bootstrap_select/js/bootstrap-select.min.js")}}"></script>
+    <script src="{{ asset("assets/bootstrap_select/js/i18n/defaults-fr_FR.min.js")}}"></script>
+    <script src="{{ asset("assets/js/javascript_creation_compte.js")}}"></script>
   </body>
 </html>

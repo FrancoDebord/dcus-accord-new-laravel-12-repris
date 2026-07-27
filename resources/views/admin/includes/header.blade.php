@@ -13,7 +13,7 @@
           <div class="navbar-header">
             <!-- Navbar Brand --><a href="{{ route("dashboard") }}" class="navbar-brand d-none d-sm-inline-block">
               
-                            <img src="{{ asset('storage/assets/img/logocus.png') }}" alt="" height="50px">
+                            <img src="{{ asset('assets/img/logocus.png') }}" alt="" height="50px">
                         </a>
             <!-- Toggle Button--><a id="toggle-btn" href="#" class="menu-btn active"><span></span><span></span><span></span></a>
           </div>

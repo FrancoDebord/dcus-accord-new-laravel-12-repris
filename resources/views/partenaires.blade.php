@@ -14,47 +14,47 @@
             </div>
             @endforeach
             <!--div class="col-lg-2 col-md-3 col-6 d-flex align-items-center justify-content-center">
-                <a href="#"><img src="{{ asset('storage/assets/img/clients/uac.png') }}" class="img-fluid" alt=""></a>
+                <a href="#"><img src="{{ asset('assets/img/clients/uac.png') }}" class="img-fluid" alt=""></a>
                 </div>
     
                 <div class="col-lg-2 col-md-3 col-6 d-flex align-items-center mb-4 justify-content-center">
-                <a href="#"><img src="{{ asset('storage/assets/img/clients/universite-de-parakou.jpeg') }}" class="img-fluid" alt=""></a>
+                <a href="#"><img src="{{ asset('assets/img/clients/universite-de-parakou.jpeg') }}" class="img-fluid" alt=""></a>
                 </div>
     
                 <div class="col-lg-2 col-md-3 col-6 d-flex align-items-center justify-content-center">
-                <a href="#"><img src="{{ asset('storage/assets/img/clients/afd.png') }}" class="img-fluid" alt=""></a>
+                <a href="#"><img src="{{ asset('assets/img/clients/afd.png') }}" class="img-fluid" alt=""></a>
                 </div>
     
                 <div class="col-lg-2 col-md-3 col-6 d-flex align-items-center mb-4 justify-content-center">
                 
-                <a href="#"><img src="{{ asset('storage/assets/img/clients/abevrit.png') }}" class="img-fluid" alt=""></a>
+                <a href="#"><img src="{{ asset('assets/img/clients/abevrit.png') }}" class="img-fluid" alt=""></a>
                 </div> 
     
                 <div class="col-lg-2 col-md-3 col-6 d-flex align-items-center  justify-content-center">
-                <a href="#"><img src="{{ asset('storage/assets/img/clients/cbsrst.jpg') }}" class="img-fluid" alt=""></a>
+                <a href="#"><img src="{{ asset('assets/img/clients/cbsrst.jpg') }}" class="img-fluid" alt=""></a>
                 </div>
     
                 <div class="col-lg-2 col-md-3 col-6 d-flex align-items-center mb-4 justify-content-center">
-                <a href="#"><img src="{{ asset('storage/assets/img/clients/fnrsit.png') }}" class="img-fluid" alt=""></a>
+                <a href="#"><img src="{{ asset('assets/img/clients/fnrsit.png') }}" class="img-fluid" alt=""></a>
                 </div>
                
                 <div class="col-lg-2 col-md-3 col-6 d-flex align-items-center justify-content-center">
-                    <a href="#"><img src="{{ asset('storage/assets/img/clients/unstim.jpg') }}" class="img-fluid" alt=""></a>
+                    <a href="#"><img src="{{ asset('assets/img/clients/unstim.jpg') }}" class="img-fluid" alt=""></a>
                 </div>
                 <div class="col-lg-2 col-md-3 col-6 d-flex align-items-center mb-4 justify-content-center">
-                    <a href="#"><img src="{{ asset('storage/assets/img/clients/ird.png') }}" class="img-fluid" alt=""></a>
+                    <a href="#"><img src="{{ asset('assets/img/clients/ird.png') }}" class="img-fluid" alt=""></a>
                 </div>
                 <div class="col-lg-2 col-md-3 col-6 d-flex align-items-center justify-content-center">
-                    <a href="#"><img src="{{ asset('storage/assets/img/clients/una.png') }}" class="img-fluid" alt=""></a>
+                    <a href="#"><img src="{{ asset('assets/img/clients/una.png') }}" class="img-fluid" alt=""></a>
                 </div>
                 <div class="col-lg-2 col-md-3 col-6 d-flex align-items-center mb-4 justify-content-center">
-                    <a href="#"><img src="{{ asset('storage/assets/img/clients/inrab.jpg') }}" class="img-fluid" alt=""></a>
+                    <a href="#"><img src="{{ asset('assets/img/clients/inrab.jpg') }}" class="img-fluid" alt=""></a>
                 </div>
                 <div class="col-lg-2 col-md-3 col-6 d-flex align-items-center mb-4 justify-content-center">
-                    <a href="#"><img src="{{ asset('storage/assets/img/clients/auf.png') }}" class="img-fluid" alt=""></a>
+                    <a href="#"><img src="{{ asset('assets/img/clients/auf.png') }}" class="img-fluid" alt=""></a>
                 </div>
                 <div class="col-lg-2 col-md-3 col-6 d-flex align-items-center mb-4 justify-content-center">
-                    <a href="#"><img src="{{ asset('storage/assets/img/clients/banquemondiale.png') }}" class="img-fluid" alt=""></a>
+                    <a href="#"><img src="{{ asset('assets/img/clients/banquemondiale.png') }}" class="img-fluid" alt=""></a>
                 </div-->
 
         </div>

@@ -2,23 +2,23 @@
 
 
 @section('css')
-    <link rel="stylesheet" href="{{ asset('storage/assets/css/css_interrogation_accord.css') }}">
+    <link rel="stylesheet" href="{{ asset('assets/css/css_interrogation_accord.css') }}">
 @endsection
 
 @section('css_vendor')
-    <link rel="stylesheet" href="{{ asset('storage/assets/dataTables/Buttons-1.6.5/css/buttons.dataTables.min.css') }}">
+    <link rel="stylesheet" href="{{ asset('assets/dataTables/Buttons-1.6.5/css/buttons.dataTables.min.css') }}">
 @endsection
 
 @section('js')
-    <script src="{{ asset("storage/assets/js/javascript_projets_accords_operationnels.js") }}"></script>
+    <script src="{{ asset("assets/js/javascript_projets_accords_operationnels.js") }}"></script>
 @endsection
 
 @section('js_vendor')
-    <script src="{{ asset('storage/assets/dataTables/Buttons-1.6.5/js/dataTables.buttons.js') }}"></script>
-    <script src="{{ asset('storage/assets/dataTables/Buttons-1.6.5/js/buttons.html5.min.js') }}"></script>
-    <script src="{{ asset('storage/assets/dataTables/JSZip-3.10.1/jszip.min.js') }}"></script>
-    <script src="{{ asset('storage/assets/dataTables/pdfmake-0.2.7/pdfmake.min.js') }}"></script>
-    <script src="{{ asset('storage/assets/dataTables/pdfmake-0.2.7/vfs_fonts.js') }}"></script>
+    <script src="{{ asset('assets/dataTables/Buttons-1.6.5/js/dataTables.buttons.js') }}"></script>
+    <script src="{{ asset('assets/dataTables/Buttons-1.6.5/js/buttons.html5.min.js') }}"></script>
+    <script src="{{ asset('assets/dataTables/JSZip-3.10.1/jszip.min.js') }}"></script>
+    <script src="{{ asset('assets/dataTables/pdfmake-0.2.7/pdfmake.min.js') }}"></script>
+    <script src="{{ asset('assets/dataTables/pdfmake-0.2.7/vfs_fonts.js') }}"></script>
 @endsection
 
 @section('header-title')

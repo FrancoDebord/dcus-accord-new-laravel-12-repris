@@ -4,7 +4,7 @@
 @section('content')
     <section  class="hero_mini d-flex align-items-center mb-5">
             <figure class="relative fill_mini">
-                <img src="{{asset('storage/assets/img/classeur.JPG')}}" class="home_cover_img">
+                <img src="{{asset('assets/img/classeur.JPG')}}" class="home_cover_img">
             </figure>
             
             <div class="mask_mini"></div>

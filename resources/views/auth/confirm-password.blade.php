@@ -8,14 +8,12 @@
     <meta name="description" content="">
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
     <meta name="robots" content="all,follow">
-    <link rel="stylesheet" href="{{ asset("storage/vendor/bootstrap/css/bootstrap.min.css")}}">
-    <link rel="stylesheet" href="{{ asset("storage/vendor/font-awesome/css/font-awesome.min.css")}}">
-    <link rel="stylesheet" href="{{ asset("storage/vendor/css/fontastic.css")}}">
+    <link rel="stylesheet" href="{{ asset("assets/vendor/bootstrap/css/bootstrap.min.css")}}">
+    <link rel="stylesheet" href="{{ asset("assets/font-awesome/css/font-awesome.min.css")}}">
     <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Poppins:300,400,700">
     <link href='https://fonts.googleapis.com/css?family=Montserrat' rel='stylesheet'>
-    <link rel="stylesheet" href="{{ asset("storage/vendor/css/style.default.css")}}" id="theme-stylesheet">
-    <link rel="stylesheet" href="{{ asset("storage/vendor/css/custom.css")}}">
-    <link rel="shortcut icon" href="{{ asset("storage/vendor/img/favicon.ico")}}">
+    <link rel="stylesheet" href="{{ asset("assets/css/auth-theme.css")}}" id="theme-stylesheet">
+    <link rel="shortcut icon" href="{{ asset("assets/img/logocus.png")}}">
   </head>
   <body>
     <div class="page login-page">
@@ -27,7 +25,7 @@
                 <div class="content px-4">
                   <div class="col-md-6 px-1 pb-2">
                     <a href="{{ url('/') }}" class="logo mr-auto">
-                      <img src="{{ asset('storage/assets/img/logocus.png') }}" alt="" class="img-fluid">
+                      <img src="{{ asset('assets/img/logocus.png') }}" alt="" class="img-fluid">
                     </a>
                   </div>
                   <div class="logo">
@@ -66,9 +64,7 @@
         </div>
       </div>
     </div>
-    <script src="{{ asset("storage/vendor/jquery/jquery.min.js")}}"></script>
-    <script src="{{ asset("storage/vendor/popper.js/umd/popper.min.js")}}"> </script>
-    <script src="{{ asset("storage/vendor/bootstrap/js/bootstrap.min.js")}}"></script>
-    <script src="{{ asset("storage/vendor/js/front.js")}}"></script>
+    <script src="{{ asset("assets/vendor/jquery/jquery.min.js")}}"></script>
+    <script src="{{ asset("assets/vendor/bootstrap/js/bootstrap.bundle.min.js")}}"></script>
   </body>
 </html>

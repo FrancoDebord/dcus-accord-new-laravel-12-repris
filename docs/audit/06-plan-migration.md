@@ -393,6 +393,28 @@ Chantier dédié, ouvert directement à la suite du gap découvert à l'Étape 1
 
 ---
 
+## Correctif hors plan — CSS/JS cassés sur l'intégralité de l'application ✅ Fait
+
+**Signalé par le porteur de mission** ("Les vues ne s'affichent pas bien. Les fichiers CSS ne sont pas bien chargés") après une première ouverture réelle dans un navigateur — un angle mort total de toute la méthodologie de test suivie jusqu'ici. Chaque module, de l'Étape 9 à l'Étape 11, a été vérifié par rendu de contenu (tinker `->render()`, ou `curl` + recherche de texte/statut HTTP), **jamais par un vrai chargement de page dans un navigateur** ni même par une vérification que les fichiers CSS/JS référencés existent réellement. Un gros angle mort méthodologique, maintenant comblé.
+
+**Cause racine** : absolument toutes les pages de l'application (panneau admin, pages d'authentification, site public — 32 fichiers Blade) référençaient leurs CSS/JS/images via `asset('storage/...')`. Or `public/storage` (lien symbolique Laravel standard) n'a jamais existé dans ce dépôt, et `storage/app/public` (sa cible) est vide. **Ce n'est pas une régression de cette migration** : le même chemin cassé existe déjà à l'identique dans `resources/views01/` (l'ancienne copie de sauvegarde des vues, jamais modifiée) — le bug existe donc depuis avant le début de la mission elle-même. Les vrais fichiers vivent sous `public/assets/`, jamais sous `public/storage/`.
+
+**Deux conventions de chemins différentes selon l'origine du template**, jamais unifiées :
+- Site public (`resources/views/index.blade.php`, hérité par toutes les pages front) : chemins de la forme `storage/assets/vendor/X` — retirer seulement le préfixe `storage/` suffit, tout le reste existe bien sous `public/assets/`.
+- Panneau admin (`admin/index.blade.php`, thème Bootstrapious "Boxes" reconnu à la mention "bootstrapious.com/donate" laissée dans le HTML) et pages d'authentification : chemins de la forme `storage/vendor/X` (sans "assets" intermédiaire) pour les bibliothèques, correspondance différente selon la bibliothèque.
+
+**Fichiers réellement introuvables nulle part dans ce dépôt** (jamais versionnés, probablement déployés à la main sur le serveur de production d'origine puis jamais rapatriés) : la feuille de style principale du thème admin (`style.default.css`), sa police d'icônes (`fontastic.css`), une feuille de surcharge (`custom.css`), le favicon dédié, et une poignée de scripts utilitaires mineurs (`front.js`, `charts-home.js`, `jquery.cookie.js` — confirmé inutilisé par le code réel, `jquery.validate.min.js` — validation client optionnelle, la validation serveur reste intacte). Popper.js manquant également, remplacé par `bootstrap.bundle.min.js` (Bootstrap 4 l'inclut déjà).
+
+**Deux nouvelles feuilles de style écrites** pour combler la disparition du thème original (`public/assets/css/admin-theme.css`, `public/assets/css/auth-theme.css`) : recréent la mise en page structurelle (sidebar fixe + bascule mobile, header, cartes de statistiques du dashboard avec la palette de couleurs `bg-violet/red/green/...` déjà utilisée par les vues, formulaires à labels flottants des pages de connexion) sur laquelle comptaient déjà les classes CSS des vues existantes — pas une reproduction pixel pour pixel du thème perdu, mais une mise en page réellement fonctionnelle et cohérente plutôt que du Bootstrap brut.
+
+**Bugs supplémentaires trouvés et corrigés au passage**, tous des références à des fichiers différents de ceux réellement fournis sur le disque : avatar par défaut de la sidebar (`avatar-default.png`, jamais présent — remplacé par une icône Font Awesome), logo du header (chemin dupliqué avec un préfixe différent des autres logos de la même page).
+
+- **Fichiers concernés** : 32 vues Blade (toutes celles référençant `storage/assets/`ou `storage/vendor/`, hors fichiers déjà orphelins/backups), 2 nouvelles feuilles de style (`admin-theme.css`, `auth-theme.css`).
+- **Hors de portée** : reproduire pixel pour pixel le thème Bootstrapious "Boxes" original (licence commerciale/attribution, fichiers sources introuvables sans accès à l'ancien serveur de production) — les nouvelles feuilles de style fournissent une mise en page propre et fonctionnelle sur les mêmes classes CSS, pas une copie exacte.
+- **Tests faits** : rendu réel de chaque catégorie de page (accueil public, page de contenu public, page de connexion, dashboard admin, page profil, module 5) via `php artisan serve` + `curl`, puis extraction systématique de **tous** les attributs `href`/`src` pointant vers `assets/`ou `storage/` dans le HTML rendu et vérification individuelle du code HTTP de chacun (0 restant en échec, contre des dizaines de 404 avant correctif). Non-régression complète de tous les modules précédents.
+
+---
+
 ## Étape 12 — Développer les fonctionnalités nouvelles de l'offre
 
 - **Fichiers concernés** : `Api/V1/*Controller`, `RapportDynamiqueService`, `SyncPartenaireService`, `AuditObserver`, interface Admin de l'espace EPES (filtrage `categorie_institution = epes`).

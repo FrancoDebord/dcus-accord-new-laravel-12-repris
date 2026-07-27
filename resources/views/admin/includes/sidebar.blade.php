@@ -3,8 +3,8 @@
 
     <!-- Sidebar Header-->
     <div class="sidebar-header d-flex align-items-center">
-        <div class=" mt-0">
-        <img src="{{ asset("storage/vendor/img/avatar-default.png")}}" height='40px' alt="..." class=" rounded-circle">
+        <div class=" mt-0 mr-2">
+        <i class="fa fa-user-circle" style="font-size: 40px; color: #c9d2e3;"></i>
         </div>
         <div class="title">
             <h1 class="h4">{{ Auth::user()->name??"" }}</h1>

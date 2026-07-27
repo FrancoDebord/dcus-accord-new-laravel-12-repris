@@ -31,7 +31,7 @@
         <meta property="og:description"
             content="Cette plateforme concerne tous les accords cadres, accords de coopération inter-universitaires entre des universités béninoises et étrangères, des institutions béninoises avec d'autres pays ou institutions multi-latérales." />
 
-        <meta property="og:image" content="{{ asset('storage/assets/img/armoiries.png') }}" />
+        <meta property="og:image" content="{{ asset('assets/img/armoiries.png') }}" />
 
         <meta property="og:url" content="https://cooperation-universitaire.bj/public/" />
 
@@ -44,7 +44,7 @@
         <meta name="twitter:description"
             content="Cette plateforme concerne tous les accords cadres, accords de coopération inter-universitaires entre des universités béninoises et étrangères, des institutions béninoises avec d'autres pays ou institutions multi-latérales.">
 
-        <meta name="twitter:image" content="{{ asset('storage/assets/img/armoiries.png') }}">
+        <meta name="twitter:image" content="{{ asset('assets/img/armoiries.png') }}">
 
         <meta name="twitter:site" content="https://cooperation-universitaire.bj/public/">
 
@@ -53,34 +53,34 @@
 
         @yield('meta_facebook')
         <!-- Favicons -->
-        <link href="{{ asset('storage/assets/img/armoiries.png') }}" rel="icon">
-        <link href="{{ asset('storage/assets/img/armoiries.png') }}" rel="armoiries">
+        <link href="{{ asset('assets/img/armoiries.png') }}" rel="icon">
+        <link href="{{ asset('assets/img/armoiries.png') }}" rel="armoiries">
         <link rel="canonical" href="https://cooperation-universitaire.bj/public/" />
         <!-- Google Fonts -->
         <!-- Vendor CSS Files -->
-        <link href="{{ asset('storage/assets/vendor/bootstrap/css/bootstrap.min.css') }}" rel="stylesheet">
+        <link href="{{ asset('assets/vendor/bootstrap/css/bootstrap.min.css') }}" rel="stylesheet">
 
-        <link href="{{ asset('storage/assets/vendor/boxicons/css/boxicons.min.css') }}" rel="stylesheet">
-        <link href="{{ asset('storage/assets/vendor/remixicon/remixicon.css') }}" rel="stylesheet">
-        <link href="{{ asset('storage/assets/vendor/venobox/venobox.css') }}" rel="stylesheet"-->
+        <link href="{{ asset('assets/vendor/boxicons/css/boxicons.min.css') }}" rel="stylesheet">
+        <link href="{{ asset('assets/vendor/remixicon/remixicon.css') }}" rel="stylesheet">
+        <link href="{{ asset('assets/vendor/venobox/venobox.css') }}" rel="stylesheet"-->
 
-        <link href="{{ asset('storage/assets/vendor/simplelineicons/css/simple-line-icons.css') }}" rel="stylesheet">
-        <link href="{{ asset('storage/assets/font-awesome/css/font-awesome.css') }}" rel="stylesheet">
-        <link href="{{ asset('storage/assets/vendor/owl.carousel/assets/owl.carousel.min.css') }}" rel="stylesheet">
-        <link href="{{ asset('storage/assets/vendor/aos/aos.css') }}" rel="stylesheet">
-        <link rel="stylesheet" href="{{ asset('storage/assets/chartjs/Chart.min.css') }}" id="theme-stylesheet">
-        <link rel="stylesheet" href="{{ asset('storage/assets/bootstrap_select/css/bootstrap-select.min.css') }}">
+        <link href="{{ asset('assets/vendor/simplelineicons/css/simple-line-icons.css') }}" rel="stylesheet">
+        <link href="{{ asset('assets/font-awesome/css/font-awesome.css') }}" rel="stylesheet">
+        <link href="{{ asset('assets/vendor/owl.carousel/assets/owl.carousel.min.css') }}" rel="stylesheet">
+        <link href="{{ asset('assets/vendor/aos/aos.css') }}" rel="stylesheet">
+        <link rel="stylesheet" href="{{ asset('assets/chartjs/Chart.min.css') }}" id="theme-stylesheet">
+        <link rel="stylesheet" href="{{ asset('assets/bootstrap_select/css/bootstrap-select.min.css') }}">
 
-        <link rel="stylesheet" href="{{ asset('storage/assets/dataTables/datatables.min.css') }}">
+        <link rel="stylesheet" href="{{ asset('assets/dataTables/datatables.min.css') }}">
         <link rel="stylesheet"
-            href="{{ asset('storage/assets/dataTables/DataTables-1.10.22/css/dataTables.bootstrap4.min.css') }}">
+            href="{{ asset('assets/dataTables/DataTables-1.10.22/css/dataTables.bootstrap4.min.css') }}">
         <link rel="stylesheet"
-            href="{{ asset('storage/assets/dataTables/Buttons-1.6.5/css/buttons.bootstrap4.min.css') }}">
+            href="{{ asset('assets/dataTables/Buttons-1.6.5/css/buttons.bootstrap4.min.css') }}">
 
         <!-- Template Main CSS File -->
-        {{-- <link href="{{ asset('storage/assets/css/style_actualite_accueil.css') }}" rel="stylesheet"> --}}
-        <link href="{{ asset('storage/assets/css/style.css') }}" rel="stylesheet">
-        <link href="{{ asset('storage/assets/css/style_frontend_add.css') }}" rel="stylesheet">
+        {{-- <link href="{{ asset('assets/css/style_actualite_accueil.css') }}" rel="stylesheet"> --}}
+        <link href="{{ asset('assets/css/style.css') }}" rel="stylesheet">
+        <link href="{{ asset('assets/css/style_frontend_add.css') }}" rel="stylesheet">
         @yield('css')
 
 
@@ -98,7 +98,7 @@
                     <div class="col-12 col-sm-12 col-md-12 col-lg-3 col-xl-4 ">
 
                         <a href="{{ url('/') }}" class="logo mr-auto">
-                            <img src="{{ asset('storage/assets/img/logo-mesrs-benin.png') }}" alt=""
+                            <img src="{{ asset('assets/img/logo-mesrs-benin.png') }}" alt=""
                                 class="img-fluid">
                         </a>
 
@@ -314,28 +314,28 @@
         <div id="fb-root"></div>
 
         <!-- Vendor JS Files -->
-        <script src="{{ asset('storage/assets/vendor/jquery/jquery.min.js') }}"></script>
-        <script src="{{ asset('storage/assets/vendor/bootstrap/js/bootstrap.bundle.min.js') }}"></script>
-        <script src="{{ asset('storage/assets/vendor/jquery.easing/jquery.easing.min.js') }}"></script>
-        <script src="{{ asset('storage/assets/vendor/php-email-form/validate.js') }}"></script>
-        <script src="{{ asset('storage/assets/vendor/waypoints/jquery.waypoints.min.js') }}"></script>
-        <script src="{{ asset('storage/assets/vendor/isotope-layout/isotope.pkgd.min.js') }}"></script>
-        <script src="{{ asset('storage/assets/vendor/venobox/venobox.min.js') }}"></script>
-        <script src="{{ asset('storage/assets/vendor/owl.carousel/owl.carousel.min.js') }}"></script>
-        <script src="{{ asset('storage/assets/vendor/aos/aos.js') }}"></script>
-        <script src="{{ asset('storage/assets/vendor/counterup/counterup.min.js') }}"></script>
-        <script src="{{ asset('storage/assets/chartjs/Chart.min.js') }}"></script>
-        <script src="{{ asset('storage/assets/bootstrap_select/js/bootstrap-select.min.js') }}"></script>
-        <script src="{{ asset('storage/assets/bootstrap_select/js/i18n/defaults-fr_FR.min.js') }}"></script>
-        <script src="{{ asset('storage/assets/dataTables/datatables.min.js') }}"></script>
-        <script src="{{ asset('storage/assets/dataTables/DataTables-1.10.22/js/dataTables.bootstrap4.min.js') }}"></script>
-        <script src="{{ asset('storage/assets/dataTables/Buttons-1.6.5/js/buttons.bootstrap4.min.js') }}"></script>
+        <script src="{{ asset('assets/vendor/jquery/jquery.min.js') }}"></script>
+        <script src="{{ asset('assets/vendor/bootstrap/js/bootstrap.bundle.min.js') }}"></script>
+        <script src="{{ asset('assets/vendor/jquery.easing/jquery.easing.min.js') }}"></script>
+        <script src="{{ asset('assets/vendor/php-email-form/validate.js') }}"></script>
+        <script src="{{ asset('assets/vendor/waypoints/jquery.waypoints.min.js') }}"></script>
+        <script src="{{ asset('assets/vendor/isotope-layout/isotope.pkgd.min.js') }}"></script>
+        <script src="{{ asset('assets/vendor/venobox/venobox.min.js') }}"></script>
+        <script src="{{ asset('assets/vendor/owl.carousel/owl.carousel.min.js') }}"></script>
+        <script src="{{ asset('assets/vendor/aos/aos.js') }}"></script>
+        <script src="{{ asset('assets/vendor/counterup/counterup.min.js') }}"></script>
+        <script src="{{ asset('assets/chartjs/Chart.min.js') }}"></script>
+        <script src="{{ asset('assets/bootstrap_select/js/bootstrap-select.min.js') }}"></script>
+        <script src="{{ asset('assets/bootstrap_select/js/i18n/defaults-fr_FR.min.js') }}"></script>
+        <script src="{{ asset('assets/dataTables/datatables.min.js') }}"></script>
+        <script src="{{ asset('assets/dataTables/DataTables-1.10.22/js/dataTables.bootstrap4.min.js') }}"></script>
+        <script src="{{ asset('assets/dataTables/Buttons-1.6.5/js/buttons.bootstrap4.min.js') }}"></script>
 
 
         <!-- Template Main JS File -->
-        <script src="{{ asset('storage/assets/js/main.js') }}"></script>
-        {{-- <script src="{{ asset('storage/assets/js/javascript_actualite_accueil.js') }}"></script> --}}
-        <script src="{{ asset('storage/assets/js/javascript_frontend.js') }}"></script>
+        <script src="{{ asset('assets/js/main.js') }}"></script>
+        {{-- <script src="{{ asset('assets/js/javascript_actualite_accueil.js') }}"></script> --}}
+        <script src="{{ asset('assets/js/javascript_frontend.js') }}"></script>
 
         <!-- Load Facebook SDK for JavaScript -->
         <script>

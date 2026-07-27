@@ -13,7 +13,7 @@
     <!-- ======= Hero Section ======= -->
     <section id="hero" class="align-items-center py-0">
         <figure class=" fill">
-            <img src="{{ asset('storage/assets/img/cover_home.jpg') }}" class="home_cover_img">
+            <img src="{{ asset('assets/img/cover_home.jpg') }}" class="home_cover_img">
         </figure>
         <div class="mask"></div>
 

@@ -106,7 +106,7 @@
                     <div class="row bg-white has-shadow">
                         <div class="left-col col-12 d-flex align-items-center justify-content-between">
                             <div class="project-title d-flex align-items-center">
-                                <div class="image has-shadow"><img src="{{ asset('storage/assets/img/accords1.jpg') }}"
+                                <div class="image has-shadow"><img src="{{ asset('assets/img/accords1.jpg') }}"
                                         alt="..." class="img-fluid"></div>
                                 <div class="text">
                                     <h3 class="h4">
@@ -146,24 +146,24 @@
 @endsection
 
 @section('js_vendor')
-    <script src="{{ asset('storage/assets/leaflet/leaflet.js') }}"></script>
-    <script src="{{ asset('storage/assets/leaflet/markerCluster/leaflet.markercluster.js') }}"></script>
+    <script src="{{ asset('assets/leaflet/leaflet.js') }}"></script>
+    <script src="{{ asset('assets/leaflet/markerCluster/leaflet.markercluster.js') }}"></script>
 
-    <script src="{{ asset('storage/assets/dataTables/Buttons-1.6.5/js/dataTables.buttons.js') }}"></script>
-    <script src="{{ asset('storage/assets/dataTables/Buttons-1.6.5/js/buttons.html5.min.js') }}"></script>
-    <script src="{{ asset('storage/assets/dataTables/JSZip-3.10.1/jszip.min.js') }}"></script>
-    <script src="{{ asset('storage/assets/dataTables/pdfmake-0.2.7/pdfmake.min.js') }}"></script>
-    <script src="{{ asset('storage/assets/dataTables/pdfmake-0.2.7/vfs_fonts.js') }}"></script>
+    <script src="{{ asset('assets/dataTables/Buttons-1.6.5/js/dataTables.buttons.js') }}"></script>
+    <script src="{{ asset('assets/dataTables/Buttons-1.6.5/js/buttons.html5.min.js') }}"></script>
+    <script src="{{ asset('assets/dataTables/JSZip-3.10.1/jszip.min.js') }}"></script>
+    <script src="{{ asset('assets/dataTables/pdfmake-0.2.7/pdfmake.min.js') }}"></script>
+    <script src="{{ asset('assets/dataTables/pdfmake-0.2.7/vfs_fonts.js') }}"></script>
 @endsection
 
 @section('js')
-    <script src="{{ asset('storage/assets/js/javascript_admin_map.js') }}"></script>
+    <script src="{{ asset('assets/js/javascript_admin_map.js') }}"></script>
 @endsection
 @section('css_vendor')
-    <link rel="stylesheet" href="{{ asset('storage/assets/leaflet/leaflet.css') }}" />
-    <link rel="stylesheet" href="{{ asset('storage/assets/leaflet/markerCluster/MarkerCluster.css') }}">
+    <link rel="stylesheet" href="{{ asset('assets/leaflet/leaflet.css') }}" />
+    <link rel="stylesheet" href="{{ asset('assets/leaflet/markerCluster/MarkerCluster.css') }}">
 
-    <link rel="stylesheet" href="{{ asset('storage/assets/dataTables/Buttons-1.6.5/css/buttons.dataTables.min.css') }}">
+    <link rel="stylesheet" href="{{ asset('assets/dataTables/Buttons-1.6.5/css/buttons.dataTables.min.css') }}">
 @endsection
 
 @section('css')

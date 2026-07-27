@@ -1,0 +1,306 @@
+/*
+ * Feuille de style du panneau admin (Étape 11+ : "redo interfaces").
+ * Remplace storage/vendor/css/style.default.css, jamais présent dans ce dépôt
+ * (probablement un thème Bootstrapious "Boxes" jamais versionné) -- recrée la mise en page
+ * structurelle (sidebar fixe, header, cartes de statistiques du dashboard) sur laquelle
+ * comptaient les vues existantes, sans reproduire le thème original pixel pour pixel.
+ */
+
+:root {
+  --sidebar-width: 250px;
+  --header-height: 60px;
+  --color-violet: #7b61ff;
+  --color-red: #e6543d;
+  --color-green: #33c481;
+  --color-orange: #f7a35c;
+  --color-blue: #4d8af0;
+  --color-gray: #8f9bb3;
+  --color-info: #23b7e5;
+  --color-primary: #4a7dff;
+  --color-warning: #f4b400;
+  --color-danger: #e6543d;
+  --color-success: #33c481;
+  --color-yellow: #ffd160;
+  --color-secondary: #6c757d;
+  --color-primary-2: #2f4b7c;
+}
+
+body {
+  background: #f4f6f9;
+  color: #37424a;
+}
+
+a {
+  transition: color .15s ease-in-out;
+}
+
+/* ===== Page shell ===== */
+.page {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.page-content {
+  flex: 1 0 auto;
+}
+
+/* ===== Header ===== */
+.header {
+  background: #fff;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, .08);
+  position: sticky;
+  top: 0;
+  z-index: 1030;
+  height: var(--header-height);
+}
+
+.header .navbar {
+  height: var(--header-height);
+  padding: 0 1rem;
+}
+
+.navbar-holder {
+  height: 100%;
+}
+
+.navbar-brand img {
+  max-height: 42px;
+}
+
+.menu-btn {
+  display: none;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 24px;
+  height: 18px;
+  cursor: pointer;
+}
+
+.menu-btn span {
+  display: block;
+  height: 2px;
+  width: 100%;
+  background: #37424a;
+}
+
+.nav-menu {
+  margin: 0;
+}
+
+.nav-menu .nav-link {
+  color: #37424a;
+  padding: .375rem .75rem;
+}
+
+.nav-menu .logout {
+  background: #f4f6f9;
+}
+
+.nav-menu .logout:hover {
+  background: var(--color-danger);
+  color: #fff;
+}
+
+/* ===== Sidebar ===== */
+.side-navbar {
+  flex: 0 0 var(--sidebar-width);
+  width: var(--sidebar-width);
+  background: #232b3d;
+  color: #c9d2e3;
+  min-height: calc(100vh - var(--header-height));
+  overflow-y: auto;
+}
+
+.sidebar-header {
+  padding: 1rem;
+  border-bottom: 1px solid rgba(255, 255, 255, .08);
+}
+
+.sidebar-header .title h1 {
+  color: #fff;
+  margin-bottom: .1rem;
+}
+
+.sidebar-header .title p {
+  color: #8f9bb3;
+  font-size: .8rem;
+  margin: 0;
+}
+
+.side-navbar .heading {
+  display: block;
+  padding: 1rem 1rem 0;
+  font-size: .75rem;
+  text-transform: uppercase;
+  letter-spacing: .05em;
+  color: #6b7690;
+}
+
+.side-navbar .main_menu > ul > li > a,
+.side-navbar .main_menu ul ul li a {
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+  padding: .6rem 1rem;
+  color: #c9d2e3;
+  text-decoration: none;
+}
+
+.side-navbar .main_menu ul ul li a {
+  padding-left: 2.25rem;
+  font-size: .9rem;
+}
+
+.side-navbar .main_menu li a:hover,
+.side-navbar .main_menu li.active > a {
+  background: rgba(255, 255, 255, .06);
+  color: #fff;
+}
+
+.side-navbar .main_menu i {
+  width: 1.25rem;
+  text-align: center;
+}
+
+.side-navbar a.btn {
+  color: #c9d2e3;
+  border: 1px solid rgba(255, 255, 255, .15);
+}
+
+/* ===== Content ===== */
+.section-bg {
+  display: block;
+  padding: 1.5rem 0;
+}
+
+.card {
+  border: none;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, .08);
+  margin-bottom: 1rem;
+}
+
+.card-header {
+  background: #fff;
+  border-bottom: 1px solid #eef1f5;
+}
+
+.has-shadow {
+  box-shadow: 0 1px 3px rgba(0, 0, 0, .08);
+}
+
+/* ===== Dashboard: quick counts ===== */
+.dashboard-counts .item,
+.dashboard-header .statistic {
+  padding: 1rem;
+  width: 100%;
+}
+
+.dashboard-counts .icon,
+.statistics .icon {
+  width: 48px;
+  height: 48px;
+  min-width: 48px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-size: 1.1rem;
+  margin-right: 1rem;
+}
+
+.dashboard-counts .title {
+  flex: 1;
+  font-size: .85rem;
+  color: #6b7690;
+}
+
+.dashboard-counts .number {
+  font-weight: 700;
+  font-size: 1.1rem;
+}
+
+.statistic .text strong {
+  font-size: 1.1rem;
+  display: block;
+}
+
+.statistic .text small {
+  color: #6b7690;
+}
+
+.bg-violet { background: var(--color-violet); }
+.bg-red { background: var(--color-red); }
+.bg-green { background: var(--color-green); }
+.bg-orange { background: var(--color-orange); }
+.bg-blue { background: var(--color-blue); }
+.bg-gray { background: var(--color-gray); }
+.bg-info { background: var(--color-info); }
+.bg-warning { background: var(--color-warning); }
+.bg-danger { background: var(--color-danger); }
+.bg-success { background: var(--color-success); }
+.bg-yellow { background: var(--color-yellow); }
+.bg-secondary { background: var(--color-secondary); }
+.bg-primary-2 { background: var(--color-primary-2); }
+
+.text-violet { color: var(--color-violet); }
+
+/* ===== Dashboard: charts / projects ===== */
+.chart {
+  padding: .5rem;
+}
+
+.line-chart,
+.bar-chart {
+  background: #fff;
+  border-radius: .25rem;
+  padding: 1rem;
+  min-height: 220px;
+}
+
+.projects .project {
+  background: #fff;
+  border-radius: .25rem;
+  margin-bottom: .75rem;
+  padding: .75rem 1rem;
+}
+
+.projects .project .image img {
+  width: 48px;
+  height: 48px;
+  object-fit: cover;
+  border-radius: .25rem;
+  margin-right: .75rem;
+}
+
+/* ===== Responsive: sidebar collapses on small screens ===== */
+@media (max-width: 991.98px) {
+  .menu-btn {
+    display: flex;
+  }
+
+  .page-content {
+    position: relative;
+  }
+
+  .side-navbar {
+    position: fixed;
+    left: -100%;
+    top: var(--header-height);
+    height: calc(100vh - var(--header-height));
+    transition: left .2s ease-in-out;
+    z-index: 1020;
+  }
+
+  .side-navbar.show {
+    left: 0;
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  body {
+    background: #f4f6f9;
+    color: #37424a;
+  }
+}

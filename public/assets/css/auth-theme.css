@@ -1,0 +1,119 @@
+/*
+ * Pages d'authentification (login/register/forgot-password/reset-password/confirm-password/
+ * two-factor-challenge) : mêmes classes "style.default.css" jamais présentes dans ce dépôt
+ * (cf. public/assets/css/admin-theme.css). Feuille dédiée, plus légère, pour ces pages
+ * autonomes (n'étendent pas admin/index.blade.php).
+ */
+
+body {
+  background: #f4f6f9;
+  color: #37424a;
+}
+
+.login-page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+}
+
+.form-holder {
+  background: #fff;
+  border-radius: .5rem;
+  overflow: hidden;
+  width: 100%;
+}
+
+.form-holder.has-shadow {
+  box-shadow: 0 4px 24px rgba(0, 0, 0, .08);
+}
+
+.info {
+  background: linear-gradient(135deg, #2f4b7c, #1c2e4a);
+  color: #fff;
+  min-height: 100%;
+  padding: 2rem 0;
+}
+
+.info .logo h1 {
+  color: #fff;
+  font-size: 1.5rem;
+}
+
+.info p {
+  color: #c9d2e3;
+}
+
+.form .content {
+  padding: 2.5rem 2rem;
+}
+
+.form-group {
+  position: relative;
+  margin-bottom: 1.75rem;
+}
+
+.input-material {
+  width: 100%;
+  border: none;
+  border-bottom: 1px solid #d7dde5;
+  padding: .5rem .25rem;
+  background: transparent;
+  outline: none;
+}
+
+.input-material:focus {
+  border-bottom-color: #4a7dff;
+}
+
+.input-material.is-invalid {
+  border-bottom-color: #e6543d;
+}
+
+.label-material {
+  position: absolute;
+  top: .5rem;
+  left: .25rem;
+  color: #8f9bb3;
+  font-size: .9rem;
+  pointer-events: none;
+  transition: all .15s ease-in-out;
+}
+
+.input-material:focus ~ .label-material,
+.input-material:not(:placeholder-shown) ~ .label-material,
+.form-group input.input-material:valid ~ .label-material {
+  top: -.9rem;
+  font-size: .75rem;
+  color: #4a7dff;
+}
+
+.invalid-feedback {
+  display: block;
+  color: #e6543d;
+  font-size: .8rem;
+}
+
+.signup,
+.forgot-pass {
+  display: inline-block;
+  margin-top: .75rem;
+  color: #4a7dff;
+  text-decoration: none;
+}
+
+.signup:hover,
+.forgot-pass:hover {
+  text-decoration: underline;
+}
+
+.copyrights {
+  margin-top: 1rem;
+  color: #8f9bb3;
+  font-size: .8rem;
+}
+
+@media (max-width: 991.98px) {
+  .info {
+    min-height: auto;
+  }
+}

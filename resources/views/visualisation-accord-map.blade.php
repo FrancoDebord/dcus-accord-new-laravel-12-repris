@@ -20,7 +20,7 @@
         integrity="sha512-XQoYMqMTK8LvdxXYG3nZ448hOEQiglfqkJs1NOQV44cWnUrBc8PkAOcXy20w0vlaXaVUearIOBhiXZ5V3ynxwA=="
         crossorigin=""></script>
 
-    <script src="{{ asset('storage/assets/js/javascript_accord_map.js') }}"></script>
+    <script src="{{ asset('assets/js/javascript_accord_map.js') }}"></script>
 @endsection
 
 
@@ -28,7 +28,7 @@
 
     <section class="hero_mini clrear-fix align-items-top mb-0">
         <figure class=" fill_mini">
-            <img src="{{ asset('storage/assets/img/classeur.JPG') }}" class="home_cover_img">
+            <img src="{{ asset('assets/img/classeur.JPG') }}" class="home_cover_img">
         </figure>
 
         <div class="mask_mini"></div>
