@@ -485,8 +485,34 @@ class MigrateLegacyDataCommand extends Command
             DB::connection('new')->table('accord_etapes')->insert($insert);
         });
 
-        // pivot_accord_nature_accords est vide (0 ligne) dans l'existant :
-        // accord_natures reste vide, rien à migrer.
+        // pivot_accord_nature_accords est vide (0 ligne) dans l'existant, mais
+        // ce n'est PAS le seul mécanisme legacy de "nature d'accord" : la
+        // colonne texte accord_cooperations.nature_accord (ex: "Accord Cadre
+        // de Coopération", "Avenant"...) correspond exactement, par intitulé,
+        // aux 6 lignes déjà migrées dans le référentiel nature_accords - sans
+        // ce rattachement, la nature de 100% des 406 accords existants était
+        // silencieusement perdue (aucune colonne de repli ne la conservait).
+        $natureIdsByIntitule = DB::connection('new')->table('nature_accords')->pluck('id', 'intitule_nature');
+
+        DB::connection('legacy')->table('accord_cooperations')
+            ->orderBy('id')->chunk(200, function ($rows) use ($natureIdsByIntitule) {
+                $insert = [];
+                foreach ($rows as $r) {
+                    $natureId = $natureIdsByIntitule[$r->nature_accord] ?? null;
+                    if (!$natureId) {
+                        continue;
+                    }
+                    $insert[] = [
+                        'accord_id' => $r->id,
+                        'nature_accord_id' => $natureId,
+                        'created_at' => $r->created_at,
+                        'updated_at' => $r->updated_at,
+                    ];
+                }
+                if ($insert) {
+                    DB::connection('new')->table('accord_natures')->insert($insert);
+                }
+            });
     }
 
     private function mapRolePartenaireAccord(?string $legacy): string
