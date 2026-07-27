@@ -2,6 +2,7 @@
 
 namespace App\Providers;
 
+use App\Models\Accord;
 use App\Models\Axe;
 use App\Models\ArrimageOdd;
 use App\Models\ArrimagePnd;
@@ -12,6 +13,7 @@ use App\Models\OrganeTutelle;
 use App\Models\Partenaire;
 use App\Models\Pilier;
 use App\Models\SecteurActiviteProjet;
+use App\Policies\AccordPolicy;
 use App\Policies\PartenairePolicy;
 use App\Policies\ReferentielPolicy;
 use Illuminate\Foundation\Support\Providers\AuthServiceProvider as ServiceProvider;
@@ -35,6 +37,7 @@ class AuthServiceProvider extends ServiceProvider
         NatureAccord::class => ReferentielPolicy::class,
         EtapeAccord::class => ReferentielPolicy::class,
         Partenaire::class => PartenairePolicy::class,
+        Accord::class => AccordPolicy::class,
     ];
 
     /**

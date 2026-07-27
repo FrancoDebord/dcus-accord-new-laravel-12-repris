@@ -65,7 +65,12 @@ class Accord extends Model
 
     public function partenaires(): BelongsToMany
     {
+        // ->using() est nécessaire pour que le cast de AccordPartenaire::$casts
+        // (role -> AccordPartenaireRole) s'applique réellement : sans lui,
+        // Eloquent utilise un Pivot générique et $pivot->role reste une simple
+        // chaîne, faisant planter tout ->label() appelé dessus dans les vues.
         return $this->belongsToMany(Partenaire::class, 'accord_partenaires')
+            ->using(AccordPartenaire::class)
             ->withPivot(['role', 'appellation', 'date_signature'])
             ->withTimestamps();
     }

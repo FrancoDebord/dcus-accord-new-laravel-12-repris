@@ -40,6 +40,9 @@ class RequeteAjaxAdminController extends Controller
 
         $partenaire = Partenaire::find($request->id_partenaire);
 
+        if (! $partenaire || ! $request->user()->can('delete', $partenaire)) {
+            return response()->json(["message" => "Action non autorisée"], 403);
+        }
 
         $partenaire->delete();
 
@@ -49,13 +52,19 @@ class RequeteAjaxAdminController extends Controller
     }
 
     /**
-     *
+     * Une "structure affiliée" est un Partenaire avec partenaire_parent_id
+     * renseigné (Phase 3 §2) - RBAC "structure_affiliee_partenaire", distinct
+     * de "partenaires" bien que porté par le même modèle (cf. Étape 9 module 2).
      */
     public function softDeleteStructureAffiliee(Request $request){
 
         $structure = Partenaire::find($request->id_structure);
-        // $structure = StructureAffilieePartenaire::find($request->id_structure);
 
+        if (! $structure
+            || ! $request->user()->hasPermission('structure_affiliee_partenaire', 'delete')
+            || ! $request->user()->peutGererPartenaire($structure)) {
+            return response()->json(["message" => "Action non autorisée"], 403);
+        }
 
         $structure->delete();
 

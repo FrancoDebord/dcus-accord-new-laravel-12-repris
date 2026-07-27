@@ -69,9 +69,9 @@ $(function(e){
                     }
                 });
 
-                $.post(app_url + "admin/ajax/supprimerAccordCadre", { id_accord }, function(data, status) {
+                $.post(app_url + "admin/accord-cadre/" + id_accord, { _method: "DELETE" }, function(data, status) {
 
-                    alertify.success(data.message)
+                    alertify.success("Accord-cadre supprimé...")
                     $(".ligne-tableau-accord-cadre[data-id-accord-cadre='" + id_accord + "']").hide(500);
                 }, "json");
 

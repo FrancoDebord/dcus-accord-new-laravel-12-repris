@@ -608,9 +608,9 @@ $(function(e) {
                     }
                 });
 
-                $.post(app_url + "admin/ajax/supprimerAccordCooperation", { id_accord }, function(data, status) {
+                $.post(app_url + "admin/accord-cooperation/" + id_accord, { _method: "DELETE" }, function(data, status) {
 
-                    alertify.success(data.message)
+                    alertify.success("Accord supprimé...")
                     $(".ligne-tableau-accord[data-id-accord-cooperation='" + id_accord + "']").hide(500);
                 }, "json");
 

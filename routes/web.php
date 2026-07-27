@@ -101,73 +101,6 @@ Route::group(['prefix' => 'admin'], function () {
    
     // Route::get("/ajax/list-etablissement-partenaire","Admin\RequeteAjaxAdminController@getListEtablissementByPartenaireId")->name("getListEtablissementByPartenaireId");
    
-    Route::get("/ajax/saveListePartenairesAccord",
-    "Admin\RequeteAjaxAdminController@saveListePartenairesAccord")->name("saveListePartenairesAccord");
-    Route::post("/ajax/deletePartenaireAccord",
-    "Admin\RequeteAjaxAdminController@deletePartenaireAccord")->name("deletePartenaireAccord");
-    Route::post("/ajax/saveListeEtablissementsCibleAccord",
-    "Admin\RequeteAjaxAdminController@saveListeEtablissementsCibleAccord")->name("saveListeEtablissementsCibleAccord");
-    Route::post("/ajax/deleteEtablissementCibleAccord",
-    "Admin\RequeteAjaxAdminController@deleteEtablissementCibleAccord")->name("deleteEtablissementCibleAccord");
-    Route::get("/ajax/getEtapeAccordById",
-    "Admin\RequeteAjaxAdminController@getEtapeAccordById")->name("getEtapeAccordById");
-    Route::get("/ajax/getListPartenairesAccordsUL",
-    "Admin\RequeteAjaxAdminController@getListPartenairesAccordsUL")->name("getListPartenairesAccordsUL");
-    Route::get("/ajax/getListEtablissementsCiblesAccordsUL",
-    "Admin\RequeteAjaxAdminController@getListEtablissementsCiblesAccordsUL")->name("getListEtablissementsCiblesAccordsUL");
-
-    Route::get("/ajax/getListePartenairesAccordsOptionsPourEtablissementsCiblesModal",
-    "Admin\RequeteAjaxAdminController@getListePartenairesAccordsOptionsPourEtablissementsCiblesModal")
-    ->name("getListePartenairesAccordsOptionsPourEtablissementsCiblesModal");
-    Route::get("/ajax/getListePartenairesAccordsOptionsPourEtablissementsCiblesModalAddBDD",
-    "Admin\RequeteAjaxAdmin3Controller@getListePartenairesAccordsOptionsPourEtablissementsCiblesModalAddBDD")
-    ->name("getListePartenairesAccordsOptionsPourEtablissementsCiblesModalAddBDD");
-
-    Route::get("/ajax/getListEtablissementOptions","Admin\RequeteAjaxAdminController@getListEtablissementOptions")
-    ->name("getListEtablissementOptions");
-    Route::get("/ajax/getListEtablissementOptionsBDD","Admin\RequeteAjaxAdmin3Controller@getListEtablissementOptionsBDD")
-    ->name("getListEtablissementOptionsBDD");
-
-    Route::post("/ajax/mettreEnSessionPartenaireBeninois",
-    "Admin\RequeteAjaxAdminController@mettreEnSessionPartenaireBeninois")
-    ->name("mettreEnSessionPartenaireBeninois");
-
-
-    Route::post("/ajax/mettreEnSessionPartenaireBeneficiaire",
-    "Admin\RequeteAjaxAdminController@mettreEnSessionPartenaireBeneficiaire")
-    ->name("mettreEnSessionPartenaireBeneficiaire");
-
-
-    Route::get("/ajax/getListePartenairesAccordsOptionsPartenairesModal",
-    "Admin\RequeteAjaxAdminController@getListePartenairesAccordsOptionsPartenairesModal")
-    ->name("getListePartenairesAccordsOptionsPartenairesModal");
-    Route::post("/ajax/supprimerAccordCooperation","Admin\RequeteAjaxAdminController@supprimerAccordCooperation")
-    ->name("supprimerAccordCooperation");
-
-    Route::get("/ajax/verifierPartenairesAccordsEnregistres",
-    "Admin\RequeteAjaxAdmin3Controller@verifierPartenairesAccordsEnregistres")
-    ->name("verifierPartenairesAccordsEnregistres");
-    Route::post("/ajax/effacerSessionPartenairesAccords","Admin\RequeteAjaxAdmin3Controller@effacerSessionPartenairesAccords")
-    ->name("effacerSessionPartenairesAccords");
-
-    Route::get("/ajax/verifierEtablissementsEnregistres",
-    "Admin\RequeteAjaxAdmin3Controller@verifierEtablissementsEnregistres")
-    ->name("verifierEtablissementsEnregistres");
-    Route::post("/ajax/effacerSessionEtablissements","Admin\RequeteAjaxAdmin3Controller@effacerSessionEtablissements")
-    ->name("effacerSessionEtablissements");
-    Route::post("/ajax/saveEtablissementsCiblesBDD","Admin\RequeteAjaxAdmin3Controller@saveEtablissementsCiblesBDD")
-    ->name("saveEtablissementsCiblesBDD");
-    Route::post("/ajax/deleteEtablissementCibleFromAccordCooperation",
-    "Admin\RequeteAjaxAdmin3Controller@deleteEtablissementCibleFromAccordCooperation")
-    ->name("deletePartenaireFromAccordCooperation");
-
-
-    Route::post("/ajax/savePartenairesAccord","Admin\RequeteAjaxAdmin3Controller@savePartenairesAccord")
-    ->name("savePartenairesAccord");
-    Route::post("/ajax/deletePartenaireFromAccordCooperation",
-    "Admin\RequeteAjaxAdmin3Controller@deletePartenaireFromAccordCooperation")->name("deletePartenaireFromAccordCooperation");
-
-
     Route::post("/ajax/mettreEnSessionObjectifSpecifique",
     "Admin\RequeteAjaxAdminController@mettreEnSessionObjectifSpecifique")
     ->name("mettreEnSessionObjectifSpecifique");
@@ -576,12 +509,6 @@ Route::group(['prefix' => 'admin'], function () {
 
     Route::get("interrogation-accord","Admin\InterrogationAccordController@index")->name("interrogation-accord.index");
 
-
-    Route::get("/ajax/getPartenairesAccordCadre",
-    "Admin\RequeteAjaxAccordCadreController@getListePartenairesMultilateralOrPays")
-    ->name("getListePartenairesMultilateralOrPays");
-    Route::post("/ajax/supprimerAccordCadre","Admin\RequeteAjaxAccordCadreController@supprimerAccordCadre")
-    ->name("supprimerAccordCadre");
 
     Route::get("/ajax/getElementsCriteriaForPartenaireAndRegion",
     "Admin\RequeteAjaxInterrogationAccordController@getElementsCriteriaForPartenaireAndRegion")
