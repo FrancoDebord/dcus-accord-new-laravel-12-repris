@@ -165,7 +165,7 @@
                 <li class="{{ Request::segment(3) == 'list-odd' ? 'active' : '' }}"><a href="{{ route("getListODD") }}"> <i class="fa fa-yoast"></i> Les ODD</a></li>
                 <li class="{{ Request::segment(3) == 'list-pnd' ? 'active' : '' }}"><a href="{{ route("getListPND") }}"> <i class="fa fa-yelp"></i> Les PND</a></li>
                 <li class="{{ Request::segment(3) == 'list-secteur-activite' ? 'active' : '' }}"><a href="{{ route("getListSecteurActivite") }}"> <i class="fa fa-xing"></i> Les Secteurs d'activité</a></li>
-                <li class="{{ Request::segment(3) == 'register' ? 'active' : '' }}"><a href="{{ route("register") }}" class="btn btn-block btn-danger"> <i class="fa fa-user-md"></i> Créer un compte utilisateur</a></li>
+                <li class="{{ Request::segment(3) == 'creer-utilisateur' ? 'active' : '' }}"><a href="{{ route("createUtilisateur") }}" class="btn btn-block btn-danger"> <i class="fa fa-user-md"></i> Créer un compte utilisateur</a></li>
                 <li class="{{ Request::segment(3) == 'gerer-utilisateur' ? 'active' : '' }}"><a href="{{ route("listUtilisateur") }}"> <i class="fa fa-user-md"></i> Gérer les utilisateurs</a></li>
                 <li class="{{ Request::segment(3) == 'gerer-droits-utilisateur' ? 'active' : '' }}"><a href="{{ route("index_gerer_utilisateur") }}"> <i class="fa fa-user-md"></i> Gérer les droits d'accès</a></li>
             </ul>

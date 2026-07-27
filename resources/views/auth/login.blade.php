@@ -60,10 +60,10 @@
                     @csrf
 
                     <div class="form-group">
-                      <input id="login-username" type="text"  name="email" required data-msg="Veuillez entrer votre email or téléphone" value="{{ old('login') }}" class="input-material @error("login") is-invalid @enderror" required autofocus>
-                      <label for="login-username" class="label-material">Email ou Numéro de téléphone</label>
+                      <input id="login-username" type="text"  name="email" required data-msg="Veuillez entrer votre email" value="{{ old('email') }}" class="input-material @error("email") is-invalid @enderror" required autofocus>
+                      <label for="login-username" class="label-material">Email</label>
 
-                      @error('login')
+                      @error('email')
                         <span class="invalid-feedback" role="alert">
                           <strong>{{ $message }}</strong>
                         </span>
@@ -98,8 +98,7 @@
                   @if (Route::has('password.request'))
                         <a href="{{ route('password.request') }}" class="forgot-pass">Mot de passe oublié ?</a><br><small>Vous n'avez pas de compte ? </small>
                 @endif
-                  <a href="#" class="signup">Contacter l'administrateur </a>
-                  {{-- <a href="{{ route("register") }}" class="signup">Créer un compte</a> --}}
+                  <a href="{{ route('contact') }}" class="signup">Contacter l'administrateur </a>
                 </div>
               </div>
             </div>

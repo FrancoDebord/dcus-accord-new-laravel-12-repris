@@ -5,6 +5,7 @@ namespace App\Services;
 use App\Models\Permission;
 use App\Models\Role;
 use App\Models\User;
+use Illuminate\Support\Facades\Hash;
 
 /**
  * Remplace la gestion legacy des droits (table role_permissions non
@@ -49,6 +50,29 @@ class GererUtilisateurService
         }
 
         $role->permissions()->sync($permissionIds);
+    }
+
+    /**
+     * Étape 11 : remplace l'auto-inscription publique (désactivée) comme unique point d'entrée
+     * pour créer un compte -- le nouveau compte n'a aucun rôle par défaut sauf si un rôle est
+     * explicitement choisi ici, même principe que l'auto-inscription legacy (un admin attribuait
+     * les droits après coup via ce même module).
+     */
+    public function createUser(array $data): User
+    {
+        $user = User::create([
+            'name' => $data['name'],
+            'email' => $data['email'],
+            'telephone' => $data['telephone'] ?? null,
+            'password' => Hash::make($data['password']),
+            'active' => true,
+        ]);
+
+        if (! empty($data['role_id'])) {
+            $user->roles()->attach($data['role_id']);
+        }
+
+        return $user;
     }
 
     public function assignRole(User $user, int $roleId): void

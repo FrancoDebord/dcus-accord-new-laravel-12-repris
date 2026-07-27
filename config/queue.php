@@ -36,6 +36,9 @@ return [
 
         'database' => [
             'driver' => 'database',
+            // Sans connexion explicite, tombe sur la connexion par défaut (l'ancienne base
+            // legacy) -- jamais touchée depuis l'Étape 7. `jobs` vit sur `new` (migrations_v2).
+            'connection' => 'new',
             'table' => 'jobs',
             'queue' => 'default',
             'retry_after' => 90,
@@ -82,7 +85,10 @@ return [
 
     'failed' => [
         'driver' => env('QUEUE_FAILED_DRIVER', 'database'),
-        'database' => env('DB_CONNECTION', 'mysql'),
+        // `failed_jobs` vit sur `new` (migrations_v2) -- DB_CONNECTION reste volontairement
+        // `mysql` (l'ancienne base, jamais modifiée) pour tout le reste de l'app, donc pas de
+        // fallback dessus ici.
+        'database' => 'new',
         'table' => 'failed_jobs',
     ],
 

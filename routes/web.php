@@ -14,7 +14,15 @@ use Illuminate\Support\Facades\Route;
 |
 */
 
-Auth::routes();
+/**
+ * Étape 11 : Auth::routes() (scaffolding Laravel UI legacy) enregistrait les mêmes noms de route
+ * (login, register, password.email, password.reset, password.update...) que ceux que le package
+ * Fortify enregistre lui-même automatiquement (auto-discovery) -- collision de noms qui faisait
+ * échouer `route:cache` (LogicException sur password.email) et laissait tourner les anciens
+ * contrôleurs Auth\* (jamais migrés vers le nouveau schéma) en parallèle des actions Fortify
+ * réellement câblées depuis l'Étape 8. Retiré : les routes équivalentes sont désormais fournies
+ * uniquement par Fortify (voir config/fortify.php, fortify.views = true).
+ */
 
  /**
   * CREATION DE COMPTE
@@ -87,6 +95,7 @@ Route::match(["get","post"],'/ajax/incrementer-nb-download',
 Route::group(['prefix' => 'admin', 'middleware' => ['auth', 'verified']], function () {
     Route::get('/dashboard', "Admin\AdminPanelController@index")->name('dashboard');
     Route::post('/univ/store', "Admin\AdminPanelController@store")->name('univ_store');
+    Route::get('/profil', "Admin\ProfileController@show")->name('profile.show');
 
 
     Route::post("/ajax/deletePartenaire","Admin\RequeteAjaxAdminController@softDeletePartenaire")->name("deletePartenaire");
@@ -95,8 +104,12 @@ Route::group(['prefix' => 'admin', 'middleware' => ['auth', 'verified']], functi
     Route::post("/ajax/deleteStructureAffiliee",
     "Admin\RequeteAjaxAdminController@softDeleteStructureAffiliee")->name("softDeleteStructureAffiliee");
     Route::post("/ajax/slugify","Admin\RequeteAjaxAdminController@slugify")->name("slugify");
+    // Étape 11 : renommé (collision avec le nom de route du même endpoint public de la page
+    // d'inscription, ligne ~32 -- même nom, deux routes différentes, aucun appel via route() ne
+    // le référence par ce nom nulle part, seulement des URLs en dur côté JS ; retitré pour
+    // permettre route:cache).
     Route::get("/ajax/list-etablissement-partenaire",
-    "Admin\RequeteAjaxAdminController@getListEtablissementByPartenaireId")->name("getListEtablissementByPartenaireId");
+    "Admin\RequeteAjaxAdminController@getListEtablissementByPartenaireId")->name("admin.getListEtablissementByPartenaireId");
    
     Route::get("/ajax/list-etablissement-partenaire-index-accord",
     "Admin\RequeteAjaxAdminController@getListEtablissementByPartenaireIdIndexAccord")->name("getListEtablissementByPartenaireIdIndexAccord");
@@ -356,6 +369,10 @@ Route::group(['prefix' => 'admin', 'middleware' => ['auth', 'verified']], functi
      *##################################################### */
     Route::get("/parametrages/gerer-droits-utilisateur",
     "Admin\GererUtilisateurController@index")->name("index_gerer_utilisateur");
+    Route::get("/parametrages/gerer-utilisateur/creer",
+    "Admin\GererUtilisateurController@createUtilisateur")->name("createUtilisateur");
+    Route::post("/parametrages/gerer-utilisateur/creer",
+    "Admin\GererUtilisateurController@storeUtilisateur")->name("storeUtilisateur");
     Route::match(["get","post"],"/parametrages/gerer-utilisateur/create-user-role",
     "Admin\GererUtilisateurController@createUserRightsForm")->name("createUserRightsForm");
     Route::match(["get","post"],"/parametrages/gerer-utilisateur/save-rights",

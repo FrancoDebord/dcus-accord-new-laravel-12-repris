@@ -95,7 +95,11 @@ return [
     'passwords' => [
         'users' => [
             'provider' => 'users',
-            'table' => 'password_resets',
+            // 'password_resets' n'existe pas (nom Laravel <8, jamais mis à jour depuis la montée
+            // de version à l'Étape 4) ; la vraie table s'appelle `password_reset_tokens` et vit sur
+            // la connexion `new` (migrations_v2), jamais sur la connexion par défaut (legacy).
+            'table' => 'password_reset_tokens',
+            'connection' => 'new',
             'expire' => 60,
             'throttle' => 60,
         ],

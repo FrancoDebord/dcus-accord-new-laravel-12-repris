@@ -73,7 +73,8 @@ return [
     |
     */
 
-    'home' => '/home',
+    // Aligné sur RouteServiceProvider::HOME, la cible réelle du panneau admin.
+    'home' => '/admin/dashboard',
 
     /*
     |--------------------------------------------------------------------------
@@ -131,12 +132,9 @@ return [
     |
     */
 
-    // Désactivé volontairement pour l'instant : l'interface d'authentification
-    // active reste celle de Laravel UI (App\Http\Controllers\Auth\*) tant que
-    // les vues ne sont pas migrées vers Fortify (Étape 11 du plan de
-    // migration, distincte de ce chantier de modèles/RBAC). Fortify est déjà
-    // utilisé pour ses actions (CreateNewUser, etc.) et Sanctum pour l'API.
-    'views' => false,
+    // Étape 11 : Auth::routes() retiré de routes/web.php, les vues auth/* réécrites sans
+    // dépendance Jetstream/Livewire -- Fortify gère maintenant tout le cycle web (vues + actions).
+    'views' => true,
 
     /*
     |--------------------------------------------------------------------------
@@ -167,7 +165,10 @@ return [
     */
 
     'features' => [
-        Features::registration(),
+        // Auto-inscription publique désactivée (décision actée à l'Étape 11) : la création de
+        // compte passe désormais entièrement par le module 5 (Gérer utilisateur). Cohérent avec
+        // l'état de l'UI existante (le lien "Créer un compte" était déjà retiré de login.blade.php).
+        // Features::registration(),
         Features::resetPasswords(),
         // Features::emailVerification(),
         Features::updateProfileInformation(),

@@ -72,7 +72,9 @@ return [
     |
     */
 
-    'connection' => env('SESSION_CONNECTION', null),
+    // Sans valeur par défaut explicite, tombe sur la connexion par défaut (l'ancienne base
+    // legacy) -- jamais touchée depuis l'Étape 7, cf. table `sessions` de migrations_v2.
+    'connection' => env('SESSION_CONNECTION', 'new'),
 
     /*
     |--------------------------------------------------------------------------

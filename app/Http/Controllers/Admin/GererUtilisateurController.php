@@ -10,6 +10,7 @@ use App\Models\User;
 use App\Services\GererUtilisateurService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Validation\Rule;
 
 /**
  * RBAC (rôles, permissions, comptes utilisateurs) - Étape 9 module 5.
@@ -112,6 +113,41 @@ class GererUtilisateurController extends Controller
     public function reinitialiserDroits(Request $request)
     {
         return response()->json(['message' => 'ok']);
+    }
+
+    /**
+     * Étape 11 : remplace l'auto-inscription publique (route /register, désactivée) comme point
+     * d'entrée pour créer un compte -- auparavant un visiteur s'auto-inscrivait puis un admin lui
+     * attribuait un rôle via ce même module ; désormais l'admin crée directement le compte ici.
+     */
+    public function createUtilisateur(Request $request)
+    {
+        if (! Auth::user()->hasPermission('gerer-utilisateur', 'create')) {
+            abort(403);
+        }
+
+        $all_roles = Role::orderBy('name')->get();
+
+        return view('admin.gerer-utilisateur.create-utilisateur', compact('all_roles'));
+    }
+
+    public function storeUtilisateur(Request $request)
+    {
+        if (! Auth::user()->hasPermission('gerer-utilisateur', 'create')) {
+            abort(403);
+        }
+
+        $data = $request->validate([
+            'name' => ['required', 'string', 'max:255'],
+            'email' => ['required', 'string', 'email', 'max:255', Rule::unique(User::class)],
+            'telephone' => ['nullable', 'string', 'regex:/^([0-9\s\-\+\(\)]*)$/', 'min:8', Rule::unique(User::class)],
+            'password' => ['required', 'string', 'min:8', 'confirmed'],
+            'role_id' => ['nullable', 'integer', Rule::exists(Role::class, 'id')],
+        ]);
+
+        $this->gererUtilisateurService->createUser($data);
+
+        return redirect()->route('listUtilisateur')->with('message', 'Compte utilisateur créé avec succès.');
     }
 
     public function listUtilisateur()

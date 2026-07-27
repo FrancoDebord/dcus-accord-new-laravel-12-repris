@@ -21,7 +21,12 @@
           <ul class="nav-menu list-unstyled d-flex flex-md-row align-items-md-center">
             <!-- Search-->
             <li class="nav-item d-flex align-items-center"><a id="search" href="#"><i class="icon-search"></i></a></li>
-           
+
+            <li class="nav-item d-flex align-items-center ml-4">
+              <a href="{{ route('profile.show') }}" class="nav-link py-1 rounded-sm">
+                <span class="d-none d-sm-inline">{{ Auth::user()->name }}</span><i class="fa fa-user-circle">&nbsp;</i></a>
+            </li>
+
             <li class="nav-item ml-4 ">
               <a href="{{route("logout")}}"  class="nav-link logout py-1 rounded-sm" onclick="event.preventDefault();
               document.getElementById('logout-form').submit();">

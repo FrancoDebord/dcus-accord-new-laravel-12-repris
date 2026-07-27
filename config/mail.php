@@ -16,7 +16,10 @@ return [
     |
     */
 
-    'default' =>  'smtp',
+    // Étape 11 : figé sur 'smtp' au lieu de lire MAIL_MAILER -- .env demande explicitement 'log'
+    // (environnement de dev), mais ce mailer était ignoré, faisant échouer tout envoi (reset de
+    // mot de passe notamment) en tentant une vraie connexion SMTP vers un hôte de dev inexistant.
+    'default' => env('MAIL_MAILER', 'log'),
 
     /*
     |--------------------------------------------------------------------------

@@ -29,6 +29,14 @@ class FortifyServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
+        // Étape 11 : jamais appelé jusqu'ici (fortify.views valait false) -- sans ceci, aucune vue
+        // n'est réellement liée aux réponses Fortify (LoginViewResponse et consorts ne sont pas
+        // bindées dans le conteneur), ce qui fait échouer toute route GET affichant une vue même
+        // avec `views => true`. Les vues sont cherchées sous resources/views/auth/*.blade.php.
+        if (config('fortify.views')) {
+            Fortify::viewPrefix('auth.');
+        }
+
         Fortify::createUsersUsing(CreateNewUser::class);
         Fortify::updateUserProfileInformationUsing(UpdateUserProfileInformation::class);
         Fortify::updateUserPasswordsUsing(UpdateUserPassword::class);

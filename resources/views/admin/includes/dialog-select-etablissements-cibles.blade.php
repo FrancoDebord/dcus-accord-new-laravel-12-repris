@@ -44,7 +44,7 @@
 
                             @forelse ($list_etablissements as $key=>$etablissement)
                                 
-                                    <option value="{{ $etablissement->id }}">{{ $etablissement->nom_structure }}</option>
+                                    <option value="{{ $etablissement->id }}">{{ $etablissement->intitule }}</option>
                             @empty
                                 
                             @endforelse

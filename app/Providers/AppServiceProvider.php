@@ -10,10 +10,15 @@ use App\Models\Pays;
 use App\Models\Projet;
 use App\Models\Role;
 use App\Models\TypeBesoin;
+use App\Models\PersonalAccessToken;
+use Illuminate\Cache\RateLimiting\Limit;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 //use Illuminate\Pagination\Paginator;
+use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\Facades\View;
 use Illuminate\Support\ServiceProvider;
+use Laravel\Sanctum\Sanctum;
 
 class AppServiceProvider extends ServiceProvider
 {
@@ -34,6 +39,19 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot()
     {
+        // Étape 11 : PersonalAccessToken n'a pas de connexion explicite par défaut -- retombe sur
+        // la connexion legacy pour ses lookups statiques (validation d'un jeton Bearer) alors que
+        // les jetons sont créés sur `new` (héritée de User::$connection). Écriture et lecture sur
+        // deux bases différentes, jeton jamais retrouvé sans ceci.
+        Sanctum::usePersonalAccessTokenModel(PersonalAccessToken::class);
+
+        // Étape 11 : le groupe de middleware `api` applique throttle:api par défaut, mais ce
+        // limiteur n'était défini nulle part (routing/bootstrap reconstruits à la main pour ce
+        // projet plutôt que via le scaffolding standard L11+) -- toute requête API authentifiée
+        // faisait une erreur 500 (MissingRateLimiterException) au lieu d'être simplement throttlée.
+        RateLimiter::for('api', function (Request $request) {
+            return Limit::perMinute(60)->by($request->user()?->id ?: $request->ip());
+        });
 
         if (Auth::check()) {
         }
@@ -42,7 +60,12 @@ class AppServiceProvider extends ServiceProvider
         $all_accords = Accord::all();
         $all_types_besoins = TypeBesoin::all();
         $list_partenaires = Partenaire::all();
-        $list_etablissements = Partenaire::whereNotNull("partenaire_parent_id");
+        // Étape 11 : ->get() manquant -- $list_etablissements était un Builder non exécuté, pas
+        // une Collection. `dialog-select-etablissements-cibles.blade.php` (incluse sur TOUTE page
+        // admin, y compris la page d'erreur 403 elle-même) plantait dès qu'un visiteur non
+        // autorisé déclenchait un vrai 403 en conditions HTTP réelles (jamais vu en tinker, où
+        // seul le HttpException était intercepté sans jamais faire rendre la vue d'erreur).
+        $list_etablissements = Partenaire::whereNotNull("partenaire_parent_id")->get();
 
         $nb_structures_partenaires = Partenaire::whereNotNull("partenaire_parent_id")->count();
         $nb_projet = Projet::count();

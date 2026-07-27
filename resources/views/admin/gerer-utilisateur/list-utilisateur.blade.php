@@ -9,16 +9,24 @@
 
 
 
+        @if (session('message'))
+            <div class="row mb-2">
+                <div class="col-12 alert alert-success text-center">
+                    {{ session('message') }}
+                </div>
+            </div>
+        @endif
+
         <div class="row mb-2 ">
 
             <div class="col-12 ">
 
                 @if (Auth::user()->hasPermission('gerer-utilisateur', 'create'))
 
-                    {{-- <a href="{{ route("register") }}" class="btn btn-primary float-right" >
+                    <a href="{{ route("createUtilisateur") }}" class="btn btn-primary float-right" >
 
                             <i class="fa fa-user-plus">&nbsp;</i> Ajouter un utilisateur
-                    </a> --}}
+                    </a>
                 @endif
 
             </div>
