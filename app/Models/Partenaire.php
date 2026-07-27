@@ -75,4 +75,25 @@ class Partenaire extends Model
     {
         return $this->categorie_institution === CategorieInstitution::Epes;
     }
+
+    /**
+     * Accords partagés avec un autre partenaire précis (tableau croisé du dashboard admin).
+     */
+    public function accordsAvecPartenaire(int $autrePartenaireId): BelongsToMany
+    {
+        return $this->accords()
+            ->whereHas('partenaires', fn ($q) => $q->where('partenaires.id', $autrePartenaireId));
+    }
+
+    /**
+     * Les autres partenaires avec qui celui-ci a co-signé au moins un accord.
+     */
+    public function partenairesCooperants(): \Illuminate\Support\Collection
+    {
+        $accordIds = $this->accords()->pluck('accords.id');
+
+        return Partenaire::whereHas('accords', fn ($q) => $q->whereIn('accords.id', $accordIds))
+            ->where('id', '!=', $this->id)
+            ->get();
+    }
 }

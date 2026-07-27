@@ -54,41 +54,41 @@
                             </td>
                             <td>
                                 <strong>
-                                    {{ ucfirst($partenaire->nom_structure) }}
+                                    {{ ucfirst($partenaire->intitule) }}
                                 </strong>
                             </td>
-                            <td>{{ $partenaire->accordsCooperations->count() }}</td>
+                            <td>{{ $partenaire->accords->count() }}</td>
 
                             @php
-                                $list_accords = $partenaire->accordsCooperations ?? [];
+                                $list_accords = $partenaire->accords ?? [];
 
                                 $total_projets = 0;
 
                                 foreach ($list_accords as $key => $accord) {
-                                    $total_projets += $accord->listProjetsAccord->count();
+                                    $total_projets += $accord->projets->count();
                                 }
                             @endphp
 
-                            <td> 
+                            <td>
                                     @php
-                                        $list_partenaires_avec_ce_partenaire = $partenaire->listPartenairesCooperation();
+                                        $list_partenaires_avec_ce_partenaire = $partenaire->partenairesCooperants();
 
-                                     
+
                                     @endphp
 
                                     <ul class="list-partenaires-accords-ul">
                                         @forelse ($list_partenaires_avec_ce_partenaire as $partenaire_accord)
                                             <li>
                                                 <a href="" data-partenaire_principal_id="{{ $partenaire->id }}" data-partenaire_secondaire_id="{{ $partenaire_accord->id }}" class="lien-accords-entre-deux-partenaires">
-                                                {{ $partenaire_accord->sigle }}, {{ $partenaire_accord->pays->nom_pays }} ({{ $partenaire_accord->accordsCooperationsAvecUnPartenaireSpecifique($partenaire->id)->count() }})
+                                                {{ $partenaire_accord->sigle }}, {{ $partenaire_accord->pays->nom_pays }} ({{ $partenaire->accordsAvecPartenaire($partenaire_accord->id)->count() }})
 
                                                 </a>
                                             </li>
                                         @empty
-                                            
+
                                         @endforelse
                                     </ul>
-                                   
+
                             </td>
                             <td>{{ $total_projets }}</td>
                             <td>

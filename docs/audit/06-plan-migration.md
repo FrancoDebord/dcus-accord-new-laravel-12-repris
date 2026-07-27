@@ -314,6 +314,34 @@ Un simple ajout de middleware sur le bloc principal (zone 1) aurait laissé les 
 
 ---
 
+## Module 7 — Dashboard admin ✅ Fait
+
+Chantier dédié, ouvert directement à la suite du gap découvert à l'Étape 10 : `AdminPanelController::index()` (le contrôleur de `/admin/dashboard`, première page vue par tout administrateur après connexion) était fatal pour n'importe quel utilisateur authentifié, quel que soit son rôle — pas une simple omission de permission comme le reste de l'Étape 10, une vraie panne.
+
+**Périmètre réel, plus large qu'un seul contrôleur** : trois fichiers interconnectés, tous sur le même schéma legacy mort.
+- `AdminPanelController::index()` : références aux modèles supprimés (`AccordCadre`, `AccordCooperation`, `EtudiantsInternationaux`, `StructureAffilieePartenaire`) et à un mécanisme de portée utilisateur disparu depuis l'Étape 8 (`Auth::user()->portee_vue`/`universite_id`, remplacé par `scope_global`/`user_partenaire_scopes`, cf. `HasPartenaireScope`).
+- `admin/includes/dashboard_header_partenaires_benin.blade.php` (tableau "stats rapides des accords des universités et organismes béninois") : mêmes noms de champs obsolètes (`nom_structure`, `accordsCooperations`, `listProjetsAccord`) plus deux appels à des **méthodes qui n'existaient que sur l'ancien modèle `Partenaire`** (`listPartenairesCooperation()`, `accordsCooperationsAvecUnPartenaireSpecifique()`) — jamais recréées lors de la réécriture des modèles à l'Étape 8.
+- `RequeteAjaxAdminMapController`/`RequeteAjaxSupplementAdminController` : les deux contrôleurs AJAX qui alimentent ce même tableau (vue croisée "accords entre deux partenaires"), mêmes références mortes.
+
+**Bug supplémentaire trouvé en creusant la vue (`admin/includes/dashboard_header.blade.php`, incluse via `@yield('dashboard-header')`, donc bien rendue)** : ce partiel attend 4 variables (`$nb_partenaire`, `$nb_projet`, `$nb_accords`, `$nb_pays`) que **le contrôleur legacy n'a jamais calculées** — un oubli antérieur à la migration elle-même, pas une régression des Étapes 7-8. Corrigé (4 comptages simples ajoutés).
+
+**Deux méthodes ajoutées à `Partenaire`** pour remplacer les méthodes legacy disparues, réutilisées à la fois par la vue et par les deux contrôleurs AJAX (justifiant leur ajout au modèle plutôt qu'une requête dupliquée trois fois) :
+- `accordsAvecPartenaire(int $autrePartenaireId)` : accords partagés avec un partenaire précis (remplace `accordsCooperationsAvecUnPartenaireSpecifique()`).
+- `partenairesCooperants()` : les autres partenaires ayant co-signé au moins un accord avec celui-ci (remplace `listPartenairesCooperation()`).
+
+**Simplification actée** : `$quelques_accords_en_cours` (liste paginée d'accords "en cours") calculée par le contrôleur legacy mais **jamais utilisée** — la section entière qui l'affichait dans `admin/accueil.blade.php` est un bloc Blade commenté (`{{-- ... --}}`), confirmé avant suppression. Retirée : plus de requête payée pour rien à chaque chargement du dashboard.
+
+**Nettoyage de code mort trouvé en marge, dans le même petit fichier (`routes/routes_supplementaires.php`, 14 lignes)** : 4 routes retirées.
+- `enregistrerPartenaireBeninoisDansTableIntermediaire`/`modifierTypePartenaireDansTableAccordCooperationRelationship` (`RequeteAjaxAdminMapController`) : scripts de backfill ponctuels de l'ancien pivot `accord_cooperation_partenaire_relationships`, totalement supersédés par l'ETL de l'Étape 7 — supprimés avec leurs méthodes (contrairement aux gros contrôleurs mixtes des modules 3/4, ce fichier est petit et dédié, le retrait chirurgical n'a pas le même risque).
+- `effacerToutLeFormulaire`/`effacerToutLeFormulaireAccordCooperation` (`ProjetController`/`AccordCooperationController`) : pointaient déjà vers des méthodes supprimées aux modules 3 et 4 (mécanisme de staging en session éliminé) — routes mortes qui auraient fait un 500 au moindre appel, trouvées en corrigeant les 2 routes ci-dessus dans le même fichier.
+
+**Contrat JSON préservé à l'identique** pour les deux endpoints AJAX (`getAccordsEntreDeuxPartenaires`, `getAccordsUnSeulPartenaire`) : `javascript_supplementaire.js` lit chaque accord via des noms de champs legacy (`date_premiere_signature_accord`, `nature_accord`, `document`) — remis en forme côté serveur (nouveaux champs `date_premiere_signature`/`natures`/`document_url` reconvertis vers les anciens noms dans la réponse JSON) plutôt que de toucher au JS.
+
+- **Fichiers concernés** : `AdminPanelController` (réécrit), `Partenaire` (2 méthodes ajoutées), `RequeteAjaxAdminMapController`/`RequeteAjaxSupplementAdminController` (réécrits), `admin/includes/dashboard_header_partenaires_benin.blade.php`, `routes/routes_supplementaires.php` (4 routes mortes retirées).
+- **Tests faits** : rendu réel du dashboard via tinker avec un utilisateur authentifié réel (cas positif et négatif — 403 confirmé sans la permission `admin`/`read`) ; données vérifiées cohérentes (28 partenaires béninois avec accords, comptages de partenaires co-signataires et d'accords partagés corrects sur un cas réel UNA/QueensLand University) ; les deux endpoints AJAX testés avec des ids de partenaires réels, réponse JSON conforme au contrat attendu par le JS. `php artisan serve` + `curl` anonyme sur les 4 routes concernées (302 vers `/login`). Non-régression complète des 6 modules d'Étape 9 + Frontend public.
+
+---
+
 ## Étape 11 — Activer Fortify + Sanctum
 
 - **Fichiers concernés** : `composer.json` (ajout réel des packages), `app/Providers/FortifyServiceProvider.php`/`JetstreamServiceProvider.php` (le second supprimé si Jetstream n'est finalement pas utilisé — seul Fortify est retenu pour l'auth web, cf. Phase 4), `app/Models/User.php` (réactivation de `HasApiTokens`).

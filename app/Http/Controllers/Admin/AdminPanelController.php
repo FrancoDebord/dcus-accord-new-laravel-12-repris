@@ -2,106 +2,69 @@
 
 namespace App\Http\Controllers\Admin;
 
+use App\Enums\AccordType;
+use App\Enums\CategorieInstitution;
+use App\Enums\TypeIndividuMobilite;
 use App\Http\Controllers\Controller;
-
-use App\Models\AccordCadre;
-use App\Models\AccordCooperation;
-use App\Models\EtudiantsInternationaux;
-use App\Models\StructureAffilieePartenaire;
-use App\Models\Pays;
+use App\Models\Accord;
+use App\Models\IndividuMobilite;
+use App\Models\NatureAccord;
 use App\Models\Partenaire;
+use App\Models\Pays;
+use App\Models\Projet;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
-use Illuminate\Support\Facades\DB;
 
 class AdminPanelController extends Controller
 {
-
-    public function index(){
-
-
-
-        if (!Auth::user()->hasPermission("admin","read")){
-
+    /**
+     * `quelques_accords_en_cours` (legacy) est retiré : la section qui l'affichait dans
+     * admin/accueil.blade.php est entièrement commentée depuis avant cette réécriture, ce
+     * n'était plus qu'une requête payée pour rien à chaque chargement du dashboard.
+     */
+    public function index()
+    {
+        if (! Auth::user()->hasPermission('admin', 'read')) {
             abort(403);
         }
 
-        $nb_accords_cooperation = 0;
-        $quelques_accords_en_cours=[];
+        $nb_partenaire = Partenaire::count();
+        $nb_projet = Projet::count();
+        $nb_accords = Accord::count();
+        $nb_pays = Pays::count();
 
-        $nb_accords_cadre = 0;
-        // $nb_accords_cadre = AccordCooperation::where("nature_accord","Accord Cadre de Coopération")->count();
-        // $nb_accords_cadre = AccordCadre::count();
+        $nb_accords_cooperation = Accord::where('type', AccordType::Cooperation)->count();
+        $nb_accords_cadre = Accord::where('type', AccordType::Cadre)->count();
 
-        $nb_etudiants_internationaux = EtudiantsInternationaux::count();
+        $nb_etudiants_internationaux = IndividuMobilite::where('type_individu', TypeIndividuMobilite::Etudiant)->count();
 
-        // APPLICATION DES RESTRICTIONS DE PORTEE DE VUE SI L'UTILISATEUR A UNE PORTEE LIMITEE A SON UNIVERSITE
+        $all_partenaires_beninois_avec_accords = Partenaire::with('accords')
+            ->whereIn('categorie_institution', [CategorieInstitution::UniversitePubliqueBeninoise, CategorieInstitution::Epes])
+            ->whereHas('accords')
+            ->get();
 
-        if(Auth::user()->portee_vue == "universite" && Auth::user()->universite_id != 0){
+        $list_natures_accord_groupby = NatureAccord::withCount(['accords' => function ($query) {
+            $query->where('type', AccordType::Cooperation);
+        }])->get()->map(fn ($nature) => (object) [
+            'nature_accord' => $nature->intitule_nature,
+            'total_accord' => $nature->accords_count,
+        ]);
 
-
-            $nb_accords_cadre = AccordCooperation::
-            where("partenaire_beninois_id",Auth::user()->universite_id)
-            ->where("nature_accord","Accord Cadre de Coopération")
-            ->count();
-
-            
-            $nb_accords_cooperation = AccordCooperation::
-            where("partenaire_beninois_id",Auth::user()->universite_id)->count();
-
-
-            $quelques_accords_en_cours = AccordCooperation::with([
-                "etablissement_cible_accord_cooperation",
-                "nature_accord",
-                "partenaires",
-                "partenaire_beninois",
-                "etapesAccords"
-            ])
-            
-            ->whereIn("partenaire_beninois_id", explode(",",Auth::user()->universite_id))
-            // ->OrWhereIn("partenaire_id", explode(",",Auth::user()->universite_id))
-            ->simplePaginate(5);
-
-        }
-        else
-        {
-            $nb_accords_cooperation = AccordCooperation::count();
-            $nb_accords_cadre = AccordCooperation::where("nature_accord","Accord Cadre de Coopération")->count();
-
-            $quelques_accords_en_cours = AccordCooperation::with([
-                "etablissement_cible_accord_cooperation",
-                "nature_accord",
-                "partenaires",
-                "partenaire_beninois",
-                "etapesAccords"
-            ])
-            ->simplePaginate(5);
-        }
-
-        $all_partenaires_beninois_avec_accords = Partenaire::with("accordsCooperations")
-        ->where("localisation_partenaire","national")
-        ->whereIn("id",function($query){
-
-            $query->select("partenaire_id")
-            ->from("accord_cooperation_partenaire_relationships");
-        })
-        ->get();
-
-
-        $list_natures_accord_groupby = DB::table("accord_cooperations")
-        ->select("nature_accord",DB::raw("count(*) as total_accord"))
-        ->groupBy("nature_accord")
-        ->get();
-
-      
-        
-
-        return view("admin.accueil", compact("nb_accords_cooperation","nb_accords_cadre","nb_etudiants_internationaux","quelques_accords_en_cours","all_partenaires_beninois_avec_accords","list_natures_accord_groupby"));
+        return view('admin.accueil', compact(
+            'nb_partenaire',
+            'nb_projet',
+            'nb_accords',
+            'nb_pays',
+            'nb_accords_cooperation',
+            'nb_accords_cadre',
+            'nb_etudiants_internationaux',
+            'all_partenaires_beninois_avec_accords',
+            'list_natures_accord_groupby'
+        ));
     }
 
-    public function store(Request $request){
-
-
+    public function store(Request $request)
+    {
         dd($request->all());
     }
 }
