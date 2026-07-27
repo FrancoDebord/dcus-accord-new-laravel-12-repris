@@ -8,12 +8,10 @@ use Illuminate\Validation\Rule;
 /**
  * Gabarit commun (Étape 9 module 1) : chaque référentiel a une seule colonne
  * de libellé, dont le nom varie (héritage des données existantes) - les
- * sous-classes ne fournissent que table(), colonne() et modelClass().
+ * sous-classes ne fournissent que colonne() et modelClass().
  */
 abstract class BaseReferentielRequest extends FormRequest
 {
-    abstract protected function table(): string;
-
     abstract protected function colonne(): string;
 
     abstract protected function modelClass(): string;
@@ -44,7 +42,11 @@ abstract class BaseReferentielRequest extends FormRequest
         return [
             $this->colonne() => [
                 'required', 'string', 'max:255',
-                Rule::unique($this->table(), $this->colonne())->ignore($id),
+                // Rule::unique() ne résout la connexion 'new' que si on lui passe
+                // la classe du modèle (cf. Unique::resolveTableName) - une chaîne
+                // de table brute serait vérifiée sur la connexion par défaut
+                // ('mysql', l'ancienne base), qui contient une table de même nom.
+                Rule::unique($this->modelClass(), $this->colonne())->ignore($id),
             ],
         ];
     }

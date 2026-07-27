@@ -6,11 +6,6 @@ use App\Models\ArrimagePnd;
 
 class ArrimagePndRequest extends BaseReferentielRequest
 {
-    protected function table(): string
-    {
-        return 'arrimage_pnds';
-    }
-
     protected function colonne(): string
     {
         return 'intitule_objectif';

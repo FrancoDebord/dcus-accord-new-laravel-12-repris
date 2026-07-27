@@ -6,11 +6,6 @@ use App\Models\NatureAccord;
 
 class NatureAccordRequest extends BaseReferentielRequest
 {
-    protected function table(): string
-    {
-        return 'nature_accords';
-    }
-
     protected function colonne(): string
     {
         return 'intitule_nature';

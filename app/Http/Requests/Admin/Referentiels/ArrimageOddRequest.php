@@ -6,11 +6,6 @@ use App\Models\ArrimageOdd;
 
 class ArrimageOddRequest extends BaseReferentielRequest
 {
-    protected function table(): string
-    {
-        return 'arrimage_odds';
-    }
-
     protected function colonne(): string
     {
         return 'intitule_objectif';

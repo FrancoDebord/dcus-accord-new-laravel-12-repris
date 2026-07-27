@@ -6,11 +6,6 @@ use App\Models\OrganeTutelle;
 
 class OrganeTutelleRequest extends BaseReferentielRequest
 {
-    protected function table(): string
-    {
-        return 'organe_tutelles';
-    }
-
     protected function colonne(): string
     {
         return 'intitule_organe';
