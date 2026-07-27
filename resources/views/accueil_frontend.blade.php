@@ -53,7 +53,7 @@
                                     <div class="carousel-item {{ $classe }}" data-interval="5000">
                                         <div class="title-top-accord mb-md-4">
 
-                                            @if ($t->type_accord == "Accord de Coopération")
+                                            @if ($t->type === \App\Enums\AccordType::Cooperation)
                                             <a title="{{$t->intitule}}" class="mb-md-4"
                                                 href="{{ route('view_accord', ['id' => $t->id, 'slug' => \Str::slug($t->intitule)]) }}">
                                                 <h1>{{ Str::limit($t->intitule, 100, '...') }} </h1>
@@ -78,7 +78,7 @@
                                                     <li class="list-inline-item tooltipe" data-toggle="tooltip"
                                                     data-placement="top" title="Nombre de téléchargements">
                                                     <span class=" col-jaune icon-arrow-down-circle"></span>
-                                                    {{$t->nb_download}} </li>
+                                                    {{$t->nb_telechargements}} </li>
                                                     {{-- <li class="list-inline-item tooltipe" data-toggle="tooltip"
                                                     data-placement="top" title="Nombre de partenaires">
                                                     <span class="col-jaune icon-organization"></span>
@@ -86,7 +86,7 @@
                                                     <li class="list-inline-item tooltipe" data-toggle="tooltip"
                                                     data-placement="top" title="Type d'accord">
                                                     <span class="icon-tag col-jaune"></span>
-                                                    {{$t->type_accord}}  </li>
+                                                    {{$t->type->label()}}  </li>
                                             </ul>
                                         </div>
                                         <div class="row mt-2">

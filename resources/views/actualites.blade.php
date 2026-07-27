@@ -136,8 +136,8 @@
 
             <div class="col-12 text-center mt-4">
 
-                @if (method_exists($list_partenaires,"links"))
-                    {{ $a->fragment("actualites")->links() }}
+                @if (method_exists($actualites,"links"))
+                    {{ $actualites->fragment("actualites")->links() }}
                 @endif
             </div>
 

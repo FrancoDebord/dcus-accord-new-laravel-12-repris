@@ -85,29 +85,29 @@
                                                         data-placement="top" title=""
                                                         data-original-title="Nombre de téléchargements"><span
                                                             class="  text-muted icon-arrow-down-circle"></span> <span
-                                                            class='bold'> {{ $accord->nb_download }}</span>
+                                                            class='bold'> {{ $accord->nb_telechargements }}</span>
                                                         Téléchargements </li>
                                                     <li class="list-inline-item tooltipe" data-toggle="tooltip"
                                                         data-placement="top" title=""
                                                         data-original-title="Nombre de partenaires"><span
                                                             class=" text-muted icon-organization"></span>
                                                         {{ $accord->partenaires->count() }} </li>
-                                                    @if ($accord->nature_accord)
+                                                    @if ($accord->natures->isNotEmpty())
                                                         <li class="list-inline-item tooltipe" data-toggle="tooltip"
                                                             data-placement="top" title=""
                                                             data-original-title="Type d'accord"><span
                                                                 class=" text-muted icon-tag"></span>
-                                                            <div class="bold">{{ $accord->nature_accord }}</div></a>
+                                                            <div class="bold">{{ $accord->natures->pluck('intitule_nature')->implode(', ') }}</div>
                                                         </li>
-                                                        <li class="list-inline-item tooltipe" data-toggle="tooltip"
-                                                            data-placement="top" title=""
-                                                            data-original-title="Type d'accord"><span
+                                                    @endif
+                                                    <li class="list-inline-item tooltipe" data-toggle="tooltip"
+                                                        data-placement="top" title=""
+                                                        data-original-title="Type d'accord"><span
                                                                 class=" text-muted icon-tag"></span>
                                                             <div class="bold"><a
                                                                     href="{{ route('view_type_accord', ['id' => $accord->id, 'slug' => $accord->slug]) }}">
-                                                                    {{ $accord->type_accord }}</a></div></a>
-                                                        </li>
-                                                    @endif
+                                                                    {{ $accord->type->label() }}</a></div>
+                                                    </li>
                                                 </ul>
 
                                             </div>
@@ -123,7 +123,7 @@
                                         <div class="col-12 d-none  d-sm-none_  d-md-block">
 
                                             <p class="text-justify text-description-accord-list ">
-                                                {{ substr($accord->description_complete_accord, 0, 100) }}
+                                                {{ substr($accord->description_complete, 0, 100) }}
                                             </p>
                                         </div>
                                     </div>
@@ -132,9 +132,8 @@
                                 <div class="col-md-4 coltel_ mt-3">
                                     <div class="row">
                                         @php
-                                            if (!empty($accord->document)) {
-                                                $file_name = asset('storage/files/accord_cooperation/'
-                                                . $accord->document);
+                                            if (!empty($accord->document_url)) {
+                                                $file_name = asset($accord->document_url);
                                             } else {
                                                 $file_name = '#';
                                             }
@@ -213,25 +212,25 @@
                                                             data-placement="top" title=""
                                                             data-original-title="Nombre de téléchargements"><span
                                                                 class="  text-muted icon-arrow-down-circle"></span> <span
-                                                                class='bold'> {{ $accord->nb_download }}</span>
+                                                                class='bold'> {{ $accord->nb_telechargements }}</span>
                                                             Téléchargements </li>
 
-                                                        @if ($accord->nature_accord)
+                                                        @if ($accord->natures->isNotEmpty())
                                                             <li class="list-inline-item tooltipe" data-toggle="tooltip"
                                                                 data-placement="top" title=""
                                                                 data-original-title="Type d'accord"><span
                                                                     class=" text-muted icon-tag"></span>
-                                                                <div class="bold">{{ $accord->nature_accord }}</div></a>
-                                                            </li>
-                                                            <li class="list-inline-item tooltipe" data-toggle="tooltip"
-                                                                data-placement="top" title=""
-                                                                data-original-title="Type d'accord"><span
-                                                                    class=" text-muted icon-tag"></span>
-                                                                <div class="bold"><a
-                                                                        href="{{ route('view_type_accord', ['id' => $accord->id, 'slug' => $accord->slug]) }}">
-                                                                        {{ $accord->type_accord }}</a></div></a>
+                                                                <div class="bold">{{ $accord->natures->pluck('intitule_nature')->implode(', ') }}</div>
                                                             </li>
                                                         @endif
+                                                        <li class="list-inline-item tooltipe" data-toggle="tooltip"
+                                                            data-placement="top" title=""
+                                                            data-original-title="Type d'accord"><span
+                                                                class=" text-muted icon-tag"></span>
+                                                            <div class="bold"><a
+                                                                    href="{{ route('view_type_accord', ['id' => $accord->id, 'slug' => $accord->slug]) }}">
+                                                                    {{ $accord->type->label() }}</a></div>
+                                                        </li>
                                                     </ul>
 
                                                 </div>
@@ -239,7 +238,7 @@
                                                 <h6 class="h5_intitule">
                                                     <a href="{{ route('view_accord_cadre', ['id' => $accord->id]) }}"
                                                         class="btn-view-accord" data-id-accord="{{ $accord->id }}">
-                                                        {{ Str::limit($accord->intitule_accord_cadre, 100) }}
+                                                        {{ Str::limit($accord->intitule, 100) }}
                                                     </a>
                                                 </h6>
                                             </div>
@@ -247,7 +246,7 @@
                                             <div class="col-12 d-none  d-sm-none_  d-md-block">
 
                                                 <p class="text-justify text-description-accord-list ">
-                                                    {{ substr($accord->description_complete_accord, 0, 100) }}
+                                                    {{ substr($accord->description_complete, 0, 100) }}
                                                 </p>
                                             </div>
                                         </div>
@@ -257,9 +256,8 @@
                                         <div class="row">
 
                                             @php
-                                                if (!empty($accord->document)) {
-                                                    $file_name = asset('storage/files/accord_cooperation/'
-                                                    . $accord->document);
+                                                if (!empty($accord->document_url)) {
+                                                    $file_name = asset($accord->document_url);
                                                 } else {
                                                     $file_name = '#';
                                                 }

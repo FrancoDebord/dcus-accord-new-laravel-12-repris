@@ -77,7 +77,7 @@
                         <li class="list-inline-item tooltipe" data-toggle="tooltip" data-placement="top"
                             title="Nombre de téléchargements">
                             <span class=" col-jaune icon-arrow-down-circle"></span>
-                            {{ $accord_cooperation->nb_download }}
+                            {{ $accord_cooperation->nb_telechargements }}
                         </li>
                         <li class="list-inline-item tooltipe" data-toggle="tooltip" data-placement="top"
                             title="Nombre de partenaires">
@@ -87,14 +87,14 @@
                         <li class="list-inline-item tooltipe" data-toggle="tooltip" data-placement="top"
                             title="Date de signature">
                             <span class="col-jaune icon-calendar"></span>
-                            Signé le {{ date('d/m/Y', strtotime($accord_cooperation->date_premiere_signature_accord)) }}
+                            Signé le {{ date('d/m/Y', strtotime($accord_cooperation->date_premiere_signature ?? $accord_cooperation->date_signature)) }}
                         </li>
                         <li class="list-inline-item tooltipe" data-toggle="tooltip" data-placement="top"
                             title="Type d'accord">
                             <span class="col-jaune icon-tag"></span>
                             <a
                                 href="{{ route('view_type_accord', ['id' => $accord_cooperation->id, 'slug' => $accord_cooperation->slug]) }}">
-                                {{ $accord_cooperation->type_accord }}</a>
+                                {{ $accord_cooperation->type->label() }}</a>
                         </li>
                     </ul>
                 </div>
@@ -122,9 +122,9 @@
                                 <h4 class="sect_title mb-3">Résumé </h4>
                             </div>
 
-                            @if ($accord_cooperation->resume_accord != '')
+                            @if ($accord_cooperation->resume != '')
                                 <p class="text-justify border_ py-2 px-4 m-3">
-                                    {{ $accord_cooperation->resume_accord }}
+                                    {{ $accord_cooperation->resume }}
                                 </p>
                             @else
                                 <div class="text-justify text-muted border_ py-2 px-4 m-3  text-muted text-sm">
@@ -135,17 +135,15 @@
                                 <h4 class="sect_title mb-3">L'initiateur</h4>
                             </div>
                             <p class="text-justify border_ py-2 px-4 m-3">
-                                {{ $accord_cooperation->partenaire_beninois ? $accord_cooperation->partenaire_beninois->intitule : 'Non défini' }}
-                                ({{ $accord_cooperation->relationship_etablissement_partenaire_beninois ? $accord_cooperation->relationship_etablissement_partenaire_beninois->nom_structure : 'Non défini' }})
-
+                                {{ $accord_cooperation->partenairePrincipal ? $accord_cooperation->partenairePrincipal->intitule : 'Non défini' }}
                             </p>
 
                             <div class=" col-12 ">
                                 <h4 class="sect_title mb-3">Description complète</h4>
                             </div>
-                            @if ($accord_cooperation->description_complete_accord != null)
+                            @if ($accord_cooperation->description_complete != null)
                                 <p class="text-justify border_ py-2 px-4 m-3">
-                                    {{ $accord_cooperation->description_complete_accord }}
+                                    {{ $accord_cooperation->description_complete }}
                                 </p>
                             @else
                                 <div class="text-justify text-muted border_ py-2 px-4 m-3  text-muted text-sm">
@@ -156,9 +154,9 @@
                             <div class=" col-12 ">
                                 <h4 class="sect_title mb-3">Accord cadre de référence</h4>
                             </div>
-                            @if ($accord_cooperation->accord_cadre)
+                            @if ($accord_cooperation->accordParent)
                                 <p class="text-justify border_ py-2 px-4 m-3 px-4">
-                                    {{ $accord_cooperation->accord_cadre ? $accord_cooperation->accord_cadre->intitule_accord_cadre : 'Aucun accord cadre ne chapote pour le moment cet accord de coopération' }}
+                                    {{ $accord_cooperation->accordParent->intitule }}
                                 </p>
                             @else
                                 <div class="border_ py-2 px-4 m-3">
@@ -205,11 +203,31 @@
                             </div>
 
                             <div class=" col-12 ">
+                                <h4 class="sect_title mb-3">Étapes de suivi</h4>
+                            </div>
+                            <div class="border_ py-2 px-4 m-3">
+                                <ul class="list-group text-left ml-4">
+                                    @forelse ($accord_cooperation->etapes as $etape)
+                                        <li>
+                                            {{ $etape->intitule }}{{ $etape->pivot->info ? ' (' . $etape->pivot->info . ')' : '' }}
+                                            @if ($etape->pivot->date_etape)
+                                                depuis le {{ date('d/m/Y', strtotime($etape->pivot->date_etape)) }}
+                                            @endif
+                                        </li>
+                                    @empty
+                                        <div class="alertalert-warningtext-center  text-muted text-sm">
+                                            Aucune étape de suivi n'a été définie sur cet accord pour le moment.
+                                        </div>
+                                    @endforelse
+                                </ul>
+                            </div>
+
+                            <div class=" col-12 ">
                                 <h4 class="sect_title mb-3">Liste des projets définis</h4>
                             </div>
                             <div class="border_ py-md-2 px-md-4 m-md-3">
                                 <ul class="list-group text-left ">
-                                    @forelse ($accord_cooperation->listProjetsAccord as $projet)
+                                    @forelse ($accord_cooperation->projets as $projet)
                                         <li>
                                             <a href="#">{{ $projet->intitule_projet }}</a>
                                         </li>
@@ -244,9 +262,8 @@
                         </div>
                         @php
                             $file_name = '#';
-                            if (!empty($accord_cooperation->document)) {
-                                $file_name = asset('storage/files/accord_cooperation/' . $accord_cooperation->document);
-                            } else {
+                            if (!empty($accord_cooperation->document_url)) {
+                                $file_name = asset($accord_cooperation->document_url);
                             }
 
                         @endphp

@@ -2,333 +2,174 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\AccordCadre;
-use App\Models\AccordCooperation;
-use App\Models\AccordCooperationPartenaireRelationship;
+use App\Enums\AccordPartenaireRole;
+use App\Enums\AccordType;
+use App\Models\Accord;
+use App\Models\AccordPartenaire;
 use App\Models\Actualite;
 use App\Models\Contact;
-use App\Models\EtablissementCibleAccordCooperation;
+use App\Models\Newsletter;
 use App\Models\Partenaire;
 use App\Models\Pays;
-use App\Models\PivotAccordEtape;
 use App\Models\Projet;
-use App\Models\StructureAffilieePartenaire;
-use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Cookie;
-use Illuminate\Support\Facades\File;
-use App\Models\Newsletter;
 use App\Models\ServiceDcus;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\Storage;
-use Illuminate\Support\Facades\Response;
 use Illuminate\Support\Facades\Mail;
+use Illuminate\Support\Facades\Response;
 use Illuminate\Support\Str;
+use Illuminate\Validation\Rule;
 
 class FrontendController extends Controller
 {
-    public function index(Request $request){
-
-        if($request->isMethod('post')){
+    public function index(Request $request)
+    {
+        if ($request->isMethod('post')) {
             $request->validate([
-                "email"=> 'min:10|max:250|email:rfc,dns|unique:newsletters,email'
+                'email' => ['min:10', 'max:250', 'email:rfc,dns', Rule::unique(Newsletter::class, 'email')],
             ]);
-            $email= $request->input('email');
-            $data = ['email'=>$email];
-            if($email && Newsletter::create($data)){
-                $msg="Email envoyé avec succès. Merci !";
-                $request->session()->flash('message', $msg);
+            $email = $request->input('email');
+            if ($email && Newsletter::create(['email' => $email])) {
+                $request->session()->flash('message', 'Email envoyé avec succès. Merci !');
             }
         }
 
-        $all_accords_pagin = AccordCooperation::simplePaginate(10);
-        // $top_accords=AccordCooperation::latest()->take(10)->get();
-        $top_accords1=DB::table("accord_cooperations")
-        // ->whereNull("deleted_at")
-        ->latest()
-        ->take(5)
-        ->select("id","intitule","date_premiere_signature_accord as date_signature", "nb_vues","nb_download", DB::raw("'Accord de Coopération' as type_accord"));
+        $all_accords_pagin = Accord::where('type', AccordType::Cooperation)->orderBy('date_signature', 'desc')->simplePaginate(10);
 
-        $top_accords_2=DB::table("accord_cadres")
-        // ->whereNull("deleted_at")
-        ->latest()
-        ->take(5)
-        ->select("id","intitule_accord_cadre as intitule","date_signature",DB::raw("'0' as nb_vues"),DB::raw("'0' as nb_download"),DB::raw("'Accord Cadre' as type_accord"));
+        $top_accords = Accord::where('type', AccordType::Cooperation)->orderBy('date_signature', 'desc')->take(5)->get()
+            ->merge(Accord::where('type', AccordType::Cadre)->orderBy('date_signature', 'desc')->take(5)->get())
+            ->sortByDesc('date_signature')
+            ->values();
 
-        $top_accords = $top_accords1->union($top_accords_2);
-
-        $top_accords = $top_accords->orderBy("date_signature","desc")->get();
-
-       
-
-        $all_actualites = Actualite::orderBy("date_actu","desc")->take(20)->get()??[];
-        $all_actualites_affichees = Actualite::orderBy("date_actu","desc")->take(8)->get();
+        $all_actualites = Actualite::orderBy('date_actu', 'desc')->take(20)->get();
+        $all_actualites_affichees = Actualite::orderBy('date_actu', 'desc')->take(8)->get();
 
         $tab_images = [];
-
-        foreach ($all_actualites as $key => $news) {
-
-
-            $list_images = explode(",", $news->images);
-
+        foreach ($all_actualites as $news) {
+            $list_images = explode(',', $news->images);
             $tab_images[] = [
-                "titre_actualite"=>$news->titre_actualite,
-                "image"=>$list_images[0]!=""? $list_images[0]: "default_news.jpg",
-                "contenu"=>$news->resume_actu,
-                "view_route"=>route("viewNews",["id"=>$news->id,"slug"=>$news->slug])
-            ] ;
+                'titre_actualite' => $news->titre_actualite,
+                'image' => $list_images[0] != '' ? $list_images[0] : 'default_news.jpg',
+                'contenu' => $news->resume_actu,
+                'view_route' => route('viewNews', ['id' => $news->id, 'slug' => $news->slug]),
+            ];
         }
 
         $nb_partenaires = Partenaire::count();
-        $nb_sous_structures = StructureAffilieePartenaire::count();
-        $nb_accord_cooperation = AccordCooperation::count();
+        $nb_sous_structures = Partenaire::whereNotNull('partenaire_parent_id')->count();
+        $nb_accord_cooperation = Accord::where('type', AccordType::Cooperation)->count();
         $nb_projets = Projet::count();
-        $nb_acccord_cadre = AccordCooperation::where("nature_accord","Accord Cadre de Coopération")->count();
+        $nb_acccord_cadre = Accord::where('type', AccordType::Cadre)->count();
 
-        //Les partenaires dont nous allons afficher les logos sur la page d'accueil
-        $partenaires_a_la_une = Partenaire::whereNotNull("logo")
-        ->where("a_la_une",1)->orderby('sigle','DESC')->limit(12)->get();
-        
-        $page="home";
-        return view("accueil_frontend", compact(
-            "all_accords_pagin",
-            "all_actualites",
-            "tab_images",
-            "all_actualites_affichees",
-            "nb_partenaires",
-            "nb_sous_structures",
-            "nb_accord_cooperation",
-            "nb_projets",
-            "nb_acccord_cadre",
+        $partenaires_a_la_une = Partenaire::whereNotNull('logo')
+            ->where('a_la_une', true)->orderBy('sigle', 'desc')->limit(12)->get();
 
-            "top_accords",
+        $page = 'home';
+
+        return view('accueil_frontend', compact(
+            'all_accords_pagin',
+            'all_actualites',
+            'tab_images',
+            'all_actualites_affichees',
+            'nb_partenaires',
+            'nb_sous_structures',
+            'nb_accord_cooperation',
+            'nb_projets',
+            'nb_acccord_cadre',
+            'top_accords',
             'page',
             'partenaires_a_la_une'
-            )
-        );
+        ));
     }
 
-
-    /**
-     *
-     */
-
-    function statistique_an(Request $request){
-
-        /**
-         * Nombre d'accords par année
-         */
-
+    function statistique_an(Request $request)
+    {
         $labels_an = [];
         $data_an = [];
 
-        $connection = config('database.default');
+        $driver = config('database.connections.new.driver');
+        $query = DB::connection('new')->table('accords')->where('type', AccordType::Cooperation->value);
 
-        $driver = config("database.connections.{$connection}.driver");
-
-        if($driver =="pgsql"){
-
-            $list_accords_an = DB::table('accord_cooperations')
-            ->select(DB::raw("count(*)"), DB::raw("date_part('year', date_signature) as annee"))
-            ->groupBy("annee")
-            ->get();
-
-        }
-        else
-        {
-            $list_accords_an = DB::table('accord_cooperations')
-            ->select(DB::raw("count(*) as count"), DB::raw("year(date_signature) as annee"))
-            ->groupBy("annee")
-            ->get();
+        if ($driver == 'pgsql') {
+            $list_accords_an = (clone $query)
+                ->select(DB::raw('count(*) as count'), DB::raw("date_part('year', date_signature) as annee"))
+                ->groupBy('annee')
+                ->get();
+        } else {
+            $list_accords_an = (clone $query)
+                ->select(DB::raw('count(*) as count'), DB::raw('year(date_signature) as annee'))
+                ->groupBy('annee')
+                ->get();
         }
 
-
-        foreach ($list_accords_an as $key => $accord) {
-
+        foreach ($list_accords_an as $accord) {
             $labels_an[] = $accord->annee;
             $data_an[] = $accord->count;
         }
 
-        return response()->json(
-            compact("labels_an","data_an")
-        );
+        return response()->json(compact('labels_an', 'data_an'));
     }
-
 
     /**
-     * Rechercher
+     * La recherche legacy dupliquait ~140 lignes de if/else imbriqués (cooperation vs cadre) et
+     * construisait le LIKE via DB::raw("'%".$q."%'") -- une injection SQL exploitable depuis ce
+     * formulaire public (aucun paramètre bindé, concaténation directe de l'entrée utilisateur).
+     * Remplacé par un unique query builder paramétré, filtré par le discriminant `type`.
      */
-    function rechercher_accord(Request $request){
-
+    function rechercher_accord(Request $request)
+    {
         $all_recherche_resultats = [];
-        $all_recherche_cadres=[];
-        $type=[];
-        if($request->action){
+        $all_recherche_cadres = [];
+        $type = [];
 
-            $type_accord = $request->type_document;
-            $date_debut = $request->date_debut;
-            $date_fin = $request->date_fin;
-            $q = $request->q;
-            $nb=12;
+        if ($request->action) {
+            $accordType = $request->type_document == 'accord_cooperation' ? AccordType::Cooperation : AccordType::Cadre;
+            $type = $accordType === AccordType::Cooperation ? 'cooperation' : 'cadre';
+            $nb = 12;
 
-            if($type_accord == "accord_cooperation"){
-                $type="cooperation";
-                if($date_debut== null){
+            $query = Accord::where('type', $accordType);
 
-                    if($date_fin == null){
-
-                    if($q == null){
-                        $all_recherche_resultats = AccordCooperation::simplePaginate($nb);
-                    }
-                    else
-                    {
-                        $all_recherche_resultats = AccordCooperation::where("intitule","like",DB::raw("'%".$q."%'"))
-                        ->simplePaginate($nb);
-
-                        // dd($all_recherche_resultats->toSql(),$q);
-                    }
-                }
-                else{ //else de Date fin
-
-                        if($q == null){
-                                $all_recherche_resultats = AccordCooperation::where("date_signature","<=",$date_fin)
-                                ->simplePaginate($nb);
-                        }
-                        else{
-                            $all_recherche_resultats = AccordCooperation::where("date_signature","<=",$date_fin)
-                            ->where("intitule","like",DB::raw("'%".$q."%'"))
-                            ->simplePaginate($nb);
-                        }
-                    }
-                }
-                    else // else de date debut
-                    {
-                        if($date_fin == null){
-
-                            if($q == null){
-
-                                $all_recherche_resultats = AccordCooperation::where("date_signature",">=",$date_debut)
-                                ->simplePaginate(10);
-                            }
-                            else{
-
-                                $all_recherche_resultats = AccordCooperation::where("date_signature",">=",$date_debut)
-                                ->where("intitule","like",DB::raw("'%".$q."%'"))
-                                ->simplePaginate(10);
-                            }
-
-
-                            }
-                            else{
-
-                                if($q == null){
-
-                                    $all_recherche_resultats = AccordCooperation::whereBetween("date_signature",[$date_debut, $date_fin])
-                                    ->simplePaginate(10);
-                                }
-                                else{
-
-                                    $all_recherche_resultats = AccordCooperation::whereBetween("date_signature",[$date_debut, $date_fin])
-                                    ->where("intitule","like",DB::raw("'%".$q."%'"))
-                                    ->simplePaginate($nb);
-                                }
-                            }
-                }
-            }else{
-                //ACCORDS CADRES
-                $type="cadre";
-
-                if($date_debut== null){
-
-                    if($date_fin == null){
-
-                    if($q == null){
-                        $all_recherche_cadres = AccordCadre::simplePaginate($nb);
-                    }
-                    else
-                    {
-                        $all_recherche_cadres = AccordCadre::where("intitule_accord_cadre",
-                        "like",DB::raw("'%".$q."%'"))
-                        ->simplePaginate($nb);
-                    }
-                }
-                else{ //else de Date fin
-
-                        if($q == null){
-                                $all_recherche_cadres = AccordCadre::where("date_signature","<=",$date_fin)
-                                ->simplePaginate($nb);
-                        }
-                        else{
-                            $all_recherche_cadres = AccordCadre::where("date_signature","<=",$date_fin)
-                            ->where("intitule_accord_cadre","like",DB::raw("'%".$q."%'"))
-                            ->simplePaginate($nb);
-                        }
-                    }
-                }
-                    else // else de date debut
-                    {
-                        if($date_fin == null){
-
-                            if($q == null){
-
-                                $all_recherche_cadres = AccordCadre::where("date_signature",">=",$date_debut)
-                                ->simplePaginate(10);
-                            }
-                            else{
-
-                                $all_recherche_cadres = AccordCadre::where("date_signature",">=",$date_debut)
-                                ->where("intitule_accord_cadre","like",DB::raw("'%".$q."%'"))
-                                ->simplePaginate(10);
-                            }
-
-
-                            }
-                            else{
-
-                                if($q == null){
-
-                                    $all_recherche_cadres =
-                                    AccordCadre::whereBetween("date_signature",[$date_debut, $date_fin])
-                                    ->simplePaginate(10);
-                                }
-                                else{
-
-                                    $all_recherche_cadres =
-                                    AccordCadre::whereBetween("date_signature",[$date_debut, $date_fin])
-                                    ->where("intitule_accord_cadre","like",DB::raw("'%".$q."%'"))
-                                    ->simplePaginate($nb);
-                                }
-                            }
-                }
+            if ($request->date_debut && $request->date_fin) {
+                $query->whereBetween('date_signature', [$request->date_debut, $request->date_fin]);
+            } elseif ($request->date_debut) {
+                $query->where('date_signature', '>=', $request->date_debut);
+            } elseif ($request->date_fin) {
+                $query->where('date_signature', '<=', $request->date_fin);
             }
 
+            if ($request->q) {
+                $query->where('intitule', 'like', '%' . $request->q . '%');
+            }
 
-
+            if ($accordType === AccordType::Cooperation) {
+                $all_recherche_resultats = $query->with('natures')->simplePaginate($nb);
+            } else {
+                $all_recherche_cadres = $query->simplePaginate($nb);
+            }
         }
 
-        $page="accords";
-        return view("rechercher_accord", compact("all_recherche_resultats","all_recherche_cadres","type"));
+        $page = 'accords';
+
+        return view('rechercher_accord', compact('all_recherche_resultats', 'all_recherche_cadres', 'type'));
     }
 
-
-
-    public function sendContact(Request $request){
+    public function sendContact(Request $request)
+    {
         $request->validate([
-            "nom"=>"required|min:2|max:250",
-            "objet"=>"required|min:2|max:250",
-            "email"=> 'min:10|max:250|email:rfc,dns',
-            "message"=>"required|min:5|max:20000"
+            'nom' => 'required|min:2|max:250',
+            'objet' => 'required|min:2|max:250',
+            'email' => 'min:10|max:250|email:rfc,dns',
+            'message' => 'required|min:5|max:20000',
         ]);
 
-        $requestData=$request->all();
-		
-	    $nom = $request->input('nom');
+        $requestData = $request->all();
+        $nom = $request->input('nom');
         $email = $request->input('email');
         $objet = $request->input('objet');
         $message = $request->input('message');
-        $signature="\nPLATEFORME DE GESTION DES ACCORDS DE COOPÉRATION UNIVERSITAIRE ET SCIENTIFIQUE -  BENIN 
+        $signature = "\nPLATEFORME DE GESTION DES ACCORDS DE COOPÉRATION UNIVERSITAIRE ET SCIENTIFIQUE -  BENIN
         \n";
-        $url="https://cooperation-universitaire.bj";
-        // Formater le contenu du courriel
+        $url = 'https://cooperation-universitaire.bj';
         $titre1 = "NOUVEAU MESSAGE DU FORMULAIRE CONTACT\n\n";
         $titre2 = "VOTRE MESSAGE ENVOYÉ  SUR LE FORMULAIRE CONTACT DE LA PLATEFORME - DCUS:\n\n";
         $contenuCourriel = "Nom et prénom(s): $nom\n";
@@ -337,723 +178,456 @@ class FrontendController extends Controller
         $contenuCourriel .= "Message:\n$message\n\n";
         $contenuCourriel .= "______________________________________________________________________________________________\n$signature";
         $contenuCourriel .= "$url\n";
-        $msg_admin=$titre1."".$contenuCourriel;
-        $msg_user=$titre2."".$contenuCourriel;
-        // Envoyer le courriel à l'administrateur
+        $msg_admin = $titre1 . '' . $contenuCourriel;
+        $msg_user = $titre2 . '' . $contenuCourriel;
+
         Mail::raw($msg_admin, function ($message) {
             $message->to('secretariat.dcus@gouv.bj')->subject('Nouveau message du formulaire contact');
         });
 
-        // Envoyer une réponse à l'utilisateur
-        // Vous pouvez personnaliser le contenu du courriel et le destinataire en fonction de vos besoins
         Mail::raw($msg_user, function ($message) use ($email) {
             $message->to($email)->subject('Confirmation de réception du formulaire');
         });
-        $send=Contact::create($requestData);
-        if($send){
-        $request->session()->flash('info', 'Message envoyé avec succès !');
+
+        $send = Contact::create($requestData);
+        if ($send) {
+            $request->session()->flash('info', 'Message envoyé avec succès !');
 
             return redirect()->to(url('contact?send=yes'));
         }
+
         return redirect()->back();
     }
-    public function DownloadAccordCooperation($id,$slug){
 
-        $accord=AccordCooperation::findOrFail($id);
-        $temps=1*60*60*24*365;
-        //dd($id);
-        $var="accord_coop_downl_$id";
-        $tab_accord_down=isset($_COOKIE[$var])?$_COOKIE[$var]:null;
-        //dd($tab_accord_down);
-        $fichier=public_path($accord->url_download_accord);
-        $fichier="storage/files/accord_cooperation/".$accord->document;
-        $fichier_orig=(public_path("storage/files/accord_cooperation/".$accord->document));
-        //$hasPDF = Storage::disk('local')->exists($fichier_orig);
-       // $fichier_orig="C:/Users/ETEKA Wilfried/Documents/GitHub/projet-accord-new-laravel-7-marche/public/storage/files/accord_cooperation/AC_CoteOpale.pdf";
-       // $fichier_orig=public_path("storage/files/accord_cooperation/AC_CoteOpale.pdf");
+    public function DownloadAccordCooperation($id, $slug)
+    {
+        return $this->downloadAccord($id, 'accord_coop_downl_', 'Accord-coopération-');
+    }
 
-      // dd($fichier_orig);
-        //$existe=File::exists($fichier_orig);
-        $existe=is_file($fichier_orig);
-       // dd($existe);
-       // dd($fichier);
-       $nom_fichier="Accord-coopération-".substr(Str::slug($accord->intitule),0,50)."-DOCUS-".date('d-m-Y-H\H-i').'.pdf';
+    public function DownloadAccordCadre($id, $slug)
+    {
+        return $this->downloadAccord($id, 'accord_cadre_downl_', 'Accord-cadre-');
+    }
 
-       $fdown=public_path()."/".$fichier;
+    private function downloadAccord($id, string $cookiePrefix, string $filePrefix)
+    {
+        $accord = Accord::findOrFail($id);
 
-       $headers = array(
-           'Content-Type: application/pdf',
-         );
-         if($existe){
-             if($id!=$tab_accord_down){
+        $temps = 1 * 60 * 60 * 24 * 365;
+        $var = $cookiePrefix . $id;
+        $tab_accord_down = $_COOKIE[$var] ?? null;
 
-                    setcookie($var,$id,time() + $temps);
-                    AccordCooperation::where('id',$id)->increment("nb_download",1);
+        $existe = ! empty($accord->document_url) && is_file(public_path($accord->document_url));
 
-                }
-                return Response::download($fdown, $nom_fichier, $headers);
-
-
-        }else{
+        if (! $existe) {
             abort(404);
         }
-    }
-    public function DownloadAccordCadre($id,$slug){
 
-        $accord=AccordCadre::findOrFail($id);
-        
-        $temps=1*60*60*24*365;
-        //dd($accord);
-        $var="accord_cadre_downl_$id";
-        $tab_accord_down=isset($_COOKIE[$var])?$_COOKIE[$var]:null;
-        
-        $fichier=public_path($accord->url_download_accord);
-        $fichier="storage/files/accord_cooperation/".$accord->document;
-        $fichier_orig=(asset("storage/files/accord_cadre/".$accord->document));
-        
-        $existe=is_file($fichier_orig);
-        
-       $nom_fichier="Accord-cadre-".substr(Str::slug($accord->intitule),0,50)."-DOCUS-".date('d-m-Y-H\H-i').'.pdf';
-
-       $fdown=public_path()."/".$fichier;
-
-       $headers = array(
-           'Content-Type: application/pdf',
-         );
-         if($existe){
-             if($id!=$tab_accord_down){
-
-                    setcookie($var,$id,time() + $temps);
-                    //AccordCadre::where('id',$id)->increment("nb_download",1);
-
-                }
-                return Response::download($fdown, $nom_fichier, $headers);
-
-
-        }else{
-            abort(404);
-        }
-    }
-    public function viewAccordCadre(Request $request,$id){
-
-    }
-    public function viewAccordCooperation(Request $request,$id){
-
-
-
-        $accord_cooperation = AccordCooperation::with([
-            "partenaire_beninois",
-            "relationship_etablissement_partenaire_beninois",
-            "etablissement_cible_accord_cooperation",
-            "etablissement_cible_accord_cooperation.partenaireAffilie",
-            "partenaires",
-            "activitesHorsProjet",
-            "listProjetsAccord",
-            "accord_cadre",
-            "etapesAccords"
-        ])
-        ->findOrFail($id);
-
-        $temps=1*60*60*24*365;
-        $var='accord_coop'.$id;
-        $tab_accord_cookie=isset($_COOKIE[$var])?$_COOKIE[$var]:null;
-        if($id!=$tab_accord_cookie){
-            AccordCooperation::where('id',$id)->increment("nb_vues",1);
-            setcookie($var,$id,time() + $temps);
+        if ($id != $tab_accord_down) {
+            setcookie($var, $id, time() + $temps);
+            $accord->increment('nb_telechargements');
         }
 
+        $nom_fichier = $filePrefix . substr(Str::slug($accord->intitule), 0, 50) . '-DOCUS-' . date('d-m-Y-H\Hi') . '.pdf';
 
+        return Response::download(public_path($accord->document_url), $nom_fichier, ['Content-Type' => 'application/pdf']);
+    }
 
+    public function viewAccordCooperation(Request $request, $id)
+    {
+        return $this->renderAccordDetail($id, 'accord_coop');
+    }
 
-        $autres_accords = AccordCooperation::orderBy("date_signature","desc")->paginate(12);
+    public function viewAccordCadre(Request $request, $id)
+    {
+        return $this->renderAccordDetail($id, 'accord_cadre');
+    }
+
+    /**
+     * accord_etapes n'a plus de partenaire_id (Phase 3 : une étape de suivi concerne l'accord entier,
+     * pas un partenaire précis) -- le détail "étape par partenaire" de l'ancienne page disparaît donc
+     * logiquement, remplacé par une liste d'étapes au niveau de l'accord (cf. vue).
+     * accord_partenaires.partenaire_id est nullable ("Tous les établissements") : la relation
+     * belongsToMany Accord::partenaires() fait un INNER JOIN et n'expose donc jamais ces lignes-là --
+     * on interroge le pivot directement pour ne pas les perdre.
+     */
+    private function renderAccordDetail($id, string $cookiePrefix)
+    {
+        $accord_cooperation = Accord::with([
+            'partenairePrincipal',
+            'partenaires',
+            'natures',
+            'etapes',
+            'activitesHorsProjet',
+            'projets',
+            'accordParent',
+        ])->findOrFail($id);
+
+        $temps = 1 * 60 * 60 * 24 * 365;
+        $var = $cookiePrefix . $id;
+        $tab_accord_cookie = $_COOKIE[$var] ?? null;
+
+        if ($id != $tab_accord_cookie) {
+            $accord_cooperation->increment('nb_vues');
+            setcookie($var, $id, time() + $temps);
+        }
+
         $table_list_partenaires = [];
-        $list_structures_beneificaires  = [];
+        $list_structures_beneificaires = [];
 
-        if($accord_cooperation != null){
+        $pivotRows = AccordPartenaire::where('accord_id', $accord_cooperation->id)->with('partenaire')->get();
 
-            $list_partenaires = $accord_cooperation->partenaires;
+        foreach ($pivotRows as $row) {
+            $nom = $row->partenaire ? $row->partenaire->intitule : ($row->appellation ?: 'Non défini');
+            $label = $nom . ' (' . $row->role->label() . ')';
 
-
-
-        foreach ($list_partenaires as $key => $partenaire) {
-
-
-            $etape_accord = PivotAccordEtape::
-            join("etape_accords","etape_accords.id","=", "pivot_accord_etapes.etape_accord_id")
-            ->where("accord_id", $accord_cooperation->id)
-            ->where("partenaire_id", $partenaire->id)
-            ->where("active","oui")
-            ->first();
-
-            if($etape_accord != null){
-
-                $table_list_partenaires[] = $partenaire->nom_structure ." ( ".$etape_accord->intitule. ($etape_accord->info?" ( ".$etape_accord->info." )":"")." depuis le ".date("d/m/Y", strtotime($etape_accord->date_etape_accord))." )";
-
-            }
-            else
-            {
-
-                $table_list_partenaires[] = $partenaire->nom_structure;
+            if ($row->role === AccordPartenaireRole::EtablissementCible) {
+                $list_structures_beneificaires[] = $label;
+            } else {
+                $table_list_partenaires[] = $label;
             }
         }
 
+        $autres_accords = Accord::where('type', $accord_cooperation->type)
+            ->where('id', '<>', $accord_cooperation->id)
+            ->orderBy('date_signature', 'desc')
+            ->paginate(12);
 
+        $page = 'accords';
 
-
-
-
-        $list_structures_beneficiairses = $accord_cooperation->etablissement_cible_accord_cooperation;
-        foreach ($list_structures_beneficiairses as $key => $etabl) {
-
-
-            $partenaire ="Tous les partenaires";
-
-            if(!empty($etabl->partenaire_id)){
-
-                $p = Partenaire::find($etabl->partenaire_id);
-
-                $partenaire = $p->nom_structure;
-            }
-
-            $list_structures_beneificaires[]= $etabl->nom_structure." (".$partenaire.")";
-
-        }
-
-        $list_etabl_cibles_extras = EtablissementCibleAccordCooperation::where("structure_affiliee_partenaire_id",0)
-        ->where("accord_cooperation_id",$accord_cooperation->id)
-        ->get();
-
-        foreach ($list_etabl_cibles_extras as $key => $etabl) {
-
-
-            $partenaire ="Tous les partenaires";
-
-            if(!empty($etabl->partenaire_id)){
-
-                $p = Partenaire::find($etabl->partenaire_id);
-
-                $partenaire = $p->nom_structure;
-            }
-
-            $list_structures_beneificaires[]= $etabl->appellation." (".$partenaire.")";
-
-        }
-
-
-        $autres_accords = AccordCooperation::orderBy("date_signature","desc")
-        ->where("id","<>",$accord_cooperation->id)->paginate(12);
-
-        }
-
-        $page="accords";
-
-        return view("presentation_accord_cooperation",
-        compact("page","accord_cooperation","table_list_partenaires","list_structures_beneificaires","autres_accords"));
+        return view('presentation_accord_cooperation', compact(
+            'page',
+            'accord_cooperation',
+            'table_list_partenaires',
+            'list_structures_beneificaires',
+            'autres_accords'
+        ));
     }
 
+    /**
+     * Stub legacy jamais implémenté (dd('/')) mais bien lié depuis les cartes d'accord -- redirige
+     * simplement vers la liste filtrée par type plutôt que de dupliquer la logique d'accords().
+     */
+    function typeAccordCooperation($id, $slug)
+    {
+        $accord = Accord::findOrFail($id);
+        $section = $accord->type === AccordType::Cooperation ? 'cooperation' : 'partenariat';
 
-    function typeAccordCooperation($id, $slug){
-        dd('/');
+        return redirect()->route('accords', ['section' => $section]);
     }
 
-    function viewNews($id, $slug){
-
-
-        $news = Actualite::with("publisher")->find($id);
+    function viewNews($id, $slug)
+    {
+        $news = Actualite::with('publisher')->find($id);
 
         $list_images = [];
 
-        $autres_actualites = Actualite::orderBy("date_actu","desc")->simplePaginate(5);
-        $five_last_actualites = Actualite::orderBy("date_actu","desc")->take(5)->get();
+        $autres_actualites = Actualite::orderBy('date_actu', 'desc')->simplePaginate(5);
+        $five_last_actualites = Actualite::orderBy('date_actu', 'desc')->take(5)->get();
 
+        if ($news != null) {
+            $list_images = explode(',', $news->images);
 
-        if($news != null){
-
-            $list_images = explode(",",$news->images);
-
-            if(count($list_images) == 1 && $list_images[0] == ""){
-
-                $list_images[0] = "default_news.jpg";
+            if (count($list_images) == 1 && $list_images[0] == '') {
+                $list_images[0] = 'default_news.jpg';
             }
 
-            $autres_actualites = Actualite::where("id","<>", $news->id)->orderBy("date_actu","desc")->simplePaginate(5);
+            $autres_actualites = Actualite::where('id', '<>', $news->id)->orderBy('date_actu', 'desc')->simplePaginate(5);
         }
-        $page="actualites";
-        return view("view_actualite", compact("news","list_images","autres_actualites","five_last_actualites","page"));
+        $page = 'actualites';
+
+        return view('view_actualite', compact('news', 'list_images', 'autres_actualites', 'five_last_actualites', 'page'));
     }
 
+    function allNews(Request $request)
+    {
+        $last_news_a_la_une = Actualite::orderBy('date_actu', 'desc')->first();
+        $all_actualites = Actualite::orderBy('date_actu', 'desc')->paginate(8);
+        $five_last_actualites = Actualite::orderBy('date_actu', 'desc')->take(5)->get();
 
-    function allNews(Request $request){
-
-
-        $last_news_a_la_une = Actualite::orderBy("date_actu","desc")->first();
-
-        $all_actualites = Actualite::orderBy("date_actu","desc")->paginate(8);
-        $five_last_actualites = Actualite::orderBy("date_actu","desc")->take(5)->get();
-
-        return view("list_actualites",compact("all_actualites","last_news_a_la_une","five_last_actualites"));
+        return view('list_actualites', compact('all_actualites', 'last_news_a_la_une', 'five_last_actualites'));
     }
 
-
-    function missionAttribution(Request $request){
-
-
-        $autres_actualites = Actualite::orderBy("date_actu","desc")->take(8)->get();
-        $autres_accords = AccordCooperation::orderBy("date_signature","desc")->take(12)->get();
-
-        return view("page_attribution_mission",compact("autres_actualites","autres_accords"));
+    private function sharedSidebarData(): array
+    {
+        return [
+            'autres_actualites' => Actualite::orderBy('date_actu', 'desc')->take(8)->get(),
+            'autres_accords' => Accord::where('type', AccordType::Cooperation)->orderBy('date_signature', 'desc')->take(12)->get(),
+        ];
     }
 
-    function organigrammeDCUS(Request $request){
-
-
-        $autres_actualites = Actualite::orderBy("date_actu","desc")->take(8)->get();
-        $autres_accords = AccordCooperation::orderBy("date_signature","desc")->take(12)->get();
-
-        return view("page_organigramme",compact("autres_actualites","autres_accords"));
+    function missionAttribution(Request $request)
+    {
+        return view('page_attribution_mission', $this->sharedSidebarData());
     }
 
-    function pageMotBienvenueDirectrice(Request $request){
-
-
-        $autres_actualites = Actualite::orderBy("date_actu","desc")->take(8)->get();
-        $autres_accords = AccordCooperation::orderBy("date_signature","desc")->take(12)->get();
-
-        return view("page_mot_bienvenue",compact("autres_actualites","autres_accords"));
+    function organigrammeDCUS(Request $request)
+    {
+        return view('page_organigramme', $this->sharedSidebarData());
     }
 
-    function pageServicesDCUS(Request $request){
-
-
-        $autres_actualites = Actualite::orderBy("date_actu","desc")->take(8)->get();
-        $autres_accords = AccordCooperation::orderBy("date_signature","desc")->take(12)->get();
-
-        $services_dcus = ServiceDcus::where("active",1)->get();
-
-        return view("page_services_dcus",compact("autres_actualites","autres_accords","services_dcus"));
+    function pageMotBienvenueDirectrice(Request $request)
+    {
+        return view('page_mot_bienvenue', $this->sharedSidebarData());
     }
 
-    function serviceDCUSDetail($service_id, $slug, Request $request){
+    function pageServicesDCUS(Request $request)
+    {
+        $services_dcus = ServiceDcus::where('active', true)->get();
 
+        return view('page_services_dcus', array_merge($this->sharedSidebarData(), compact('services_dcus')));
+    }
 
+    function serviceDCUSDetail($service_id, $slug, Request $request)
+    {
         $service_selectionne = ServiceDcus::find($service_id);
+        $services_dcus = ServiceDcus::where('active', true)->get();
 
-
-        $autres_actualites = Actualite::orderBy("date_actu","desc")->take(8)->get();
-        $autres_accords = AccordCooperation::orderBy("date_signature","desc")->take(12)->get();
-
-        $services_dcus = ServiceDcus::where("active",1)->get();
-
-        return view("page_detail_service_dcus",compact("autres_actualites","autres_accords","services_dcus","service_selectionne"));
+        return view('page_detail_service_dcus', array_merge($this->sharedSidebarData(), compact('services_dcus', 'service_selectionne')));
     }
 
+    function getListPartenaires(Request $request)
+    {
+        $orderby = $request->input('orderby');
+        $search = $request->input('search');
+        $nb = 28;
 
-    function getListPartenaires(Request $request){
+        $list_p = Partenaire::with(['accords']);
 
-        $orderby=$request->input('orderby');
-        $search=$request->input('search');
-        $nb=28;
-        
-        if(!empty($search)){
-            $list_p = Partenaire::with([
-                "accordsCooperations"
-            ])->where('nom_structure', 'LIKE', "%$search%")
-            ->orWhere('slug', 'LIKE', "%$search%")
-            ->orWhere('sigle', 'LIKE', "%$search%")
-            ->orWhere('bp', 'LIKE', "%$search%")
-            ->orWhere('breve_presentation', 'LIKE', "%$search%")
-            ->orWhere('categorie_partenaire', 'LIKE', "%$search%")
-            ->orWhere('type_partenaire', 'LIKE', "%$search%")
-            ->orWhere('email', 'LIKE', "%$search%")
-            ->orWhere('logo', 'LIKE', "%$search%")
-            ->orWhere('statut', 'LIKE', "%$search%");;
-        }else{
-            $list_p = Partenaire::with([
-            "accordsCooperations"
-        ]);
-        }
-        
-        if($orderby=='asc'){
-            $list_p=$list_p->orderBy('created_at', 'ASC');
-        }else{
-            $list_p=$list_p->orderBy('created_at', 'DESC');
+        if (! empty($search)) {
+            $list_p->where(function ($q) use ($search) {
+                $q->where('intitule', 'like', "%$search%")
+                    ->orWhere('slug', 'like', "%$search%")
+                    ->orWhere('sigle', 'like', "%$search%")
+                    ->orWhere('bp', 'like', "%$search%")
+                    ->orWhere('breve_presentation', 'like', "%$search%")
+                    ->orWhere('categorie_institution', 'like', "%$search%")
+                    ->orWhere('categorie_partenariat', 'like', "%$search%")
+                    ->orWhere('email', 'like', "%$search%");
+            });
         }
 
-        $list_partenaires=$list_p->paginate($nb);
+        $list_p->orderBy('created_at', $orderby == 'asc' ? 'asc' : 'desc');
 
+        $list_partenaires = $list_p->paginate($nb);
 
         $stat_accord_partenaires = [];
-
-        foreach ($list_partenaires as $key => $partenaire) {
-
-            if( count($partenaire->accordsCooperations) > 0){
-
-                $stat_accord_partenaires[$partenaire->nom_structure] = count($partenaire->accordsCooperations);
+        foreach ($list_partenaires as $partenaire) {
+            if (count($partenaire->accords) > 0) {
+                $stat_accord_partenaires[$partenaire->intitule] = count($partenaire->accords);
             }
-
         }
-        //page en cours
-        $page="partenaires";
-        return view("presentation_list_partenaires",compact("list_partenaires","stat_accord_partenaires",'page'));
-    }
-    function actualites(){
 
-        $actualites = Actualite::with([
-            "publisher"
-        ])
-        ->orderBy("created_at","desc")
-        ->paginate(13);
-       //dd($actualites);
-        //page en cours
-        $page="actualites";
-        return view("actualites",compact("actualites",'page'));
+        $page = 'partenaires';
+
+        return view('presentation_list_partenaires', compact('list_partenaires', 'stat_accord_partenaires', 'page'));
     }
 
+    function actualites()
+    {
+        $actualites = Actualite::with(['publisher'])->orderBy('created_at', 'desc')->paginate(13);
+        $page = 'actualites';
 
-    function contact(){
-        $page="contact";
-        return view('contact',compact('page'));
+        return view('actualites', compact('actualites', 'page'));
     }
 
-    function accords(Request $request){
+    function contact()
+    {
+        $page = 'contact';
 
-        $orderby=strtolower($request->input('sortby'));
-        $type=strtolower($request->input('section'));
-        $n=20;
+        return view('contact', compact('page'));
+    }
 
-        $accords_c = AccordCadre::with([
-            "listAccordsCooperation"
-        ])->orderByRaw("ISNULL(document), document")->orderBy('intitule_accord_cadre', 'asc');
+    function accords(Request $request)
+    {
+        $orderby = strtolower((string) $request->input('sortby'));
+        $n = 20;
 
-        if($orderby=='asc'){
-            $accords_c=$accords_c->orderBy('created_at', 'ASC');
-        }elseif($orderby=='desc'){
-            $accords_c=$accords_c->orderBy('created_at', 'DESC');
+        $accords_c = Accord::where('type', AccordType::Cadre)
+            ->with(['accordsEnfants'])
+            ->orderByRaw('ISNULL(document_url), document_url')
+            ->orderBy('intitule', 'asc');
+
+        if ($orderby == 'asc') {
+            $accords_c->orderBy('created_at', 'asc');
+        } elseif ($orderby == 'desc') {
+            $accords_c->orderBy('created_at', 'desc');
         }
-        //accords
-        $accords= $accords_c->paginate($n);
+        $accords = $accords_c->paginate($n);
 
-        $list_ac = AccordCooperation::with([
-                "nature_accord"
-        ])->orderByRaw("ISNULL(document), document")->orderBy('intitule', 'asc');
+        $list_ac = Accord::where('type', AccordType::Cooperation)
+            ->with(['natures'])
+            ->orderByRaw('ISNULL(document_url), document_url')
+            ->orderBy('intitule', 'asc');
 
-        if($orderby=='asc'){
-            $list_ac=$list_ac->orderBy('created_at', 'ASC');
-        }else{
-            $list_ac=$list_ac->orderBy('created_at', 'DESC');
+        if ($orderby == 'asc') {
+            $list_ac->orderBy('created_at', 'asc');
+        } else {
+            $list_ac->orderBy('created_at', 'desc');
         }
-        $accords_cooperation=$list_ac->paginate($n);
-      //  dd($accords_cooperation);
+        $accords_cooperation = $list_ac->paginate($n);
 
-        //$autres_partenaires = Partenaire::paginate(8);
-        $page="accords";
-        return view('accords_cooperation',
-            compact('page','accords_cooperation','accords',)
-        );
+        $page = 'accords';
+
+        return view('accords_cooperation', compact('page', 'accords_cooperation', 'accords'));
     }
-    function getStatAccordsPartenaire(){
 
-        $list_partenaires = Partenaire::with([
-            "accordsCooperations"
-        ])
-        ->get();
-
+    function getStatAccordsPartenaire()
+    {
+        $list_partenaires = Partenaire::with(['accords'])->get();
 
         $labels_stat_partenaires = [];
         $stat_accord_partenaires = [];
 
-        foreach ($list_partenaires as $key => $partenaire) {
-
-            if( count($partenaire->accordsCooperations) > 0){
-
+        foreach ($list_partenaires as $partenaire) {
+            if (count($partenaire->accords) > 0) {
                 $labels_stat_partenaires[] = $partenaire->sigle;
-                $stat_accord_partenaires[] = count($partenaire->accordsCooperations);
+                $stat_accord_partenaires[] = count($partenaire->accords);
             }
-
         }
 
+        return response()->json(compact('stat_accord_partenaires', 'labels_stat_partenaires'));
+    }
 
-        return response()->json(compact("stat_accord_partenaires","labels_stat_partenaires"));
+    function presentationDetailleePartenaire($id, $slug)
+    {
+        $nb_autres = 24;
+
+        $partenaire = Partenaire::with(['accords', 'structuresAffiliees'])->findOrFail($id);
+
+        $autres_accords = $partenaire->accords()->paginate($nb_autres);
+
+        $autres_partenaires = Partenaire::withCount(['accords'])
+            ->where('id', '<>', $id)
+            ->orderBy('sigle')
+            ->paginate(16);
+
+        $page = 'partenaires';
+
+        return view('detail-presentation-partenaire', compact('partenaire', 'autres_accords', 'autres_partenaires', 'page'));
     }
 
     /**
-     *
+     * Toutes les jointures raw ci-dessous ciblent explicitement la connexion `new` : DB::table() sans
+     * connexion précise tombe sur la connexion par défaut (l'ancienne base legacy), qui ne contient
+     * plus ces tables depuis l'Étape 7 -- piège déjà rencontré une fois pendant les tests de ce module.
      */
-    function presentationDetailleePartenaire($id,$slug){
-        $nb_autres=24;
-        $partenaire = Partenaire::with([
-                "accordsCooperations",
-                "listStructuresAffiliees"
-        ])
-        ->findOrFail($id);
+    function map_accord(Request $request)
+    {
+        $all_accords_pays_queries = DB::connection('new')->table('accords')
+            ->where('accords.type', AccordType::Cooperation->value)
+            ->join('accord_partenaires', 'accord_partenaires.accord_id', '=', 'accords.id')
+            ->join('partenaires', 'partenaires.id', '=', 'accord_partenaires.partenaire_id')
+            ->join('pays', 'partenaires.pays_id', '=', 'pays.id')
+            ->select('pays.*', DB::raw('count(*) as total_accord'))
+            ->groupBy('nom_pays')
+            ->get();
 
-        $autres_accords = $partenaire->accordsCooperations()->paginate($nb_autres);
-
-        $autres_partenaires = Partenaire::withCount([
-            "accordsCooperations"
-        ])->where("id","<>",$id)->orderBy('sigle')
-        ->paginate(16);
-        //page en cours
-        $page="partenaires";
-        return view("detail-presentation-partenaire",compact("partenaire","autres_accords","autres_partenaires",'page'));
-    }
-
-
-    function map_accord(Request $request){
-
-
-        // $all_accords_pays = DB::table('accord_cooperations')
-        // ->join("accord_cooperation_partenaire_relationships","accord_cooperation_partenaire_relationships.accord_cooperation_id","=","accord_cooperations.id")
-        // ->join("partenaires","partenaires.id","=","accord_cooperation_partenaire_relationships.partenaire_id")
-        // ->join("pays","partenaires.pays_id","=","pays.id")
-        // ->select("pays.*",DB::raw("count(*) as total_accord"))
-        // ->groupBy("nom_pays")
-        // ->get();
-
-        $all_accords_pays_queries = DB::table('accord_cooperations')
-        ->join("accord_cooperation_partenaire_relationships","accord_cooperation_partenaire_relationships.accord_cooperation_id","=","accord_cooperations.id")
-        ->join("partenaires","partenaires.id","=","accord_cooperation_partenaire_relationships.partenaire_id")
-        ->join("pays","partenaires.pays_id","=","pays.id")
-        ->select("pays.*",DB::raw("count(*) as total_accord"))
-        ->groupBy("nom_pays")->get();
-
-        // $all_accords_pays_2 = DB::table('accord_cadres')
-        // ->where("type_partie","pays")
-        // ->join("pays","accord_cadres.identifiant_partie","=","pays.id")
-        // ->select("pays.*",DB::raw("count(*) as total_accord"))
-        // ->groupBy("nom_pays");
-        
-
-        // $all_accords_pays_queries = $all_accords_pays_1->union($all_accords_pays_2)->get();
         $all_accords_pays = collect([]);
-
-        $all_accords_pays_queries->groupBy('nom_pays')->map(function ($item, $key) use ($all_accords_pays) {
-            $all_accords_pays->push((object)['nom_pays' => $key, 'total_accord' => $item->sum('total_accord')]);
+        $all_accords_pays_queries->groupBy('nom_pays')->each(function ($item, $key) use ($all_accords_pays) {
+            $all_accords_pays->push((object) ['nom_pays' => $key, 'total_accord' => $item->sum('total_accord')]);
         });
 
+        $all_accords_continent_queries = DB::connection('new')->table('accords')
+            ->where('accords.type', AccordType::Cooperation->value)
+            ->join('accord_partenaires', 'accord_partenaires.accord_id', '=', 'accords.id')
+            ->join('partenaires', 'partenaires.id', '=', 'accord_partenaires.partenaire_id')
+            ->join('pays', 'partenaires.pays_id', '=', 'pays.id')
+            ->select('continent', DB::raw('count(*) as total_accord'))
+            ->groupBy('continent')
+            ->get();
 
-
-        // $all_accords_continent = DB::table('accord_cooperations')
-        // ->join("accord_cooperation_partenaire_relationships","accord_cooperation_partenaire_relationships.accord_cooperation_id","=","accord_cooperations.id")
-        // ->join("partenaires","partenaires.id","=","accord_cooperation_partenaire_relationships.partenaire_id")
-        // ->join("pays","partenaires.pays_id","=","pays.id")
-        // ->select("continent",DB::raw("count(*) as total_accord"))
-        // ->groupBy("continent")
-        // ->get();
-
-        $all_accords_continent_queries = DB::table('accord_cooperations')
-        ->join("accord_cooperation_partenaire_relationships","accord_cooperation_partenaire_relationships.accord_cooperation_id","=","accord_cooperations.id")
-        ->join("partenaires","partenaires.id","=","accord_cooperation_partenaire_relationships.partenaire_id")
-        ->join("pays","partenaires.pays_id","=","pays.id")
-        ->select("continent",DB::raw("count(*) as total_accord"))
-        ->groupBy("continent")
-        ->get();
-
-        // $all_accords_continent_2 = DB::table('accord_cadres')
-        // ->where("type_partie","pays")
-        // ->join("pays","accord_cadres.identifiant_partie","=","pays.id")
-        // ->select("continent",DB::raw("count(*) as total_accord"))
-        // ->groupBy("continent");
-
-        // $all_accords_continent_queries = $all_accords_pays_1->union($all_accords_pays_2)->get();
         $all_accords_continent = collect([]);
-
-        $all_accords_continent_queries->groupBy('continent')->map(function ($item, $key) use ($all_accords_continent) {
-            $all_accords_continent->push((object)['continent' => $key, 'total_accord' => $item->sum('total_accord')]);
+        $all_accords_continent_queries->groupBy('continent')->each(function ($item, $key) use ($all_accords_continent) {
+            $all_accords_continent->push((object) ['continent' => $key, 'total_accord' => $item->sum('total_accord')]);
         });
 
+        $pays_ou_region_visualise = 'Bénin';
 
-
-        $pays_ou_region_visualise = "Bénin";
-
-        if($request->pays_visualise){
-
+        if ($request->pays_visualise) {
             $pays_ou_region_visualise = $request->pays_visualise;
-        }
-        elseif($request->region){
-
+        } elseif ($request->region) {
             $pays_ou_region_visualise = $request->region;
         }
 
-        session()->put("pays_ou_region_visualise",$pays_ou_region_visualise);
+        session()->put('pays_ou_region_visualise', $pays_ou_region_visualise);
 
-        $all_pays = Pays::orderBy("nom_pays","asc")->get();
+        $all_pays = Pays::orderBy('nom_pays', 'asc')->get();
 
-        $partenaires_a_visualiser=[];
+        $partenaires_a_visualiser = [];
 
-        if($request->pays_visualise){
-
-            $partenaires_a_visualiser = Partenaire::join("pays","pays.id","=","partenaires.pays_id")
-            ->where("nom_pays",$pays_ou_region_visualise)
-            ->select("partenaires.*")
-            ->get();
+        if ($request->pays_visualise) {
+            $partenaires_a_visualiser = Partenaire::join('pays', 'pays.id', '=', 'partenaires.pays_id')
+                ->where('nom_pays', $pays_ou_region_visualise)
+                ->select('partenaires.*')
+                ->get();
         }
 
+        session()->put('partenaires_a_visualiser', $partenaires_a_visualiser);
 
+        $total_accord = Accord::where('type', AccordType::Cooperation)->count();
 
-        session()->put("partenaires_a_visualiser",$partenaires_a_visualiser);
+        $list_accord_visualises_query = DB::connection('new')->table('accords')
+            ->where('accords.type', AccordType::Cooperation->value)
+            ->join('accord_partenaires', 'accord_partenaires.accord_id', '=', 'accords.id')
+            ->join('partenaires', 'partenaires.id', '=', 'accord_partenaires.partenaire_id')
+            ->join('pays', 'pays.id', '=', 'partenaires.pays_id');
 
-        $total_accord = AccordCooperation::count();
+        if ($request->region) {
+            $list_accord_visualises_query->where('continent', $request->region);
+        } else {
+            $list_accord_visualises_query->where('nom_pays', $pays_ou_region_visualise);
 
+            if (! empty($request->partenaire_visualise)) {
+                $list_accord_visualises_query->where('partenaires.id', $request->partenaire_visualise);
+            }
+        }
 
-        $total_accord_avec_pays_visualise=0;
+        $list_accord_visualises_query->select(['accords.intitule as intitule', 'domaine']);
 
-        // if($request->pays_visualise && $pays_ou_region_visualise){
+        $total_accord_avec_pays_visualise = (clone $list_accord_visualises_query)->count();
+        $list_accord_visualises = $list_accord_visualises_query->get();
 
-        //     $total_accord_avec_pays_visualise = DB::table('accord_cooperations')
-        //     ->join("accord_cooperation_partenaire_relationships","accord_cooperation_partenaire_relationships.accord_cooperation_id","=","accord_cooperations.id")
-        //     ->join("partenaires","partenaires.id","=","accord_cooperation_partenaire_relationships.partenaire_id")
-        //     ->join("pays","partenaires.pays_id","=","pays.id")
-        //     ->where("nom_pays",$pays_ou_region_visualise)
-        //     ->count();
-        // }
-        // elseif($request->region){
+        $page = 'cartographie';
+        session()->put('list_accord_visualises', $list_accord_visualises);
 
-        //     $total_accord_avec_pays_visualise = DB::table('accord_cooperations')
-        //     ->join("accord_cooperation_partenaire_relationships","accord_cooperation_partenaire_relationships.accord_cooperation_id","=","accord_cooperations.id")
-        //     ->join("partenaires","partenaires.id","=","accord_cooperation_partenaire_relationships.partenaire_id")
-        //     ->join("pays","partenaires.pays_id","=","pays.id")
-        //     ->where("continent",$pays_ou_region_visualise)
-        //     ->count();
-
-
-        // }
-        // else{
-
-        //     $total_accord_avec_pays_visualise = AccordCooperation::count();
-        // }
-
-
-
-
-    $list_accord_visualises = [];
-
-    if(empty($request->partenaire_visualise) ){
-
-        // $list_accord_visualises =  DB::table('accord_cooperations')
-        // ->join("accord_cooperation_partenaire_relationships","accord_cooperation_partenaire_relationships.accord_cooperation_id","=","accord_cooperations.id")
-        // ->join("partenaires","partenaires.id","=","accord_cooperation_partenaire_relationships.partenaire_id")
-        // ->join("pays","pays.id","=","partenaires.pays_id")
-        // ->where("nom_pays",$pays_ou_region_visualise)
-        // ->select("accord_cooperations.*");
-        // ->get();
-
-        $list_accord_visualises =  DB::table('accord_cooperations')
-        ->join("accord_cooperation_partenaire_relationships","accord_cooperation_partenaire_relationships.accord_cooperation_id","=","accord_cooperations.id")
-        ->join("partenaires","partenaires.id","=","accord_cooperation_partenaire_relationships.partenaire_id")
-        ->join("pays","pays.id","=","partenaires.pays_id")
-        ->where("nom_pays",$pays_ou_region_visualise)
-        ->select(["accord_cooperations.intitule as intitule","domaine"]);
-
-        // $list_accord_visualises_2 =  DB::table('accord_cadres')
-        // ->where("type_partie","pays")
-        // ->join("pays","pays.id","=","accord_cadres.identifiant_partie")
-        // ->where("nom_pays",$pays_ou_region_visualise)
-        // ->select(["intitule_accord_cadre as intitule",DB::raw("'Accord Cadre' as domaine")]);
-
-        // $list_accord_visualises = $list_accord_visualises_1->union($list_accord_visualises_2);
+        return view('visualisation-accord-map', compact(
+            'pays_ou_region_visualise',
+            'all_pays',
+            'all_accords_pays',
+            'all_accords_continent',
+            'total_accord_avec_pays_visualise',
+            'total_accord',
+            'page'
+        ));
     }
-    else
+
+    function getAllAccordsWithPays(Request $request)
     {
-        // $list_accord_visualises =  DB::table('accord_cooperations')
-        // ->join("accord_cooperation_partenaire_relationships","accord_cooperation_partenaire_relationships.accord_cooperation_id","=","accord_cooperations.id")
-        // ->join("partenaires","partenaires.id","=","accord_cooperation_partenaire_relationships.partenaire_id")
-        // ->join("pays","pays.id","=","partenaires.pays_id")
-        // ->where("nom_pays",$pays_ou_region_visualise)
-        // ->where("partenaires.id",$request->partenaire_visualise)
-        // ->select("accord_cooperations.*");
-
-        $list_accord_visualises =  DB::table('accord_cooperations')
-        ->join("accord_cooperation_partenaire_relationships","accord_cooperation_partenaire_relationships.accord_cooperation_id","=","accord_cooperations.id")
-        ->join("partenaires","partenaires.id","=","accord_cooperation_partenaire_relationships.partenaire_id")
-        ->join("pays","pays.id","=","partenaires.pays_id")
-        ->where("nom_pays",$pays_ou_region_visualise)
-        ->where("partenaires.id",$request->partenaire_visualise)
-        ->select(["accord_cooperations.intitule as intitule","domaine"]);
-
-        // $list_accord_visualises_2 =  DB::table('accord_cadres')
-        // ->where("type_partie","pays")
-        // ->join("pays","pays.id","=","accord_cadres.identifiant_partie")
-        // ->where("nom_pays",$pays_ou_region_visualise)
-        // ->select(["intitule_accord_cadre as intitule",DB::raw("'Accord Cadre' as domaine")]);
-
-        // $list_accord_visualises = $list_accord_visualises_1->union($list_accord_visualises_2);
-    }
-
-
-
-    //selection s'il s'agit de continent
-    if($request->region){
-
-        // $list_accord_visualises =  DB::table('accord_cooperations')
-        // ->join("accord_cooperation_partenaire_relationships","accord_cooperation_partenaire_relationships.accord_cooperation_id","=","accord_cooperations.id")
-        // ->join("partenaires","partenaires.id","=","accord_cooperation_partenaire_relationships.partenaire_id")
-        // ->join("pays","pays.id","=","partenaires.pays_id")
-        // ->where("continent",$request->region)
-        // ->select("accord_cooperations.*");
-
-
-        $list_accord_visualises =  DB::table('accord_cooperations')
-        ->join("accord_cooperation_partenaire_relationships","accord_cooperation_partenaire_relationships.accord_cooperation_id","=","accord_cooperations.id")
-        ->join("partenaires","partenaires.id","=","accord_cooperation_partenaire_relationships.partenaire_id")
-        ->join("pays","pays.id","=","partenaires.pays_id")
-        ->where("continent",$request->region)
-        ->select(["accord_cooperations.intitule as intitule","domaine"]);
-        
-
-        // $list_accord_visualises_2 =  DB::table('accord_cadres')
-        // ->where("type_partie","pays")
-        // ->join("pays","pays.id","=","accord_cadres.identifiant_partie")
-        // ->where("continent",$request->region)
-        // ->select(["intitule_accord_cadre as intitule",DB::raw("'Accord Cadre' as domaine")]);
-
-        // $list_accord_visualises = $list_accord_visualises_1->union($list_accord_visualises_2);
-    }
-
-    $total_accord_avec_pays_visualise = $list_accord_visualises->count();
-
-    $list_accord_visualises = $list_accord_visualises->get();
-     //page en cours
-     $page="cartographie";
-    session()->put("list_accord_visualises",$list_accord_visualises);
-
-        return view("visualisation-accord-map",compact("pays_ou_region_visualise", "all_pays","all_accords_pays","all_accords_continent","total_accord_avec_pays_visualise","total_accord","page"));
-    }
-
-    /**
-     * Liste des pays avec total des accords signés
-     */
-    function getAllAccordsWithPays(Request $request){
-
-        $all_accords_pays = DB::table('accord_cooperations')
-        ->join("accord_cooperation_partenaire_relationships","accord_cooperation_partenaire_relationships.accord_cooperation_id","=","accord_cooperations.id")
-        ->join("partenaires","partenaires.id","=","accord_cooperation_partenaire_relationships.partenaire_id")
-        ->join("pays","partenaires.pays_id","=","pays.id")
-        ->select("pays.*",DB::raw("count(*) as total_accord"))
-        ->groupBy("nom_pays")
-        ->get();
-
+        $all_accords_pays = DB::connection('new')->table('accords')
+            ->where('accords.type', AccordType::Cooperation->value)
+            ->join('accord_partenaires', 'accord_partenaires.accord_id', '=', 'accords.id')
+            ->join('partenaires', 'partenaires.id', '=', 'accord_partenaires.partenaire_id')
+            ->join('pays', 'partenaires.pays_id', '=', 'pays.id')
+            ->select('pays.*', DB::raw('count(*) as total_accord'))
+            ->groupBy('nom_pays')
+            ->get();
 
         return response()->json([
-            "all_accords_pays"=>$all_accords_pays
+            'all_accords_pays' => $all_accords_pays,
         ]);
     }
 
-    /**
-     * selectionne le pays de visualisation
-     */
-    function getPaysVisualise(Request $request){
-
-        if(!session()->has("pays_ou_region_visualise")){
-
-                session()->put("pays_ou_region_visualise","Bénin");
+    function getPaysVisualise(Request $request)
+    {
+        if (! session()->has('pays_ou_region_visualise')) {
+            session()->put('pays_ou_region_visualise', 'Bénin');
         }
 
-        $pays_visualise = Pays::where("nom_pays",session()->get("pays_ou_region_visualise"))->first();
+        $pays_visualise = Pays::where('nom_pays', session()->get('pays_ou_region_visualise'))->first();
 
         return response()->json([
-            "pays_visualise"=>$pays_visualise
+            'pays_visualise' => $pays_visualise,
         ]);
-
     }
 }

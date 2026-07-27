@@ -188,7 +188,7 @@
                                 @forelse (session()->get("partenaires_a_visualiser")??[] as $key=> $partenaire)
                                     <option value="{{ $partenaire->id }}"
                                         {{ $partenaire->id == Request::get('partenaire_visualise') ? 'selected' : '' }}>
-                                        {{ $partenaire->nom_structure }}
+                                        {{ $partenaire->intitule }}
                                         {{-- <span class="badge badge-primary pull-right">{{ $partenaire->total_accord }}</span> --}}
                                     </option>
                                 @empty

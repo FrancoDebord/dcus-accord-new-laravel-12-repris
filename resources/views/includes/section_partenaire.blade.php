@@ -19,7 +19,7 @@
                     {{ $partenaire->sigle }}
                 </a>
             <br>
-                <span class="text-nom-complet-partenaire text-gray-500 text-sm"> ({{ $partenaire->nom_structure }})</span>
+                <span class="text-nom-complet-partenaire text-gray-500 text-sm"> ({{ $partenaire->intitule }})</span>
              </div>
 
         </div>
@@ -28,8 +28,8 @@
             <div class="col-12 mb-2"  >
                 <a href="{{ route("presentationDetailleePartenaire",
                 ["id"=>$partenaire->id,"slug"=>$partenaire->slug?$partenaire->slug:'-']) }}" class="text-primary">
-                <small ><span class="badgebadge-dark">{{ count($partenaire->accordsCooperations) }}</span>
-                    accord{{ count($partenaire->accordsCooperations)>1?'s':'' }} de coopération</small></a>
+                <small ><span class="badgebadge-dark">{{ count($partenaire->accords) }}</span>
+                    accord{{ count($partenaire->accords)>1?'s':'' }} de coopération</small></a>
             </div>
 
             <div class="col-12 zone-en-savoir-plus text-xs hover-shadow-lg font-weight-bold">

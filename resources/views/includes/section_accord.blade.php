@@ -7,9 +7,9 @@
                     @php
                         $class_mtop = 'mt-1';
                     @endphp
-                    @if ($accord->nature_accord)
+                    @if ($accord->natures->isNotEmpty())
                         <span class="nature_accord_span">
-                            {{ $accord->nature_accord }}
+                            {{ $accord->natures->pluck('intitule_nature')->implode(', ') }}
                         </span>
 
                         @php
@@ -35,24 +35,24 @@
                     </li>
                     <li class="list-inline-item tooltipe" data-toggle="tooltip" data-placement="top"
                         title="Nombre de téléchargements"><span class=" icon-arrow-down-circle"></span>
-                        {{ $accord->nb_download }} </li>
+                        {{ $accord->nb_telechargements }} </li>
                     <li class="list-inline-item tooltipe" data-toggle="tooltip" data-placement="top"
                         title="Nombre de partenaires"><span class="icon-organization"></span>
                         {{ $accord->partenaires->count() }} </li>
                     <li class="list-inline-item tooltipe" data-toggle="tooltip" data-placement="top"
                         title="Date de signature"><span class="icon-calendar"></span> Signé le
-                        {{ date('d/m/Y', strtotime($accord->date_premiere_signature_accord)) }}</li>
+                        {{ date('d/m/Y', strtotime($accord->date_premiere_signature)) }}</li>
                     <li class="list-inline-item tooltipe" data-toggle="tooltip" data-placement="top" title="Type d'accord">
                         <span class="icon-tag"></span> <a
                             href="{{ route('view_type_accord', ['id' => $accord->id, 'slug' => $accord->slug]) }}">
-                            {{ $accord->type_accord }}</a>
+                            {{ $accord->type->label() }}</a>
                     </li>
                 </ul>
             </div>
             @php
                 $file_name = '#';
-                if (!empty($accord->document)) {
-                    $file_name = asset('storage/files/accord_cooperation/' . $accord->document);
+                if (!empty($accord->document_url)) {
+                    $file_name = asset($accord->document_url);
                 }
             @endphp
             <div class="col-12 col-md-12 bold mb-0 mt-2 d-flex">

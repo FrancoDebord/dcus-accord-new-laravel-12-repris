@@ -16,7 +16,7 @@
                     <div class="text-center text-xs pb-2">
              <span class="px-2 py-1 bg-warning rounded font-weight-bold text-dark z10" ><i class="icon-organization"></i> Partenaire</span>
              </div>
-                    <h1 class="top_title text-white text-center" title="{{$partenaire->nom_structure." (".$partenaire->sigle.")"}}">{{ Str::limit($partenaire->nom_structure." (".$partenaire->sigle.")",70) }}</h1>
+                    <h1 class="top_title text-white text-center" title="{{$partenaire->intitule." (".$partenaire->sigle.")"}}">{{ Str::limit($partenaire->intitule." (".$partenaire->sigle.")",70) }}</h1>
                     </div>
                 </div>
              </div>
@@ -48,9 +48,9 @@
             <div class="p-md-3 bge col-md-12 text-center">
             <ul class="list-inline text-uppercase m-0">
                 <li class="list-inline-item"><span class="text-bold bold"> Pays </span> : {{$partenaire->pays?$partenaire->pays->nom_pays:'-'}}</li>
-                <li class="list-inline-item"><span class="text-bold bold"> Statut </span> : {{$partenaire->type_partenaire}}</li>
-                <li class="list-inline-item"><span class="text-bold bold"> Partenaire agréé ? </span> : {{$partenaire->agree}}</li>
-                <li class="list-inline-item"><span class="text-bold bold"> Type de partenaire </span> : {{$partenaire->categorie_partenaire}}</li>
+                <li class="list-inline-item"><span class="text-bold bold"> Statut </span> : {{$partenaire->categorie_institution->label()}}</li>
+                <li class="list-inline-item"><span class="text-bold bold"> Partenaire agréé ? </span> : {{$partenaire->agree?'Oui':'Non'}}</li>
+                <li class="list-inline-item"><span class="text-bold bold"> Type de partenariat </span> : {{$partenaire->categorie_partenariat?->label() ?? '-'}}</li>
             </ul>
             </div>
 
@@ -65,12 +65,12 @@
             <div class="px-4">
 
                 <ul class="list-unstyled">
-                    @forelse ($partenaire->listStructuresAffiliees as $structure)
+                    @forelse ($partenaire->structuresAffiliees as $structure)
 
                     <li>
                         <a href="#">
-                         <i class="icon-arrow-right"></i>&nbsp; 
-                         {{ $structure->nom_structure." (".$structure->sigle.")" }}
+                         <i class="icon-arrow-right"></i>&nbsp;
+                         {{ $structure->intitule." (".$structure->sigle.")" }}
                         </a>
                     </li>
                     @empty

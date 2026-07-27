@@ -13,10 +13,10 @@
         </div>
         <div class="col-12 {{ $class_mtop }} min-h-2 border-l-4 border-yellow">
             <h5 class="titre_accord_liste mb-2">
-                <a title="{{ $accord_cadre->intitule_accord_cadre }}"
+                <a title="{{ $accord_cadre->intitule }}"
                     href="{{ route("view_accord_cadre",["id"=>$accord_cadre->id,"slug"=>$accord_cadre->slug]) }}">
-                    {{ substr($accord_cadre->intitule_accord_cadre,0,90) }}
-                    {{ strlen($accord_cadre->intitule_accord_cadre)>90?'...' :''}}
+                    {{ substr($accord_cadre->intitule,0,90) }}
+                    {{ strlen($accord_cadre->intitule)>90?'...' :''}}
                 </a>
             </h4>
         </div>
@@ -24,13 +24,13 @@
                 <ul class="list-inline text-uppercase text-sm font-weight-normal">
                     <li class="list-inline-item tooltipe" data-toggle="tooltip" data-placement="top" title="Date de signature"><span class="icon-calendar"></span> Signé le {{date("d/m/Y",strtotime($accord_cadre->date_signature))}}</li>
                 <li class="list-inline-item tooltipe" data-toggle="tooltip" data-placement="top" title="Nombre de vues"><span class="icon-eye"></span> {{$accord_cadre->nb_vues}} </li>
-                <li class="list-inline-item tooltipe" data-toggle="tooltip" data-placement="top" title="Nombre de téléchargements"><span class=" icon-arrow-down-circle"></span> {{$accord_cadre->nb_download}} </li>
+                <li class="list-inline-item tooltipe" data-toggle="tooltip" data-placement="top" title="Nombre de téléchargements"><span class=" icon-arrow-down-circle"></span> {{$accord_cadre->nb_telechargements}} </li>
                 </ul>
             </div>
               @php
                 $file_name = "#";
-                if(!empty($accord_cadre->document)){
-                    $file_name = asset("storage/files/accord_cadre_cooperation/".$accord_cadre->document);
+                if(!empty($accord_cadre->document_url)){
+                    $file_name = asset($accord_cadre->document_url);
                 }
                 @endphp
             <div class="col-12 col-md-12 bold mb-0 mt-2 d-flex">

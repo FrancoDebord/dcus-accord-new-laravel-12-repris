@@ -20,7 +20,7 @@ class RequeteAjaxFrontendController extends Controller
         $id_accord = $request->id_accord;
 
 
-        DB::table('accord_cooperations')
+        DB::connection('new')->table('accords')
         ->where("id",$id_accord)
         ->increment('nb_vues');
 
@@ -36,9 +36,9 @@ class RequeteAjaxFrontendController extends Controller
         $id_accord = $request->id_accord;
 
 
-        DB::table('accord_cooperations')
+        DB::connection('new')->table('accords')
         ->where("id",$id_accord)
-        ->increment('nb_download');
+        ->increment('nb_telechargements');
 
         return response()->json([
             "message"=>"Nombre de download augmenté",
