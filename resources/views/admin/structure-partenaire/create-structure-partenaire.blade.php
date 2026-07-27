@@ -39,6 +39,16 @@
                 </div>
                 @endif
 
+                @if ($errors->any())
+                <div class="alert alert-danger row mb-2">
+                    <ul>
+                        @foreach ($errors->all() as $error)
+                            <li>{{ $error }}</li>
+                        @endforeach
+                    </ul>
+                </div>
+                @endif
+
 
                 <div class="row mb-2 mtop-20">
                     <div class="col-12">
@@ -51,12 +61,6 @@
 
                     <div class="col-12">
                         <div class="card">
-                        {{-- <div class="card-close">
-                            <div class="dropdown">
-                            <button type="button" id="closeCard1" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false" class="dropdown-toggle"><i class="fa fa-ellipsis-v"></i></button>
-                            <div aria-labelledby="closeCard1" class="dropdown-menu dropdown-menu-right has-shadow"><a href="#" class="dropdown-item remove"> <i class="fa fa-times"></i>Close</a><a href="#" class="dropdown-item edit"> <i class="fa fa-gear"></i>Edit</a></div>
-                            </div>
-                        </div> --}}
                         <div class="card-header d-flex align-items-center">
                             <h3 class="h4">Informations de la structure</h3>
                         </div>
@@ -67,15 +71,15 @@
                                 @csrf
 
                                 <input type="hidden" name="_method" value="{{ $method }}"/>
-                                <input type="hidden" name="slug" value="{{ old("slug")??$structureAffilieePartenaire->slug??"" }}" class="slug-element"/>
+                                <input type="hidden" name="agree" value="1">
 
                                 <div class="row">
 
                                     <div class="form-group col-12 col-sm-6 col-md-6 ">
-                                        <label class="form-control-label">Nom de la structure</label>
-                                        <input type="text" value="{{ old("nom_structure")??$structureAffilieePartenaire->nom_structure??"" }}" name="nom_structure" id="nom_structure" placeholder="Nom de la structure" class="form-control slugify @error('nom_structure') is-invalid @enderror">
+                                        <label class="form-control-label">Nom de la structure <strong class="text-danger"> (*) </strong></label>
+                                        <input type="text" value="{{ old("intitule")??$structureAffilieePartenaire->intitule??"" }}" name="intitule" id="intitule" placeholder="Nom de la structure" class="form-control slugify @error('intitule') is-invalid @enderror">
 
-                                        @error('nom_structure')
+                                        @error('intitule')
                                             <span class="invalid-feedback" role="alert">
                                                 <strong>{{ $message }}</strong>
                                             </span>
@@ -128,71 +132,32 @@
                                     </div>
 
                                     <div class="form-group col-12 col-sm-6 col-md-6">
-                                        <label class="form-control-label">Partenaire responsable de cette structure</label>
+                                        <label class="form-control-label">Partenaire responsable de cette structure <strong class="text-danger"> (*) </strong></label>
 
-                                        <select name="partenaire_id" id="partenaire_id" data-live-search="true" class="selectpicker form-control @error('partenaire_id') is-invalid @enderror" >
+                                        <select name="partenaire_parent_id" id="partenaire_parent_id" data-live-search="true" class="selectpicker form-control @error('partenaire_parent_id') is-invalid @enderror" >
                                             <option value="">Sélectionner le partenaire</option>
 
                                             @php
 
-                                                $actuel = old("partenaire_id")??$structureAffilieePartenaire->partenaire_id??Request::get("id_partenaire")??"";
+                                                $actuel = old("partenaire_parent_id")??$structureAffilieePartenaire->partenaire_parent_id??request("partenaire_parent_id")??"";
                                             @endphp
 
                                             @forelse ($list_partenaires as $key=>$partenaire)
 
-                                                @if ($actuel == $partenaire->id)
-
-                                                    <option value="{{ $partenaire->id }}" selected>{{ $partenaire->intitule }}</option>
-                                                @else
-                                                    <option value="{{ $partenaire->id }}">{{ $partenaire->intitule }}</option>
-
-                                                @endif
+                                                <option value="{{ $partenaire->id }}" @selected($actuel == $partenaire->id)>{{ $partenaire->intitule }}</option>
                                             @empty
 
                                             @endforelse
                                         </select>
-                                    </div>
 
-
-
-
-                                    <div class="form-group col-12 col-sm-6 col-md-6">
-                                        <label class="form-control-label">Etat de l'agrément de la structure</label>
-
-                                        <select name="agree" id="agree" class="form-control @error('agree') is-invalid @enderror">
-                                            <option value="">Est-elle agréée ?</option>
-
-                                            @php
-                                            $agrees = [
-                                                "oui"=>"Oui",
-                                                "non"=>"Non",
-                                        ];
-
-                                            $agree_actuel = old("agree")??$structureAffilieePartenaire->agree??"";
-                                        @endphp
-
-                                        @forelse ($agrees as $key=>$agree)
-
-                                            @if ($agree_actuel == $key)
-
-                                                <option value="{{ $key }}" selected>{{ $agree }}</option>
-                                            @else
-                                                <option value="{{ $key }}">{{ $agree }}</option>
-
-                                            @endif
-                                        @empty
-
-                                        @endforelse
-
-                                        </select>
-
-                                        @error('agree')
+                                        @error('partenaire_parent_id')
                                         <span class="invalid-feedback" role="alert">
                                             <strong>{{ $message }}</strong>
                                         </span>
 
                                     @enderror
                                     </div>
+
 
                                     <div class="form-group col-12">
                                         <label class="form-control-label">Brève présentation de cette structure</label>

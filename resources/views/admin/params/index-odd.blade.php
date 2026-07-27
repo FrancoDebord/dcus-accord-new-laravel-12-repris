@@ -14,7 +14,7 @@
             <div class="col-12 ">
 
 
-                @if (Auth::user()->isAuthorized('odd', 'create'))
+                @if (Auth::user()->hasPermission('odd', 'create'))
 
                     <a href="#" class="btn btn-primary float-right" id="creer-odd">
 
@@ -60,7 +60,7 @@
                                                 <td>
                                                     {{ $odd->intitule_objectif }}
 
-                                                    @if (Auth::user()->isAuthorized('odd', 'edit'))
+                                                    @if (Auth::user()->hasPermission('odd', 'edit'))
                                                         &nbsp;
                                                         <a href="#" data-id-odd="{{ $odd->id }}" data-intitule="{{ $odd->intitule_objectif }}"  data-active="{{ $odd->active }}"  data-toggle="tooltip" title="Modifier cet odd" class=" btn-sm btn btn-outline-success pull-right btn-change-odd ">
                                                             <i class="fa fa-edit"></i>
@@ -72,7 +72,7 @@
                                                     {{ $odd->active }}
 
 
-                                                    @if (Auth::user()->isAuthorized('odd', 'edit'))
+                                                    @if (Auth::user()->hasPermission('odd', 'edit'))
                                                         &nbsp;
 
                                                         <a href="#" data-toggle="tooltip" title="{{ $odd->active=="oui"?"Désactiver cet odd":"Activer cet odd" }}" data-id-odd="{{ $odd->id }}" data-active="{{ $odd->active }}" class=" btn-sm btn-activer-desactiver-odd btn {{ $odd->active=="oui"?"btn-outline-warning":"btn-success" }}">
@@ -84,7 +84,7 @@
 
                                                 <td nowrap class="text-center">
 
-                                                    @if (Auth::user()->isAuthorized('odd', 'delete'))
+                                                    @if (Auth::user()->hasPermission('odd', 'delete'))
                                                         <a href="#" data-id-odd="{{ $odd->id }}" data-intitule-odd="{{ $odd->intitule_objectif }}" data-toggle="tooltip" title="Supprimer cet odd" class="btn btn-sm btn-outline-danger pull-right btn-supprimer-odd">
                                                             <i class="fa fa-trash"></i>
                                                         </a>

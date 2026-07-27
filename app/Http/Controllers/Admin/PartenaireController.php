@@ -3,25 +3,20 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
-
-use App\Http\Requests\EnregistrerPartenaireRequest;
-use App\Http\Requests\ModifierPartenaireRequest;
+use App\Http\Requests\Admin\Partenaires\EnregistrerPartenaireRequest;
+use App\Http\Requests\Admin\Partenaires\ModifierPartenaireRequest;
 use App\Models\Partenaire;
 use App\Models\Pays;
-use App\Models\StructureAffilieePartenaire;
-use Illuminate\Http\Request;
+use App\Services\PartenaireService;
 use Illuminate\Support\Facades\Auth;
-use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Str;
-use Symfony\Component\Console\Input\Input;
 
 class PartenaireController extends Controller
 {
-
-    public function __construct()
+    public function __construct(private PartenaireService $partenaireService)
     {
-        $this->middleware("auth");
+        $this->middleware('auth');
     }
+
     /**
      * Display a listing of the resource.
      *
@@ -29,15 +24,13 @@ class PartenaireController extends Controller
      */
     public function index()
     {
-
-        if (!Auth::user()->isAuthorized("admin","read")){
-
+        if (! Auth::user()->hasPermission('admin', 'read')) {
             abort(403);
         }
-        
-        $list_partenaires = Partenaire::with("pays")->get();
 
-        return view("admin.partenaire.index-partenaire",compact("list_partenaires"));
+        $list_partenaires = Partenaire::with('pays')->get();
+
+        return view('admin.partenaire.index-partenaire', compact('list_partenaires'));
     }
 
     /**
@@ -47,20 +40,17 @@ class PartenaireController extends Controller
      */
     public function create()
     {
-        if (!Auth::user()->isAuthorized("partenaires","create")){
-
+        if (! Auth::user()->can('create', Partenaire::class)) {
             abort(403);
         }
 
-
         $partenaire = new Partenaire();
 
-        $all_pays = Pays::orderBy("nom_pays","desc")->get();
+        $all_pays = Pays::orderBy('nom_pays', 'desc')->get();
 
-        $all_partenaires = Partenaire::orderBy("nom_structure")->get();
+        $all_partenaires = Partenaire::orderBy('intitule')->get();
 
-
-        return view("admin.partenaire.create-partenaire", compact("all_pays", "partenaire","all_partenaires"));
+        return view('admin.partenaire.create-partenaire', compact('all_pays', 'partenaire', 'all_partenaires'));
     }
 
     /**
@@ -71,66 +61,13 @@ class PartenaireController extends Controller
      */
     public function store(EnregistrerPartenaireRequest $request)
     {
-        if (!Auth::user()->isAuthorized("partenaires","create")){
+        $this->partenaireService->create(
+            $request->validated(),
+            $request->file('logo_image'),
+            Auth::id()
+        );
 
-            abort(403);
-        }
-
-        $this->validate($request,
-        [
-            "nom_structure"=>"string|required|unique:partenaires,nom_structure|max:255",
-            "sigle"=>"string|required|unique:partenaires,sigle|max:255",
-            "tel"=>"string|nullable|unique:partenaires,tel|max:255",
-            "email"=>"string|nullable|unique:partenaires,email|max:255",
-            "statut"=>"string|required|max:255",
-            "partenaire_parent"=>"integer|nullable|exists:partenaires,id",
-            "categorie_partenaire"=>"string|required|max:255",
-            "pays_id"=>"string|required|exists:pays,id",
-            "bp"=>"string|nullable|max:255",
-            "breve_presentation"=>"string|nullable|max:255",
-            "type_partenaire"=>"string|required|exists:types_partenaires,intitule|max:255",
-            'logo' => 'nullable|max:2000|mimes:jpeg,png'
-        ]);
-
-        $full_filename="";
-        if($request->hasFile("logo_image")){
-
-
-            $name = Str::slug($request->file('logo_image')->getClientOriginalName());
-
-            // $path = $request->file('document')->store('public/files');
-
-
-            $fileName = time().'-'.$name.'.'.$request->logo_image->extension();
-
-            $dossier = "storage/files/partenaires/";
-            $request->logo_image->move($dossier, $fileName);
-            $full_filename = $dossier.$fileName;
-        }
-
-        $request->logo = $full_filename;
-        $request->slug = Str::slug(($request->nom_structure));
-
-        $request->localisation_partenaire = ($request->statut_partenaire == "publique national" || $request->statut_partenaire == "privé national")?"national":"etrangere";
-
-        
-        $partenaire = Partenaire::create($request->all());
-
-        if($partenaire){
-
-            $partenaire->logo = $full_filename;
-            $partenaire->save();
-        }
-
-        //enregistrement automatique d'une structure du nom de "toutes les structures de ce partenaire"
-        // $structure = new StructureAffilieePartenaire();
-
-        // $structure->nom_structure = "Toutes les structures de ".$partenaire->intitule;
-        // $structure->partenaire_id = $partenaire->id;
-        // $structure->save();
-
-        return redirect()->route("partenaire.create")->with("message","Partenaire bien enregistré...");
-
+        return redirect()->route('partenaire.create')->with('message', 'Partenaire bien enregistré...');
     }
 
     /**
@@ -141,18 +78,17 @@ class PartenaireController extends Controller
      */
     public function show(Partenaire $partenaire)
     {
-        if (!Auth::user()->isAuthorized("partenaires","read")){
-
+        if (! Auth::user()->hasPermission('partenaires', 'read')) {
             abort(403);
         }
 
-        $partenaire = Partenaire::with("pays")->find($partenaire->id);
+        $partenaire->load('pays');
 
-        $list_structures_affiliees = $partenaire->listStructuresAffiliees()->get();
+        $list_structures_affiliees = $partenaire->structuresAffiliees()->get();
 
-        $accords_cooperation_impliques = $partenaire->accordsCooperations()->paginate(8);
+        $accords_impliques = $partenaire->accords()->paginate(8);
 
-        return view("admin.partenaire.show-partenaire",compact("partenaire","list_structures_affiliees","accords_cooperation_impliques"));
+        return view('admin.partenaire.show-partenaire', compact('partenaire', 'list_structures_affiliees', 'accords_impliques'));
     }
 
     /**
@@ -163,16 +99,15 @@ class PartenaireController extends Controller
      */
     public function edit(Partenaire $partenaire)
     {
-        if (!Auth::user()->isAuthorized("partenaires","edit")){
-
+        if (! Auth::user()->can('update', $partenaire)) {
             abort(403);
         }
 
-        $all_pays = Pays::orderBy("nom_pays","desc")->get();
+        $all_pays = Pays::orderBy('nom_pays', 'desc')->get();
 
-        $all_partenaires = Partenaire::orderBy("nom_structure")->get();
+        $all_partenaires = Partenaire::where('id', '!=', $partenaire->id)->orderBy('intitule')->get();
 
-        return view("admin.partenaire.create-partenaire", compact("all_pays","partenaire","all_partenaires"));
+        return view('admin.partenaire.create-partenaire', compact('all_pays', 'partenaire', 'all_partenaires'));
     }
 
     /**
@@ -184,42 +119,9 @@ class PartenaireController extends Controller
      */
     public function update(ModifierPartenaireRequest $request, Partenaire $partenaire)
     {
+        $this->partenaireService->update($partenaire, $request->validated(), $request->file('logo_image'));
 
-        if (!Auth::user()->isAuthorized("partenaires","edit")){
-
-            abort(403);
-        }
-
-        $full_filename=$partenaire->logo;
-        if($request->hasFile("logo_image")){
-
-
-            $name = Str::slug($request->file('logo_image')->getClientOriginalName());
-
-            // $path = $request->file('document')->store('public/files');
-
-
-            $fileName = time().'-'.$name.'.'.$request->logo_image->extension();
-
-            $dossier = "storage/files/partenaires/";
-            $request->logo_image->move($dossier, $fileName);
-            $full_filename = $dossier.$fileName;
-        }
-
-        $request->logo = $full_filename;
-        $request->slug = Str::slug(($request->nom_structure));        
-
-        $request->localisation_partenaire = ($request->statut_partenaire == "publique national" || $request->statut_partenaire == "privé national")?"national":"etrangere";
-
-        $update = $partenaire->update($request->all());
-        
-        if($update && $full_filename != $partenaire->logo){
-
-            $partenaire->logo = $full_filename;
-            $partenaire->save();
-        }
-        return redirect()->route("partenaire.create")->with("message","Partenaire bien mis à jour...");
-
+        return redirect()->route('partenaire.create')->with('message', 'Partenaire bien mis à jour...');
     }
 
     /**
@@ -230,7 +132,8 @@ class PartenaireController extends Controller
      */
     public function destroy(Partenaire $partenaire)
     {
-
-        //
+        // Suppression réellement effectuée par la route AJAX dédiée
+        // (Admin\RequeteAjaxAdminController@softDeletePartenaire), pas par
+        // cette méthode resource - inchangé par rapport à l'existant.
     }
 }

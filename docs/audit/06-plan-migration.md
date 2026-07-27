@@ -147,26 +147,44 @@ Découverte lors des tests HTTP réels de l'Étape 6 (pas via `route:list`, qui 
 Fait module par module, dans l'ordre de risque croissant, chaque module livrable indépendamment :
 
 1. **Référentiels** (axes, piliers, ODD, PND...) — le plus simple, sert de gabarit. **✅ Fait.**
-2. Partenaires (incluant EPES).
+2. **Partenaires (incluant EPES). ✅ Fait.**
 3. Accords (le plus gros contrôleur : `AccordCooperationController`, 1228 lignes → `AccordService` + Form Requests + Policy).
 4. Projets et activités.
 5. Utilisateurs et droits (RBAC → Policies/Gates).
 6. Frontend public (élimination des N+1 identifiés en Phase 1).
 
-### Module 1/6 : Référentiels ✅ Fait
+### Module 1/6 : Référentiels ✅ Fait (corrigé le 2026-07-27)
 
-`ReferentielService` (CRUD commun) + `ReferentielPolicy` (une seule Policy pour 8 modèles) + 9 Form Requests + 8 contrôleurs réécrits.
+`ReferentielService` (CRUD commun) + `ReferentielPolicy` (une seule Policy pour 9 modèles) + 9 Form Requests + 8 contrôleurs réécrits (le 9e, TypeBesoin, reste à faire — cf. note de gap ci-dessous).
 
 Trois bugs réels trouvés uniquement grâce à des tests de bout en bout avec un utilisateur authentifié réel (pas une relecture de code) :
 - `authorize()` plantait (erreur fatale) sans utilisateur connecté — corrigé pour renvoyer `false` proprement.
 - Signature incorrecte de `Policy::create()` : Laravel n'appelle cette méthode qu'avec l'utilisateur (pas de modèle existant à ce stade) — corrigé via `can('create', [$modelClass, $modelClass])`.
 - **Découverte la plus importante, valable pour tous les modules suivants** : le RBAC existant utilise `"edit"` comme nom d'opération, pas `"update"` (convention Laravel) — un décalage qui aurait silencieusement bloqué toutes les autorisations de modification si non détecté à ce stade.
 
+**Quatre bugs supplémentaires trouvés en travaillant sur le module 2**, en testant plus largement (rendu réel des vues, pas seulement les contrôleurs) — corrigés le 2026-07-27 :
+- `Rule::unique('table', 'colonne')` et `Rule::exists(...)` ne résolvent la connexion `new` que si on leur passe la **classe du modèle**, pas une chaîne de table brute (`Unique::resolveTableName()`/`DatabaseRule`). Avec une chaîne brute, la validation s'exécutait sur la connexion par défaut (`mysql`, l'ancienne base) — qui contient une table de même nom pour chaque référentiel. Conséquence concrète : un intitulé déjà présent dans l'ancienne base était refusé à tort, et un vrai doublon créé uniquement dans la nouvelle base n'était pas détecté. Confirmé par un test réel (insertion ciblée côté legacy), corrigé partout (Référentiels et Partenaires) en passant la classe du modèle à `Rule::unique()`/`Rule::exists()`.
+- Le layout partagé `admin/includes/sidebar.blade.php` (inclus par **toutes** les pages admin) appelait encore `Auth::user()->isAuthorized(...)`, méthode supprimée du modèle `User` à l'Étape 8 — cassait donc l'intégralité du panneau admin en conditions réelles, pas seulement les modules non convertis. Corrigé (`hasPermission`).
+- 4 des 9 référentiels (`ArrimageOdd`, `ArrimagePnd`, `ObjectifPlanStrategiqueStructure`, `SecteurActiviteProjet`) utilisent en base RBAC (vérifié sur legacy **et** new) un nom d'objet permission plus court que leur nom de classe (`"odd"`, `"pnd"`, `"plan_strategique"`, `"secteur_activite"`), alors que `ReferentielPolicy` dérivait automatiquement le nom via `Str::snake(class_basename(...))` (donnant par exemple `"arrimage_odd"`). Aucune permission RBAC ne portant ce nom dérivé, create/edit/delete échouaient silencieusement pour tout le monde sur ces 4 référentiels, y compris pour un utilisateur ayant par ailleurs tous les droits. Corrigé par une table de correspondance explicite dans `ReferentielPolicy::OBJECT_NAMES`. Les 8 vues Blade `index-*` correspondantes (+ `secteur-activite`) utilisaient encore `isAuthorized()` et ont aussi été corrigées.
+- **Gap non corrigé, à faire séparément** : `TypeBesoinController` n'a jamais été converti au gabarit (ni Policy, ni Service, ni Form Request — utilise encore les anciennes colonnes `libelle_besoin`/`active_besoin` en `"oui"/"non"`) et sa table `type_besoins` n'a ni colonne `active` ni soft-deletes dans le nouveau schéma, contrairement aux 8 autres référentiels. Une petite décision de schéma est nécessaire avant de le convertir (ajouter `active`+soft-deletes à la migration `type_besoins`, ou accepter un gabarit allégé pour ce seul référentiel) — laissé en l'état, l'objet de permission `"type_besoin"` existe déjà côté RBAC et est correct dans `ReferentielPolicy` par dérivation automatique.
+
 - **Fichiers concernés** : un contrôleur + son nouveau Service + ses Form Requests + sa Policy par module.
 - **Risques** : régression fonctionnelle si un cas particulier du contrôleur d'origine (souvent non documenté) est oublié lors de l'extraction — **relire le contrôleur d'origine ligne à ligne avant suppression**, pas seulement s'appuyer sur son nom de méthode.
 - **Dépendances** : Étape 8 (faite).
-- **Tests faits** : cycle complet (création → bascule actif/inactif → suppression soft-delete → nettoyage) exécuté avec un vrai utilisateur et ses vraies permissions via tinker, pas de mock.
-- **Modules restants (2 à 6)** : à faire dans l'ordre ci-dessus, en réutilisant ce gabarit et en appliquant systématiquement la correspondance `edit`/`update` découverte ci-dessus.
+- **Tests faits** : cycle complet (création → bascule actif/inactif → suppression soft-delete → nettoyage) exécuté avec un vrai utilisateur et ses vraies permissions via tinker, pas de mock. Complété ensuite par un rendu réel des vues Blade (pas seulement l'appel contrôleur), ce qui a permis de trouver les 4 bugs supplémentaires ci-dessus — **leçon retenue et appliquée au module 2** : tester aussi le rendu des vues, pas seulement la logique contrôleur/service.
+
+### Module 2/6 : Partenaires (incluant EPES) ✅ Fait
+
+`PartenaireService` (create/update avec upload logo + variantes `createStructureAffiliee`/`updateStructureAffiliee`) + `PartenairePolicy` + Form Requests dédiées (`EnregistrerPartenaireRequest`, `ModifierPartenaireRequest`, `StructureAffilieePartenaireRequest`) + `PartenaireController` et `StructureAffilieePartenaireController` réécrits + 7 vues Blade mises à jour (`partenaire/*`, `structure-partenaire/*`).
+
+Points de conception propres à ce module :
+- **Structures affiliées** : la table `structure_affiliee_partenaires` legacy était **vide (0 ligne)** — aucune donnée réelle à migrer. Le mécanisme reste néanmoins nécessaire pour l'usage décrit par le porteur de mission (structure bénéficiaire d'un accord). `StructureAffilieePartenaireController` opère sur le même modèle `Partenaire` (colonne `partenaire_parent_id`), avec sa propre permission RBAC `structure_affiliee_partenaire` (routes/URLs et droits déjà attribués conservés à l'identique).
+- `pays_id` et `categorie_institution` sont `NOT NULL` sur `partenaires`, mais l'ancien formulaire de structure affiliée ne les demandait pas à l'utilisateur : ils sont désormais **hérités automatiquement du partenaire parent** à la création/modification (`PartenaireService::createStructureAffiliee/updateStructureAffiliee`).
+- La portée de gestion (qui peut modifier/supprimer un partenaire précis, au-delà du simple RBAC objet/opération) reprend la logique legacy (`user_creator`/`user_type`/`id_universites_couvertes_array`) posée sur le schéma normalisé : `User::peutGererPartenaire()` (portée globale, créateur, ou scope explicite via `user_partenaire_scopes`) — exposée à la fois à la Policy et directement aux vues Blade.
+- Le formulaire de création/modification utilise désormais un unique champ `categorie_institution` (avec EPES comme option à part entière) à la place de l'ancien couple `statut`/`type_partenaire` (table `types_partenaires`, supprimée à l'Étape 7).
+
+- **Tests faits** : cycle complet avec un vrai utilisateur (création d'un partenaire EPES → vérification Policy update/delete → modification → création d'une structure affiliée avec héritage pays/catégorie vérifié → comptage de la relation `structuresAffiliees()` → vérification du cas négatif avec un second utilisateur réel sans scope), puis rendu réel de chacune des 7 vues Blade concernées (avec `$errors` partagé manuellement, comme en conditions HTTP réelles).
+- **Hors de portée, attendu** : les liens vers `accord-cooperation.show` (accords impliquant un partenaire) resteront non fonctionnels jusqu'au module 3 ; le partiel partagé `admin/includes/criteres-recherche-accords.blade.php` référence encore d'anciennes colonnes (`nom_structure`) — module 3 également.
 
 ---
 

@@ -13,7 +13,7 @@
 
             <div class="col-12 ">
 
-                @if (Auth::user()->isAuthorized('nature_accord', 'create'))
+                @if (Auth::user()->hasPermission('nature_accord', 'create'))
 
                     <a href="#" class="btn btn-primary float-right" id="creer-nature">
 
@@ -59,7 +59,7 @@
                                                 <td>
                                                     {{ $nature->intitule_nature }}
 
-                                                    @if (Auth::user()->isAuthorized('nature_accord', 'edit'))
+                                                    @if (Auth::user()->hasPermission('nature_accord', 'edit'))
 
                                                         &nbsp;
                                                         <a href="#" data-id-nature="{{ $nature->id }}" data-intitule="{{ $nature->intitule_nature }}"  data-active="{{ $nature->active }}"  data-toggle="tooltip" title="Modifier cette nature" class=" btn-sm btn btn-outline-success pull-right btn-change-nature ">
@@ -70,7 +70,7 @@
                                                 <td>
                                                     {{ ucfirst($nature->active) }}
 
-                                                    @if (Auth::user()->isAuthorized('nature_accord', 'edit'))
+                                                    @if (Auth::user()->hasPermission('nature_accord', 'edit'))
 
                                                         &nbsp;
 
@@ -81,7 +81,7 @@
                                                 </td>
 
                                                 <td>
-                                                    @if (Auth::user()->isAuthorized('nature_accord', 'delete'))
+                                                    @if (Auth::user()->hasPermission('nature_accord', 'delete'))
 
                                                     <a href="#" data-id-nature="{{ $nature->id }}" data-intitule-nature="{{ $nature->intitule_nature }}" data-toggle="tooltip" title="Supprimer cette nature" class="btn btn-sm btn-outline-danger pull-right btn-supprimer-nature">
                                                         <i class="fa fa-trash"></i>

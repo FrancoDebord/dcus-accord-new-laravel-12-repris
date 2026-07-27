@@ -9,8 +9,10 @@ use App\Models\EtapeAccord;
 use App\Models\NatureAccord;
 use App\Models\ObjectifPlanStrategiqueStructure;
 use App\Models\OrganeTutelle;
+use App\Models\Partenaire;
 use App\Models\Pilier;
 use App\Models\SecteurActiviteProjet;
+use App\Policies\PartenairePolicy;
 use App\Policies\ReferentielPolicy;
 use Illuminate\Foundation\Support\Providers\AuthServiceProvider as ServiceProvider;
 use Illuminate\Support\Facades\Gate;
@@ -32,6 +34,7 @@ class AuthServiceProvider extends ServiceProvider
         ObjectifPlanStrategiqueStructure::class => ReferentielPolicy::class,
         NatureAccord::class => ReferentielPolicy::class,
         EtapeAccord::class => ReferentielPolicy::class,
+        Partenaire::class => PartenairePolicy::class,
     ];
 
     /**

@@ -26,7 +26,7 @@ class Partenaire extends Model
     protected $fillable = [
         'partenaire_parent_id', 'intitule', 'slug', 'sigle', 'tel', 'email', 'bp', 'pays_id',
         'categorie_institution', 'categorie_partenariat', 'breve_presentation', 'logo',
-        'latitude', 'longitude', 'agree', 'afficher', 'a_la_une',
+        'latitude', 'longitude', 'agree', 'afficher', 'a_la_une', 'user_creator_id',
     ];
 
     protected $casts = [

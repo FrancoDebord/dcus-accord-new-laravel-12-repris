@@ -13,7 +13,7 @@
 
             <div class="col-12 ">
 
-                @if (Auth::user()->isAuthorized('pnd', 'create'))
+                @if (Auth::user()->hasPermission('pnd', 'create'))
 
                     <a href="#" class="btn btn-primary float-right" id="creer-pnd">
 
@@ -60,7 +60,7 @@
                                                 <td>
                                                     {{ $pnd->intitule_pnd }}
 
-                                                    @if (Auth::user()->isAuthorized('pnd', 'edit'))
+                                                    @if (Auth::user()->hasPermission('pnd', 'edit'))
                                                         &nbsp;
                                                         <a href="#" data-id-pnd="{{ $pnd->id }}" data-intitule="{{ $pnd->intitule_pnd }}"  data-active="{{ $pnd->active }}"  data-toggle="tooltip" title="Modifier cet pnd" class=" btn-sm btn btn-outline-success pull-right btn-change-pnd ">
                                                             <i class="fa fa-edit"></i>
@@ -72,7 +72,7 @@
                                                     {{ $pnd->active }}
 
 
-                                                    @if (Auth::user()->isAuthorized('pnd', 'edit'))
+                                                    @if (Auth::user()->hasPermission('pnd', 'edit'))
                                                         &nbsp;
 
                                                         <a href="#" data-toggle="tooltip" title="{{ $pnd->active=="oui"?"Désactiver cet pnd":"Activer cet pnd" }}" data-id-pnd="{{ $pnd->id }}" data-active="{{ $pnd->active }}" class=" btn-sm btn-activer-desactiver-pnd btn {{ $pnd->active=="oui"?"btn-outline-warning":"btn-success" }}">
@@ -83,7 +83,7 @@
                                                 </td>
 
                                                 <td nowrap class="text-center">
-                                                    @if (Auth::user()->isAuthorized('pnd', 'delete'))
+                                                    @if (Auth::user()->hasPermission('pnd', 'delete'))
                                                         <a href="#" data-id-pnd="{{ $pnd->id }}" data-intitule-pnd="{{ $pnd->intitule_pnd }}" data-toggle="tooltip" title="Supprimer cet pnd" class="btn btn-sm btn-outline-danger pull-right btn-supprimer-pnd">
                                                             <i class="fa fa-trash"></i>
                                                         </a>

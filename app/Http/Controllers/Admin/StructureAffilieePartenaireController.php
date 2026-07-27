@@ -3,22 +3,24 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
-
-use App\Http\Requests\EnregistrerStructureAffilieeRequest;
+use App\Http\Requests\Admin\Partenaires\StructureAffilieePartenaireRequest;
 use App\Models\Partenaire;
-use App\Models\StructureAffilieePartenaire;
-use Illuminate\Http\Request;
+use App\Services\PartenaireService;
 use Illuminate\Support\Facades\Auth;
-use Illuminate\Support\Str;
 
+/**
+ * Gère les "structures affiliées" (Phase 3 §2) : ce sont des Partenaire dont
+ * partenaire_parent_id est renseigné - table fusionnée dans partenaires, mais
+ * contrôleur, routes et permission RBAC ("structure_affiliee_partenaire")
+ * conservés séparés pour ne rien casser des URLs et droits déjà attribués.
+ */
 class StructureAffilieePartenaireController extends Controller
 {
-
-    function __construct()
+    public function __construct(private PartenaireService $partenaireService)
     {
-        $this->middleware("auth");
-        
+        $this->middleware('auth');
     }
+
     /**
      * Display a listing of the resource.
      *
@@ -26,18 +28,13 @@ class StructureAffilieePartenaireController extends Controller
      */
     public function index()
     {
-
-        if (!Auth::user()->isAuthorized("admin","read")){
-
+        if (! Auth::user()->hasPermission('admin', 'read')) {
             abort(403);
         }
 
+        $all_structures_affiliees = Partenaire::whereNotNull('partenaire_parent_id')->with('parent')->get();
 
-
-        $all_structures_affiliees = StructureAffilieePartenaire::with("partenaireAffilie")->get();
-
-
-        return view("admin.structure-partenaire.index-structure-partenaire",compact("all_structures_affiliees"));
+        return view('admin.structure-partenaire.index-structure-partenaire', compact('all_structures_affiliees'));
     }
 
     /**
@@ -47,19 +44,15 @@ class StructureAffilieePartenaireController extends Controller
      */
     public function create()
     {
-        if (!Auth::user()->isAuthorized("structure_affiliee_partenaire","create")){
-
+        if (! Auth::user()->hasPermission('structure_affiliee_partenaire', 'create')) {
             abort(403);
         }
 
+        $structureAffilieePartenaire = new Partenaire();
 
-        $structureAffilieePartenaire = new StructureAffilieePartenaire();
+        $list_partenaires = Partenaire::whereNull('partenaire_parent_id')->orderBy('intitule')->get();
 
-        $list_partenaires = Partenaire::all();
-
-
-        return view("admin.structure-partenaire.create-structure-partenaire",compact("structureAffilieePartenaire","list_partenaires"));
-
+        return view('admin.structure-partenaire.create-structure-partenaire', compact('structureAffilieePartenaire', 'list_partenaires'));
     }
 
     /**
@@ -68,91 +61,81 @@ class StructureAffilieePartenaireController extends Controller
      * @param  \Illuminate\Http\Request  $request
      * @return \Illuminate\Http\Response
      */
-    public function store(EnregistrerStructureAffilieeRequest $request)
+    public function store(StructureAffilieePartenaireRequest $request)
     {
-        if (!Auth::user()->isAuthorized("structure_affiliee_partenaire","create")){
+        $parent = Partenaire::findOrFail($request->validated('partenaire_parent_id'));
 
-            abort(403);
-        }
+        $this->partenaireService->createStructureAffiliee($request->validated(), $parent, Auth::id());
 
-        $structure_save = StructureAffilieePartenaire::create($request->all());
-
-        $list_partenaires = Partenaire::all();
-        return redirect()->route("structure-partenaire.create")->with("message","Structure bien enregistrée");
-
-
+        return redirect()->route('structure-partenaire.create')->with('message', 'Structure bien enregistrée');
     }
 
     /**
      * Display the specified resource.
      *
-     * @param  \App\Models\StructureAffilieePartenaire  $structureAffilieePartenaire
+     * @param  \App\Models\Partenaire  $structure_partenaire
      * @return \Illuminate\Http\Response
      */
-    public function show($id)
+    public function show(Partenaire $structure_partenaire)
     {
-        if (!Auth::user()->isAuthorized("structure_affiliee_partenaire","read")){
-
+        if (! Auth::user()->hasPermission('structure_affiliee_partenaire', 'read')) {
             abort(403);
         }
 
-        $structureAffilieePartenaire = StructureAffilieePartenaire::with(["partenaireAffilie"])->find($id);
+        $structure_partenaire->load('parent');
 
-        $list_accords_beneficies = $structureAffilieePartenaire->accordsBeneficies()->paginate(8);
+        $list_accords_beneficies = $structure_partenaire->accords()->paginate(8);
 
-        
-        
-        return view("admin.structure-partenaire.show-structure-partenaire",compact("list_accords_beneficies","structureAffilieePartenaire"));
+        return view('admin.structure-partenaire.show-structure-partenaire', [
+            'structureAffilieePartenaire' => $structure_partenaire,
+            'list_accords_beneficies' => $list_accords_beneficies,
+        ]);
     }
 
     /**
      * Show the form for editing the specified resource.
      *
-     * @param  \App\Models\StructureAffilieePartenaire  $structureAffilieePartenaire
+     * @param  \App\Models\Partenaire  $structure_partenaire
      * @return \Illuminate\Http\Response
      */
-    public function edit($id)
+    public function edit(Partenaire $structure_partenaire)
     {
-        if (!Auth::user()->isAuthorized("structure_affiliee_partenaire","edit")){
-
+        if (! Auth::user()->hasPermission('structure_affiliee_partenaire', 'edit')
+            || ! Auth::user()->peutGererPartenaire($structure_partenaire)) {
             abort(403);
         }
 
-        $structureAffilieePartenaire = StructureAffilieePartenaire::find($id);
-        
-        $list_partenaires = Partenaire::all();
+        $list_partenaires = Partenaire::whereNull('partenaire_parent_id')->orderBy('intitule')->get();
 
-        return view("admin.structure-partenaire.create-structure-partenaire",compact("structureAffilieePartenaire","list_partenaires"));
-
+        return view('admin.structure-partenaire.create-structure-partenaire', [
+            'structureAffilieePartenaire' => $structure_partenaire,
+            'list_partenaires' => $list_partenaires,
+        ]);
     }
 
     /**
      * Update the specified resource in storage.
      *
      * @param  \Illuminate\Http\Request  $request
-     * @param  \App\Models\StructureAffilieePartenaire  $structureAffilieePartenaire
+     * @param  \App\Models\Partenaire  $structure_partenaire
      * @return \Illuminate\Http\Response
      */
-    public function update(Request $request, $id)
+    public function update(StructureAffilieePartenaireRequest $request, Partenaire $structure_partenaire)
     {
-        if (!Auth::user()->isAuthorized("structure_affiliee_partenaire","edit")){
+        $nouveauParent = Partenaire::findOrFail($request->validated('partenaire_parent_id'));
 
-            abort(403);
-        }
+        $this->partenaireService->updateStructureAffiliee($structure_partenaire, $request->validated(), $nouveauParent);
 
-        $structureAffilieePartenaire = StructureAffilieePartenaire::find($id);
-        $structure = $structureAffilieePartenaire->update($request->all());
-        return redirect()->route("structure-partenaire.create")->with("message","Structure bien mise à jour...");
-
+        return redirect()->route('structure-partenaire.create')->with('message', 'Structure bien mise à jour...');
     }
 
     /**
      * Remove the specified resource from storage.
      *
-     * @param  \App\Models\StructureAffilieePartenaire  $structureAffilieePartenaire
+     * @param  \App\Models\Partenaire  $structure_partenaire
      * @return \Illuminate\Http\Response
      */
-    public function destroy(StructureAffilieePartenaire $structureAffilieePartenaire)
+    public function destroy(Partenaire $structure_partenaire)
     {
         //
     }

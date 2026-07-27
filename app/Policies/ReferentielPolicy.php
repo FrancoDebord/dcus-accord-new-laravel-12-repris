@@ -2,6 +2,10 @@
 
 namespace App\Policies;
 
+use App\Models\ArrimageOdd;
+use App\Models\ArrimagePnd;
+use App\Models\ObjectifPlanStrategiqueStructure;
+use App\Models\SecteurActiviteProjet;
 use App\Models\User;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Str;
@@ -42,8 +46,22 @@ class ReferentielPolicy
         return $user->hasPermission($this->objectName(get_class($model)), 'delete');
     }
 
+    /**
+     * La donnée RBAC (legacy ET migrée, vérifié sur les deux) utilise des
+     * noms d'objet plus courts que le nom de classe pour ces 4 référentiels
+     * (ex: "odd" et non "arrimage_odd"). Sans cette correspondance explicite,
+     * create/edit/delete échouaient silencieusement pour tout le monde
+     * puisqu'aucune permission ne portait le nom dérivé automatiquement.
+     */
+    private const OBJECT_NAMES = [
+        ArrimageOdd::class => 'odd',
+        ArrimagePnd::class => 'pnd',
+        ObjectifPlanStrategiqueStructure::class => 'plan_strategique',
+        SecteurActiviteProjet::class => 'secteur_activite',
+    ];
+
     private function objectName(string $modelClass): string
     {
-        return Str::snake(class_basename($modelClass));
+        return self::OBJECT_NAMES[$modelClass] ?? Str::snake(class_basename($modelClass));
     }
 }

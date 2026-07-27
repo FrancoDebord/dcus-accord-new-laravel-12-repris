@@ -13,7 +13,7 @@
 
             <div class="col-12 ">
 
-                @if (Auth::user()->isAuthorized('plan_strategique', 'create'))
+                @if (Auth::user()->hasPermission('plan_strategique', 'create'))
 
                     <a href="#" class="btn btn-primary float-right" id="creer-objectif-plan-strategique">
 
@@ -60,7 +60,7 @@
                                                 <td>
                                                     {{ $obj->intitule }}
 
-                                                    @if (Auth::user()->isAuthorized('plan_strategique', 'edit'))
+                                                    @if (Auth::user()->hasPermission('plan_strategique', 'edit'))
 
                                                     &nbsp;
                                                     <a href="#" data-id-objectif-plan="{{ $obj->id }}" data-intitule="{{ $obj->intitule }}"  data-active="{{ $obj->active }}"  data-toggle="tooltip" title="Modifier cet  objectif du plan stratégique" class=" btn-sm btn btn-outline-success pull-right btn-change-objectif-plan ">
@@ -72,7 +72,7 @@
                                                 <td>
                                                     {{ $obj->active }}
 
-                                                    @if (Auth::user()->isAuthorized('plan_strategique', 'edit'))
+                                                    @if (Auth::user()->hasPermission('plan_strategique', 'edit'))
 
                                                         &nbsp;
 
@@ -83,7 +83,7 @@
                                                 </td>
 
                                                 <td>
-                                                    @if (Auth::user()->isAuthorized('plan_strategique', 'delete'))
+                                                    @if (Auth::user()->hasPermission('plan_strategique', 'delete'))
 
                                                         <a href="#" data-id-objectif-plan="{{ $obj->id }}" data-intitule-objectif-plan="{{ $obj->intitule }}" data-toggle="tooltip" title="Supprimer cet objectif du plan stratégique" class="btn btn-sm btn-outline-danger pull-right btn-supprimer-objectif-plan">
                                                             <i class="fa fa-trash"></i>

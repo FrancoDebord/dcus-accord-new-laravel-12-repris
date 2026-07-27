@@ -13,7 +13,7 @@
 
             <div class="col-12 ">
 
-                @if (Auth::user()->isAuthorized('organe_tutelle', 'create'))
+                @if (Auth::user()->hasPermission('organe_tutelle', 'create'))
 
                     <a href="#" class="btn btn-primary float-right" id="creer-organe-tutelle">
 
@@ -61,7 +61,7 @@
                                                     {{ $org->intitule_organe }}
 
 
-                                                    @if (Auth::user()->isAuthorized('organe_tutelle', 'edit'))
+                                                    @if (Auth::user()->hasPermission('organe_tutelle', 'edit'))
                                                         &nbsp;
                                                         <a href="#" data-id-organe-tutelle="{{ $org->id }}" data-intitule="{{ $org->intitule_organe }}"  data-active="{{ $org->active }}"  data-toggle="tooltip" title="Modifier cet organe de tutelle" class=" btn-sm btn btn-outline-success pull-right btn-change-organe-tutelle ">
                                                             <i class="fa fa-edit"></i>
@@ -72,7 +72,7 @@
                                                 <td>
                                                     {{ $org->active }}
 
-                                                    @if (Auth::user()->isAuthorized('organe_tutelle', 'edit'))
+                                                    @if (Auth::user()->hasPermission('organe_tutelle', 'edit'))
                                                         &nbsp;
 
                                                         <a href="#" data-toggle="tooltip" title="{{ $org->active=="oui"?"Désactiver cet organe de tutelle":"Activer cet organe de tutelle " }}" data-id-organe-tutelle="{{ $org->id }}" data-active="{{ $org->active }}" class=" btn-sm btn-activer-desactiver-organe-tutelle btn {{ $org->active=="oui"?"btn-outline-warning":"btn-success" }}">
@@ -82,7 +82,7 @@
                                                 </td>
 
                                                 <td nowrap class="text-center">
-                                                    @if (Auth::user()->isAuthorized('organe_tutelle', 'delete'))
+                                                    @if (Auth::user()->hasPermission('organe_tutelle', 'delete'))
                                                         <a href="#" data-id-organe-tutelle="{{ $org->id }}" data-intitule-organe-tutelle="{{ $org->intitule_organe }}" data-toggle="tooltip" title="Supprimer cet organe de tutelle" class="btn btn-sm btn-outline-danger pull-right btn-supprimer-organe-tutelle">
                                                             <i class="fa fa-trash"></i>
                                                         </a>

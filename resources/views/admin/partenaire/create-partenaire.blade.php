@@ -68,12 +68,6 @@
 
                     <div class="col-12">
                         <div class="card">
-                        {{-- <div class="card-close">
-                            <div class="dropdown">
-                            <button type="button" id="closeCard1" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false" class="dropdown-toggle"><i class="fa fa-ellipsis-v"></i></button>
-                            <div aria-labelledby="closeCard1" class="dropdown-menu dropdown-menu-right has-shadow"><a href="#" class="dropdown-item remove"> <i class="fa fa-times"></i>Close</a><a href="#" class="dropdown-item edit"> <i class="fa fa-gear"></i>Edit</a></div>
-                            </div>
-                        </div> --}}
                         <div class="card-header d-flex align-items-center">
                             <h3 class="h4">Informations de l'université ou de la structure partenaire ou de l'organisme indépendant</h3>
                         </div>
@@ -84,27 +78,16 @@
                                 @csrf
 
                                 <input type="hidden" name="_method" value="{{ $method }}"/>
-                                {{--  <input type="hidden" name="id" value="{{ $partenaire->id??"" }}"/>  --}}
                                 <input type="hidden" name="slug" value="{{ old("slug")??$partenaire->slug??"" }}" class="slug-element"/>
-
+                                <input type="hidden" name="agree" value="1">
 
                                 <div class="row">
 
-                                    {{-- <div class="form-group col-12 col-sm-6 col-md-6 ">
-                                        <label class="form-control-label gras">Nom </label>
+                                    <div class="form-group col-12 col-sm-6 col-md-6 ">
+                                        <label class="form-control-label gras">Nom  <strong class="text-danger"> (*) </strong></label>
                                         <input type="text" value="{{ old("intitule")??$partenaire->intitule??"" }}" name="intitule" id="intitule" placeholder="Nom du partenaire" class="form-control slugify @error('intitule') is-invalid @enderror">
 
                                         @error('intitule')
-                                        <span class="invalid-feedback" role="alert">
-                                        <strong>{{ $message }}</strong>
-                                        </span>
-                                    @enderror
-                                    </div> --}}
-                                    <div class="form-group col-12 col-sm-6 col-md-6 ">
-                                        <label class="form-control-label gras">Nom  <strong class="text-danger"> (*) </strong></label>
-                                        <input type="text" value="{{ old("nom_structure")??$partenaire->nom_structure??"" }}" name="nom_structure" id="nom_structure" placeholder="Nom du partenaire" class="form-control slugify @error('nom_structure') is-invalid @enderror">
-
-                                        @error('nom_structure')
                                         <span class="invalid-feedback" role="alert">
                                         <strong>{{ $message }}</strong>
                                         </span>
@@ -157,43 +140,24 @@
                                     </div>
 
                                     <div class="form-group col-12 col-sm-6 col-md-6">
-                                        <label class="form-control-label gras">Statut de cette structure <strong class="text-danger"> (*) </strong></label>
+                                        <label class="form-control-label gras">Catégorie de la structure <strong class="text-danger"> (*) </strong></label>
 
-                                        <select name="statut" id="statut" class="form-control @error('statut') is-invalid @enderror" >
-                                            {{-- <option value="">Sélectionner le statut de la structure</option> --}}
+                                        <select name="categorie_institution" id="categorie_institution" class="form-control @error('categorie_institution') is-invalid @enderror" >
 
                                             @php
-                                        //         $statuts = [
-                                        //             "publique"=>"Publique",
-                                        //             "privée"=>"Privée",
-                                        //             "étrangère"=>"Etrangère"
-                                        // ];
-                                                $statuts = [
-                                                    "publique national"=>"Publique National",
-                                                    "privé national"=>"Privé National",
-                                                    "étrangère publique"=>"Etrangère Publique",
-                                                    "étrangère privé"=>"Etrangère Privé",
-                                                    "autre"=>"Autre",
-                                        ];
-
-                                                $actuel = old("statut")??$partenaire->statut??"";
+                                                $categories_institution = \App\Enums\CategorieInstitution::cases();
+                                                $actuel = old("categorie_institution")??$partenaire->categorie_institution?->value??"";
                                             @endphp
 
-                                            @forelse ($statuts as $key=>$statut)
+                                            @foreach ($categories_institution as $categorie)
 
-                                                @if ($actuel == $key)
-
-                                                    <option value="{{ $key }}" selected>{{ $statut }}</option>
-                                                @else
-                                                    <option value="{{ $key }}">{{ $statut }}</option>
-
-                                                @endif
-                                            @empty
-
-                                            @endforelse
+                                                <option value="{{ $categorie->value }}" @selected($actuel == $categorie->value)>{{ $categorie->label() }}</option>
+                                            @endforeach
                                         </select>
 
-                                        @error('statut')
+                                        <small class="form-text text-muted">Les établissements privés d'enseignement supérieur (EPES) sont une catégorie à part entière.</small>
+
+                                        @error('categorie_institution')
                                         <span class="invalid-feedback" role="alert">
                                         <strong>{{ $message }}</strong>
                                         </span>
@@ -201,105 +165,27 @@
                                     </div>
 
 
-
-                                    <div class="form-group col-12 col-sm-6 col-md-6">
-                                        <label class="form-control-label gras">Type de structure <strong class="text-danger"> (*) </strong></label>
-
-                                        <select name="type_partenaire" id="type_partenaire" class="form-control @error('type_partenaire') is-invalid @enderror" >
-                                            {{-- <option value="">Sélectionner le type de structure</option> --}}
-
-                                            @php
-
-                                                $actuel_type = old("type_partenaire")??$partenaire->type_partenaire??"";
-                                            @endphp
-
-                                            @forelse ($all_types_partenaires as $key=>$type_partenaire)
-
-                                                @if ($actuel_type == $type_partenaire->intitule)
-
-                                                    <option value="{{ $type_partenaire->intitule }}" selected>{{ $type_partenaire->intitule }}</option>
-                                                @else
-                                                    <option value="{{ $type_partenaire->intitule }}">{{ $type_partenaire->intitule }}</option>
-
-                                                @endif
-                                            @empty
-
-                                            @endforelse
-                                        </select>
-
-                                        @error('type_partenaire')
-                                        <span class="invalid-feedback" role="alert">
-                                            <strong>{{ $message }}</strong>
-                                        </span>
-
-                                    @enderror
-                                    </div>
-
-                                    {{-- <div class="form-group col-12 col-sm-6 col-md-6 hides ">
-                                        <label class="form-control-label gras">Etat de l'agrément du partenaire</label>
-
-                                        <select name="agree" id="agree" class="form-control @error('agree') is-invalid @enderror">
-                                            <option value="">Est-elle agréée ?</option>
-
-                                            @php
-                                            $agrees = [
-                                                "oui"=>"Oui",
-                                                "non"=>"Non",
-                                        ];
-
-                                            $agree_actuel = old("agree")??$partenaire->agree??"";
-                                        @endphp
-
-                                        @forelse ($agrees as $key=>$agree)
-
-                                            @if ($agree_actuel == $key)
-
-                                                <option value="{{ $key }}" selected>{{ $agree }}</option>
-                                            @else
-                                                <option value="{{ $key }}">{{ $agree }}</option>
-
-                                            @endif
-                                        @empty
-
-                                        @endforelse
-
-                                        </select>
-
-                                        @error('agree')
-                                        <span class="invalid-feedback" role="alert">
-                                            <strong>{{ $message }}</strong>
-                                        </span>
-
-                                    @enderror
-                                    </div> --}}
-
                                     <div class="form-group col-12 col-sm-6 col-md-6 hides ">
                                         <label class="form-control-label gras">Si cette institution est sous-tutelle, renseigner l'institution parente</label>
 
-                                        <select name="partenaire_parent" id="partenaire_parent" class="form-control  selectpicker show-tick @error('partenaire_parent') is-invalid @enderror" data-live-search="true">
+                                        <select name="partenaire_parent_id" id="partenaire_parent_id" class="form-control  selectpicker show-tick @error('partenaire_parent_id') is-invalid @enderror" data-live-search="true">
                                             <option value="">Sélectionner une institution parente</option>
 
                                         @php
 
-                                            $partenaire_parent = old("partenaire_parent")??$partenaire->partenaire_parent??request("partenaire_parent");
+                                            $partenaire_parent_id = old("partenaire_parent_id")??$partenaire->partenaire_parent_id??request("partenaire_parent_id");
                                         @endphp
 
                                         @forelse ($all_partenaires as $key=>$un_partenaire)
 
-                                            @if ($partenaire_parent == $un_partenaire->id)
-
-                                                <option value="{{ $un_partenaire->id }}" selected>{{ $un_partenaire->nom_structure }}</option>
-                                            @else
-                                                <option value="{{ $un_partenaire->id }}">{{ $un_partenaire->nom_structure }}</option>
-
-                                            @endif
+                                            <option value="{{ $un_partenaire->id }}" @selected($partenaire_parent_id == $un_partenaire->id)>{{ $un_partenaire->intitule }}</option>
                                         @empty
 
                                         @endforelse
 
                                         </select>
 
-                                        @error('partenaire_parent')
+                                        @error('partenaire_parent_id')
                                         <span class="invalid-feedback" role="alert">
                                             <strong>{{ $message }}</strong>
                                         </span>
@@ -310,36 +196,24 @@
 
 
                                     <div class="form-group col-12 col-sm-6 col-md-6">
-                                        <label class="form-control-label gras">Catégorie de la structure <strong class="text-danger"> (*) </strong></label>
+                                        <label class="form-control-label gras">Catégorie de partenariat</label>
 
-                                        <select name="categorie_partenaire" id="categorie_partenaire" class="form-control @error('categorie_partenaire') is-invalid @enderror">
+                                        <select name="categorie_partenariat" id="categorie_partenariat" class="form-control @error('categorie_partenariat') is-invalid @enderror">
                                             <option value="">Sélectionner une catégorie</option>
 
                                             @php
-                                            $categorie_partenaires = [
-                                                "bilatéral"=>"Bilatéral",
-                                                "multi-latéral"=>"Multi-latéral"
-                                        ];
+                                                $categories_partenariat = \App\Enums\CategoriePartenariat::cases();
+                                                $categorie_partenariat_actuelle = old("categorie_partenariat")??$partenaire->categorie_partenariat?->value??"";
+                                            @endphp
 
-                                            $categorie_partenaire = old("categorie_partenaire")??$partenaire->categorie_partenaire??"";
-                                        @endphp
+                                        @foreach ($categories_partenariat as $categorie)
 
-                                        @forelse ($categorie_partenaires as $key=>$categorie)
-
-                                            @if ($categorie_partenaire == $key)
-
-                                                <option value="{{ $key }}" selected>{{ $categorie }}</option>
-                                            @else
-                                                <option value="{{ $key }}">{{ $categorie }}</option>
-
-                                            @endif
-                                        @empty
-
-                                        @endforelse
+                                            <option value="{{ $categorie->value }}" @selected($categorie_partenariat_actuelle == $categorie->value)>{{ $categorie->label() }}</option>
+                                        @endforeach
 
                                         </select>
 
-                                        @error('categorie_partenaire')
+                                        @error('categorie_partenariat')
                                         <span class="invalid-feedback" role="alert">
                                             <strong>{{ $message }}</strong>
                                         </span>
@@ -362,11 +236,7 @@
 
                                             @forelse ($all_pays as $pays)
 
-                                                @if ($pays_actuel == $pays->id)
-                                                    <option value="{{ $pays->id }}" selected>{{ $pays->nom_pays }}</option>
-                                                @else
-                                                    <option value="{{ $pays->id }}">{{ $pays->nom_pays }}</option>
-                                                @endif
+                                                <option value="{{ $pays->id }}" @selected($pays_actuel == $pays->id)>{{ $pays->nom_pays }}</option>
                                             @empty
 
                                             @endforelse
@@ -384,9 +254,9 @@
 
                                     <div class="form-group col-12 col-sm-6 col-md-6 ">
                                         <label class="form-control-label gras">Coordonnées GPS (Longitude )</label>
-                                        <input type="number" value="{{ old("longitude_partenaire")??$partenaire->longitude_partenaire??"" }}"  name="longitude_partenaire" id="longitude_partenaire" placeholder="" class="form-control @error('longitude_partenaire') is-invalid @enderror">
+                                        <input type="number" step="any" value="{{ old("longitude")??$partenaire->longitude??"" }}"  name="longitude" id="longitude" placeholder="" class="form-control @error('longitude') is-invalid @enderror">
 
-                                        @error('longitude_partenaire')
+                                        @error('longitude')
                                             <span class="invalid-feedback" role="alert">
                                             <strong>{{ $message }}</strong>
                                             </span>
@@ -395,9 +265,9 @@
 
                                     <div class="form-group col-12 col-sm-6 col-md-6 ">
                                         <label class="form-control-label gras ">Coordonnées GPS (Latitude )</label>
-                                        <input type="number" value="{{ old("latitude_partenaire")??$partenaire->latitude_partenaire??"" }}"  name="latitude_partenaire" id="latitude_partenaire" placeholder="" class="form-control @error('latitude_partenaire') is-invalid @enderror">
+                                        <input type="number" step="any" value="{{ old("latitude")??$partenaire->latitude??"" }}"  name="latitude" id="latitude" placeholder="" class="form-control @error('latitude') is-invalid @enderror">
 
-                                        @error('latitude_partenaire')
+                                        @error('latitude')
                                             <span class="invalid-feedback" role="alert">
                                             <strong>{{ $message }}</strong>
                                             </span>
@@ -425,35 +295,35 @@
 
                                     <div class="form-group col-12 col-sm-6 col-md-6">
                                         <label class="form-control-label gras">Logo de ce partenaire</label>
-                                        <input type="file" value="{{ old("logo_image")??$partenaire->logo??"" }}" accept="image/*"  placeholder="Le logo du partenaire" id="logo_image" name="logo_image" class="form-control @error('logo_image') is-invalid @enderror">
-    
+                                        <input type="file" accept="image/*"  placeholder="Le logo du partenaire" id="logo_image" name="logo_image" class="form-control @error('logo_image') is-invalid @enderror">
+
                                         @error('logo_image')
                                         <span class="invalid-feedback" role="alert">
                                             <strong>{{ $message }}</strong>
                                         </span>
-    
+
                                         @enderror
                                     </div>
 
                                     <div class="form-group col-12 col-sm-6 col-md-6">
                                         <label class="form-control-label gras">Mettre le logo de ce partenaire à la une</label>
 
+                                        @php
+                                            $a_la_une_actuel = old("a_la_une")??($partenaire->a_la_une?"1":"0");
+                                        @endphp
+
                                         <select name="a_la_une" id="a_la_une" class="form-control @error('a_la_une') is-invalid @enderror">
-                                            <option value="0">Non, ne pas afficher ce logo</option>
-                                            <option value="1">Oui, afficher ce logo</option>
+                                            <option value="0" @selected($a_la_une_actuel == "0")>Non, ne pas afficher ce logo</option>
+                                            <option value="1" @selected($a_la_une_actuel == "1")>Oui, afficher ce logo</option>
                                         </select>
-    
+
                                         @error('a_la_une')
                                         <span class="invalid-feedback" role="alert">
                                             <strong>{{ $message }}</strong>
                                         </span>
-    
+
                                         @enderror
                                     </div>
-
-
-                                    {{-- //juste pour envoyer sa valeur, je ne veux pas supprimer l'attribut --}}
-                                    <input type="hidden" name="agree" value="oui">
 
 
                                 </div>

@@ -13,7 +13,7 @@
 
             <div class="col-12 ">
 
-                @if (Auth::user()->isAuthorized('secteur_activite', 'create'))
+                @if (Auth::user()->hasPermission('secteur_activite', 'create'))
 
                     <a href="#" class="btn btn-primary float-right" id="creer-secteur">
 
@@ -60,7 +60,7 @@
                                                 <td>
                                                     {{ $secteur->intitule_secteur }}
 
-                                                    @if (Auth::user()->isAuthorized('secteur_activite', 'delete'))
+                                                    @if (Auth::user()->hasPermission('secteur_activite', 'delete'))
                                                         &nbsp;
                                                         <a href="#" data-id-secteur="{{ $secteur->id }}" data-intitule="{{ $secteur->intitule_secteur }}"  data-active="{{ $secteur->active }}"  data-toggle="tooltip" title="Modifier ce secteur" class=" btn-sm btn btn-outline-success pull-right btn-change-secteur ">
                                                             <i class="fa fa-edit"></i>
@@ -72,7 +72,7 @@
                                                 <td>
                                                     {{ $secteur->active }}
 
-                                                    @if (Auth::user()->isAuthorized('secteur_activite', 'edit'))
+                                                    @if (Auth::user()->hasPermission('secteur_activite', 'edit'))
                                                         &nbsp;
 
                                                         <a href="#" data-toggle="tooltip" title="{{ $secteur->active=="oui"?"Désactiver ce secteur":"Activer ce secteur" }}" data-id-secteur="{{ $secteur->id }}" data-active="{{ $secteur->active }}" class=" btn-sm btn-activer-desactiver-secteur btn {{ $secteur->active=="oui"?"btn-outline-warning":"btn-success" }}">
@@ -83,7 +83,7 @@
                                                 </td>
 
                                                 <td nowrap class="text-center">
-                                                    @if (Auth::user()->isAuthorized('secteur_activite', 'delete'))
+                                                    @if (Auth::user()->hasPermission('secteur_activite', 'delete'))
                                                         <a href="#" data-id-secteur="{{ $secteur->id }}" data-intitule-secteur="{{ $secteur->intitule_secteur }}" data-toggle="tooltip" title="Supprimer ce secteur" class="btn btn-sm btn-outline-danger pull-right btn-supprimer-secteur">
                                                             <i class="fa fa-trash"></i>
                                                         </a>

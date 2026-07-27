@@ -42,4 +42,16 @@ trait HasPartenaireScope
 
         return Partenaire::whereIn('id', $this->visiblePartenaireIds());
     }
+
+    /**
+     * Un utilisateur peut gérer un partenaire précis (au-delà du RBAC objet/
+     * opération) s'il a la portée globale, s'il l'a créé, ou s'il lui est
+     * explicitement assigné (lui ou son partenaire parent).
+     */
+    public function peutGererPartenaire(Partenaire $partenaire): bool
+    {
+        return $this->scope_global
+            || $partenaire->user_creator_id === $this->id
+            || $this->visiblePartenaireIds()->contains($partenaire->id);
+    }
 }

@@ -26,7 +26,7 @@
             </p>
         </div>
     </div>
-    @if (Auth::user()->isAuthorized("admin","read"))
+    @if (Auth::user()->hasPermission("admin","read"))
     <a class="btn d-flex mx-2 mb-1 text-sm py-0" href="{{ url("/") }}" class="btn" target="_blank"> <i class="fa fa-mail-reply-all"></i>Retour sur le site </a>
 
     <!-- Sidebar Navidation Menus--><span class="heading mb-0">Menu</span>

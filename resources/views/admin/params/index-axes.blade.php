@@ -14,7 +14,7 @@
             <div class="col-12 ">
 
 
-                @if (Auth::user()->isAuthorized('axe', 'create'))
+                @if (Auth::user()->hasPermission('axe', 'create'))
 
                     <a href="#" class="btn btn-primary float-right" id="creer-axe">
 

@@ -14,7 +14,7 @@
             <div class="col-12 ">
 
 
-                @if (Auth::user()->isAuthorized('etape_accord', 'create'))
+                @if (Auth::user()->hasPermission('etape_accord', 'create'))
 
                         <a href="#" class="btn btn-primary float-right" id="creer-etape">
 
@@ -61,7 +61,7 @@
                                                 <td>
                                                     {{ ucfirst($etape_accord->intitule) }}
 
-                                                    @if (Auth::user()->isAuthorized('etape_accord', 'edit'))
+                                                    @if (Auth::user()->hasPermission('etape_accord', 'edit'))
 
                                                         &nbsp;
                                                         <a href="#" data-id-etape="{{ $etape_accord->id }}" data-intitule="{{ $etape_accord->intitule }}" data-type-info="{{ $etape_accord->type_information_additionnelle }}" data-active="{{ $etape_accord->active_use }}"  data-toggle="tooltip" title="Modifier cette étape" class=" btn-sm btn btn-outline-success pull-right btn-change-etape ">
@@ -73,7 +73,7 @@
                                                 <td>
                                                     {{ ucfirst($etape_accord->active_use) }}
 
-                                                    @if (Auth::user()->isAuthorized('etape_accord', 'edit'))
+                                                    @if (Auth::user()->hasPermission('etape_accord', 'edit'))
 
                                                     &nbsp;
 
@@ -85,7 +85,7 @@
                                                 </td>
 
                                                 <td nowrap class="text-center">
-                                                    @if (Auth::user()->isAuthorized('etape_accord', 'delete'))
+                                                    @if (Auth::user()->hasPermission('etape_accord', 'delete'))
 
                                                     <a href="#" data-id-etape="{{ $etape_accord->id }}" data-intitule-etape="{{ $etape_accord->intitule }}" data-toggle="tooltip" title="Supprimer cette étape" class="btn btn-sm btn-outline-danger pull-right btn-supprimer-etape">
                                                         <i class="fa fa-trash"></i>

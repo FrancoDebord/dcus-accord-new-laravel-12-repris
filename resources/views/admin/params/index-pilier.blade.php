@@ -13,7 +13,7 @@
 
             <div class="col-12 ">
 
-                @if (Auth::user()->isAuthorized('pilier', 'create'))
+                @if (Auth::user()->hasPermission('pilier', 'create'))
 
                     <a href="#" class="btn btn-primary float-right" id="creer-pilier">
 
@@ -60,7 +60,7 @@
                                                 <td>
                                                     {{ $pil->intitule_pilier }}
 
-                                                    @if (Auth::user()->isAuthorized('pilier', 'edit'))
+                                                    @if (Auth::user()->hasPermission('pilier', 'edit'))
                                                         &nbsp;
                                                         <a href="#" data-id-pilier="{{ $pil->id }}" data-intitule="{{ $pil->intitule_pilier }}"  data-active="{{ $pil->active }}"  data-toggle="tooltip" title="Modifier ce pilier" class=" btn-sm btn btn-outline-success pull-right btn-change-pilier ">
                                                             <i class="fa fa-edit"></i>
@@ -72,7 +72,7 @@
                                                     {{ $pil->active }}
 
 
-                                                    @if (Auth::user()->isAuthorized('pilier', 'edit'))
+                                                    @if (Auth::user()->hasPermission('pilier', 'edit'))
                                                     &nbsp;
 
                                                     <a href="#" data-toggle="tooltip" title="{{ $pil->active=="oui"?"Désactiver ce pilier":"Activer ce pilier" }}" data-id-pilier="{{ $pil->id }}" data-active="{{ $pil->active }}" class=" btn-sm btn-activer-desactiver-pilier btn {{ $pil->active=="oui"?"btn-outline-warning":"btn-success" }}">
@@ -84,7 +84,7 @@
 
                                                 <td>
 
-                                                    @if (Auth::user()->isAuthorized('pilier', 'delete'))
+                                                    @if (Auth::user()->hasPermission('pilier', 'delete'))
                                                         <a href="#" data-id-pilier="{{ $pil->id }}" data-intitule-pilier="{{ $pil->intitule_pilier }}" data-toggle="tooltip" title="Supprimer ce pilier" class="btn btn-sm btn-outline-danger pull-right btn-supprimer-pilier">
                                                             <i class="fa fa-trash"></i>
                                                         </a>
